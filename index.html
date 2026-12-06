@@ -1119,6 +1119,12 @@ body>.sitefoot{margin-top:56px}
 .auth-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #D8DEE9;color:#14213D;border-radius:999px;padding:12px 18px;font-family:inherit;font-weight:700;font-size:15.5px;cursor:pointer;min-height:52px}
 .auth-google:hover{border-color:#123B7A;background:#F6F9FF}
 .auth-google svg{width:20px;height:20px;flex:none}
+.auth-google[hidden]{display:none}
+/* Google's own rendered sign-in button (GIS renderButton) — tapping it
+   opens Google's account chooser listing the phone's accounts + emails */
+.gsi-slot{display:none;justify-content:center;align-items:center;min-height:44px}
+.gsi-slot.on{display:flex}
+.gsi-slot.busy{opacity:.55;pointer-events:none}
 .auth-switch{text-align:center;margin:18px 0 0;font-size:14.5px;color:#5B6577}
 .auth-switch button{background:none;border:0;color:#123B7A;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;padding:4px;min-height:36px}
 .auth-switch button:hover{text-decoration:underline}
@@ -3275,6 +3281,7 @@ body>.sitefoot{margin-top:56px}
       <button class="auth-submit" id="authSubmit" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
     </form>
     <div class="auth-or">অথবা</div>
+    <div class="gsi-slot" id="gsiSlot"></div>
     <button class="auth-google" id="authGoogle" type="button"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Google দিয়ে লগইন</button>
     <p class="auth-switch" id="authSwitchLogin" hidden>অ্যাকাউন্ট নেই? <button type="button" id="switchToSignup">তৈরি করুন</button></p>
     <p class="auth-switch" id="authSwitchSignup">অ্যাকাউন্ট আছে? <button type="button" id="switchToLogin">লগইন করুন</button></p>
@@ -5494,8 +5501,10 @@ document.addEventListener('click', function(e){
    Email/password login: the backend checks the Users sheet — login succeeds
    only when the email exists AND the password hash matches; a missing email
    answers errorCode 'no_account', a duplicate signup 'exists'.
-   Google sign-in: Google Identity Services (script loaded in <head>).
-   Tapping the Google button opens the phone's Google account chooser. The
+   Google sign-in: Google Identity Services (script loaded in <head>)
+   renders Google's official button inside the login bottom sheet.
+   Tapping it opens Google's account chooser, which lists the phone's
+   Google accounts with their emails; tapping one signs the user in. The
    email Google returns is checked against the same sheet — existing user
    logs in, a new email is saved as a new account (name + email + profile
    picture).
@@ -5575,6 +5584,9 @@ window.ST_reportActivity = function(type, detail){
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function(){ (mode === 'signup' ? nameInput : emailInput).focus(); }, 60);
+    /* The Google button slot only has a measurable width while the sheet
+       is visible — (re)try rendering Google's button once it is open. */
+    setTimeout(function(){ initGis(); }, 80);
   }
   function closeAuth(){
     if(overlay.hidden) return;
@@ -5711,13 +5723,13 @@ window.ST_reportActivity = function(type, detail){
     var gName = profile.name || profile.email;
     var gPic = profile.picture || '';
     if(!window.AUTH_API_URL){ showMsg('info', SETUP_MSG); return; }
-    googleBtn.disabled = true;
+    gBusy(true);
     fetch(window.AUTH_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'google', email: profile.email, name: gName, picture: gPic, idToken: resp.credential })
     }).then(function(r){ return r.json(); }).then(function(res){
-      googleBtn.disabled = false;
+      gBusy(false);
       if(res && res.ok){
         setUser({ name: res.name || gName, email: profile.email, picture: res.picture || gPic });
         closeAuth();
@@ -5725,14 +5737,78 @@ window.ST_reportActivity = function(type, detail){
         showMsg('err', (res && res.error) ? res.error : 'Google দিয়ে লগইন করা যায়নি — আবার চেষ্টা করো।');
       }
     }).catch(function(){
-      googleBtn.disabled = false;
+      gBusy(false);
       showMsg('err', 'সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না — ইন্টারনেট চেক করে আবার চেষ্টা করো।');
     });
   }
 
+  /* ---- Google's own rendered sign-in button ----
+     The old flow called the GIS One Tap prompt when the custom button was
+     tapped. Google silently suppresses One Tap on many phones/browsers
+     (earlier dismissal cooldown, blocked third-party sign-in prompts,
+     in-app webviews), so the tap often showed nothing at all — the bug
+     reported. renderButton instead draws Google's official button inside
+     this bottom sheet; tapping it opens Google's real account chooser,
+     which on the phone rises from the bottom and lists the Google
+     accounts with their email addresses. Tapping an account returns the
+     credential to onGoogleCredential above and signs the user in. */
+  var gsiSlot = document.getElementById('gsiSlot');
+  var gsiInitDone = false;
+  var gsiRendered = false;
+
+  function gBusy(on){
+    if(gsiSlot) gsiSlot.classList.toggle('busy', !!on);
+    googleBtn.disabled = !!on;
+  }
+
+  function initGis(){
+    if(!window.GOOGLE_CLIENT_ID) return false;
+    if(!(window.google && google.accounts && google.accounts.id)) return false;
+    try {
+      if(!gsiInitDone){
+        google.accounts.id.initialize({
+          client_id: window.GOOGLE_CLIENT_ID,
+          callback: onGoogleCredential,
+          auto_select: false,
+          cancel_on_tap_outside: false
+        });
+        gsiInitDone = true;
+      }
+      if(!gsiRendered && gsiSlot){
+        var w = (gsiSlot.clientWidth || googleBtn.clientWidth || 320);
+        w = Math.max(240, Math.min(400, w));
+        google.accounts.id.renderButton(gsiSlot, {
+          theme: 'outline', size: 'large', shape: 'pill',
+          text: 'continue_with', width: w
+        });
+        gsiRendered = true;
+        gsiSlot.classList.add('on');
+        googleBtn.hidden = true;
+      }
+    } catch(e){ /* keep the fallback button visible */ }
+    return gsiRendered;
+  }
+
+  /* The GIS library loads async — keep trying until it arrives so the
+     official button is ready before the user opens the sheet. */
+  var gsiTries = 0;
+  var gsiTimer = setInterval(function(){
+    gsiTries++;
+    if(initGis() || gsiTries > 40) clearInterval(gsiTimer);
+  }, 250);
+
+  /* Fallback button: only seen until Google's button renders (or if the
+     GIS library cannot load). If the library is there but the rendered
+     button has not appeared yet, draw it now; One Tap stays as a last
+     resort — bracket access so it is never mistaken for the blocked
+     window prompt dialog. */
   googleBtn.addEventListener('click', function(){
     if(!window.GOOGLE_CLIENT_ID){
       showMsg('info', 'Google লগইন এখনো সেটআপ হয়নি — Client ID বসানো হলেই ফোনের Google অ্যাকাউন্ট বেছে লগইন করা যাবে। ততক্ষণ ইমেইল-পাসওয়ার্ড দিয়ে লগইন বা রেজিস্টার করো।');
+      return;
+    }
+    if(initGis()){
+      showMsg('info', 'Google-এর অফিসিয়াল বাটন এসে গেছে — ওপরে ওটাতে চাপ দিলেই তোমার Google অ্যাকাউন্টের তালিকা (ইমেইলসহ) আসবে, একটা বেছে নিলেই সাইন-ইন হয়ে যাবে।');
       return;
     }
     if(!(window.google && google.accounts && google.accounts.id)){
@@ -5740,9 +5816,6 @@ window.ST_reportActivity = function(type, detail){
       return;
     }
     try {
-      google.accounts.id.initialize({ client_id: window.GOOGLE_CLIENT_ID, callback: onGoogleCredential });
-      /* GIS One Tap / account chooser — bracket access so this is never
-         mistaken for the blocked window prompt dialog. */
       google.accounts.id['prompt']();
     } catch(e){
       showMsg('err', 'Google লগইন খোলা যায়নি — আবার চেষ্টা করো।');
