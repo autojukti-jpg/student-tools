@@ -1125,6 +1125,41 @@ body>.sitefoot{margin-top:56px}
 .gsi-slot{display:none;justify-content:center;align-items:center;min-height:44px}
 .gsi-slot.on{display:flex}
 .gsi-slot.busy{opacity:.55;pointer-events:none}
+/* Auto sign-in invite popup — appears on its own a few seconds after the
+   page opens (only while logged out), so the visitor does not have to hunt
+   for the login button. Desktop: a card sliding in from the left side.
+   Phone: a sheet rising from the bottom of the app. It carries Google's
+   official sign-in button (which shows the visitor's own Google account
+   and email); tapping an account signs them straight in. */
+.greet-pop{position:fixed;left:18px;bottom:18px;z-index:350;width:min(360px,calc(100vw - 24px));background:#fff;color:#14213D;border:1px solid #E2E7F0;border-radius:18px;box-shadow:0 22px 55px rgba(5,14,32,.35);padding:20px 20px 18px;animation:greetIn .45s cubic-bezier(.22,.8,.3,1) both}
+.greet-pop.out{animation:greetOut .3s ease-in both}
+@keyframes greetIn{from{transform:translateX(-115%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes greetOut{from{transform:none;opacity:1}to{transform:translateX(-115%);opacity:0}}
+@media(max-width:560px){
+  .greet-pop{left:0;right:0;bottom:0;width:100%;border-radius:22px 22px 0 0;border-bottom:0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));animation:greetUp .45s cubic-bezier(.22,.8,.3,1) both}
+  .greet-pop.out{animation:greetDown .3s ease-in both}
+}
+@keyframes greetUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes greetDown{from{transform:none}to{transform:translateY(110%)}}
+@media (prefers-reduced-motion: reduce){.greet-pop,.greet-pop.out{animation:none}}
+.greet-pop[hidden]{display:none}
+.greet-close{position:absolute;top:8px;right:8px;width:38px;height:38px;min-height:38px;border:0;border-radius:50%;background:transparent;color:#5B6577;font-size:16px;cursor:pointer}
+.greet-close:hover{background:#EEF2F9}
+.greet-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding-right:30px}
+.greet-g{width:42px;height:42px;flex:none;border:1.5px solid #E2E7F0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff}
+.greet-g svg{width:22px;height:22px}
+.greet-head b{font-size:17px;color:#0A1F44;line-height:1.3}
+.greet-pop p{margin:0 0 14px;color:#5B6577;font-size:14px;line-height:1.55}
+.greet-gsi{display:none;justify-content:center;min-height:44px}
+.greet-gsi.on{display:flex}
+.greet-gsi.busy{opacity:.55;pointer-events:none}
+.greet-fallback{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #D8DEE9;color:#14213D;border-radius:999px;padding:12px 18px;font-family:inherit;font-weight:700;font-size:15.5px;cursor:pointer;min-height:52px}
+.greet-fallback:hover{border-color:#123B7A;background:#F6F9FF}
+.greet-fallback svg{width:20px;height:20px;flex:none}
+.greet-fallback[hidden]{display:none}
+.greet-later{display:block;margin:10px auto 0;background:none;border:0;color:#5B6577;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 10px;min-height:36px}
+.greet-later:hover{text-decoration:underline}
+@media print{.greet-pop{display:none !important}}
 .auth-switch{text-align:center;margin:18px 0 0;font-size:14.5px;color:#5B6577}
 .auth-switch button{background:none;border:0;color:#123B7A;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;padding:4px;min-height:36px}
 .auth-switch button:hover{text-decoration:underline}
@@ -3286,6 +3321,21 @@ body>.sitefoot{margin-top:56px}
     <p class="auth-switch" id="authSwitchLogin" hidden>অ্যাকাউন্ট নেই? <button type="button" id="switchToSignup">তৈরি করুন</button></p>
     <p class="auth-switch" id="authSwitchSignup">অ্যাকাউন্ট আছে? <button type="button" id="switchToLogin">লগইন করুন</button></p>
   </div>
+</div>
+
+<!-- Auto sign-in invite: slides in on its own shortly after the page opens
+     (logged-out visitors only). Google's official button inside it shows
+     the visitor's Google account + email — one tap connects them. -->
+<div class="greet-pop" id="greetPop" hidden role="dialog" aria-label="Google দিয়ে সাইন-ইন">
+  <button class="greet-close" id="greetClose" type="button" aria-label="বন্ধ করুন">✕</button>
+  <div class="greet-head">
+    <span class="greet-g" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg></span>
+    <b>এক ট্যাপে সাইন-ইন করো</b>
+  </div>
+  <p>তোমার Google অ্যাকাউন্টের ইমেইল দেখা যাবে — অ্যাকাউন্টে চাপ দিলেই কানেক্ট হয়ে যাবে। আলাদা করে পাসওয়ার্ড লাগবে না।</p>
+  <div class="greet-gsi" id="greetGsi"></div>
+  <button class="greet-fallback" id="greetFallback" type="button"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Google দিয়ে সাইন-ইন</button>
+  <button class="greet-later" id="greetLater" type="button">পরে করব</button>
 </div>
 
 <button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false">🤖 <span>AI সহকারী</span></button>
@@ -5504,7 +5554,12 @@ document.addEventListener('click', function(e){
    Google sign-in: Google Identity Services (script loaded in <head>)
    renders Google's official button inside the login bottom sheet.
    Tapping it opens Google's account chooser, which lists the phone's
-   Google accounts with their emails; tapping one signs the user in. The
+   Google accounts with their emails; tapping one signs the user in.
+   On top of that, shortly after the page opens, a logged-out visitor is
+   invited automatically: Google's One Tap card is requested first (it
+   shows the visitor's own Google account + Gmail, one tap connects);
+   when Google cannot show it, an in-page invite popup slides in from
+   the side (bottom sheet on phones) carrying the same official button. The
    email Google returns is checked against the same sheet — existing user
    logs in, a new email is saved as a new account (name + email + profile
    picture).
@@ -5546,6 +5601,15 @@ window.ST_reportActivity = function(type, detail){
   var form = document.getElementById('authForm');
   var submitBtn = document.getElementById('authSubmit');
   var googleBtn = document.getElementById('authGoogle');
+  var greetPop = document.getElementById('greetPop');
+  var greetGsi = document.getElementById('greetGsi');
+  var greetFallback = document.getElementById('greetFallback');
+  var greetCloseBtn = document.getElementById('greetClose');
+  var greetLaterBtn = document.getElementById('greetLater');
+  /* Invite-popup state for this page view only (nothing is stored):
+     once the visitor closes it, it stays closed until the next visit. */
+  var greetDismissed = false;
+  var greetRendered = false;
   var msg = document.getElementById('authMsg');
   var swLogin = document.getElementById('authSwitchLogin');
   var swSignup = document.getElementById('authSwitchSignup');
@@ -5577,7 +5641,56 @@ window.ST_reportActivity = function(type, detail){
     hideMsg();
   }
 
+  /* ---- Auto sign-in invite popup ----
+     Shows itself a few seconds after the page opens while the visitor is
+     logged out. Google's official button is rendered inside it; when the
+     browser knows the visitor's Google account, that button is personalised
+     with their name and Gmail address, and one tap on it signs them in
+     through the same onGoogleCredential flow as the login sheet. */
+  function renderGreetGsi(){
+    if(greetRendered || !greetGsi) return true;
+    if(!(window.google && google.accounts && google.accounts.id)) return false;
+    try {
+      var w = greetGsi.clientWidth || greetPop.clientWidth - 40 || 320;
+      w = Math.max(240, Math.min(400, w));
+      google.accounts.id.renderButton(greetGsi, {
+        theme: 'outline', size: 'large', shape: 'pill',
+        text: 'continue_with', width: w
+      });
+      greetRendered = true;
+      greetGsi.classList.add('on');
+      if(greetFallback) greetFallback.hidden = true;
+    } catch(e){ /* fallback button stays visible */ }
+    return greetRendered;
+  }
+
+  function showGreet(){
+    if(greetDismissed || window.ST_AUTH_USER || !greetPop) return;
+    if(overlay && !overlay.hidden) return; /* login sheet already open */
+    greetPop.hidden = false;
+    greetPop.classList.remove('out');
+    /* The slot only has a measurable width while the popup is visible. */
+    setTimeout(renderGreetGsi, 60);
+  }
+  function hideGreet(instant){
+    if(!greetPop || greetPop.hidden) return;
+    if(instant){ greetPop.hidden = true; greetPop.classList.remove('out'); return; }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ greetPop.hidden = true; return; }
+    greetPop.classList.add('out');
+    setTimeout(function(){ greetPop.hidden = true; greetPop.classList.remove('out'); }, 300);
+  }
+  function dismissGreet(){ greetDismissed = true; hideGreet(false); }
+  if(greetCloseBtn) greetCloseBtn.addEventListener('click', dismissGreet);
+  if(greetLaterBtn) greetLaterBtn.addEventListener('click', dismissGreet);
+  if(greetFallback) greetFallback.addEventListener('click', function(){
+    greetDismissed = true;
+    hideGreet(true);
+    openAuth('login');
+  });
+
   function openAuth(m){
+    hideGreet(true);
     setMode(m || 'signup');
     lastFocus = document.activeElement;
     if(card) card.classList.remove('closing');
@@ -5620,6 +5733,10 @@ window.ST_reportActivity = function(type, detail){
   function setUser(user){
     window.ST_AUTH_USER = user;
     if(user){
+      /* Signed in — the invite popup and any One Tap card go away. */
+      greetDismissed = true;
+      hideGreet(true);
+      try { if(window.google && google.accounts && google.accounts.id) google.accounts.id.cancel(); } catch(e){}
       userName.textContent = user.name;
       if(user.picture){
         userAvatar.textContent = '';
@@ -5653,6 +5770,36 @@ window.ST_reportActivity = function(type, detail){
     });
   }
 
+  /* ---- Sign-in log details: public IP + browser user-agent ----
+     Every auth request (login, register, Google) carries the visitor's
+     public IP and user-agent so the backend can keep a sign-in log.
+     The IP comes from api.ipify.org with a ~3s timeout; if that lookup
+     fails or times out, the auth request still goes out — just without
+     the ip field, so a blocked IP service can never block a login.
+     The result is cached: one lookup per page view is enough. */
+  var clientIpPromise = null;
+  function getClientIp(){
+    if(clientIpPromise) return clientIpPromise;
+    clientIpPromise = new Promise(function(resolve){
+      if(!(window.fetch && window.AbortController)){ resolve(''); return; }
+      var ctrl = new AbortController();
+      var timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 3000);
+      fetch('https://api.ipify.org?format=json', { signal: ctrl.signal })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          clearTimeout(timer);
+          resolve(d && d.ip ? String(d.ip) : '');
+        })
+        .catch(function(){ clearTimeout(timer); resolve(''); });
+    });
+    return clientIpPromise;
+  }
+  function withLogFields(payload, ip){
+    payload.userAgent = navigator.userAgent || '';
+    if(ip) payload.ip = ip;
+    return payload;
+  }
+
   var SETUP_MSG = 'দুঃখিত — লগইন সিস্টেমের ব্যাকএন্ড (Google Sheet) এখনো সেটআপ চলছে, তাই এখনই অ্যাকাউন্ট তৈরি বা লগইন করা যাচ্ছে না। সেটআপ শেষ হলেই এই বাটন কাজ করবে। ততক্ষণ লগইন ছাড়াই সব টুল ব্যবহার করা যাবে।';
 
   form.addEventListener('submit', function(e){
@@ -5666,11 +5813,12 @@ window.ST_reportActivity = function(type, detail){
     if(!window.AUTH_API_URL){ showMsg('info', SETUP_MSG); return; }
     submitBtn.disabled = true;
     submitBtn.textContent = 'অপেক্ষা করো…';
-    sha256Hex(pass).then(function(hash){
+    Promise.all([sha256Hex(pass), getClientIp()]).then(function(vals){
+      var payload = withLogFields({ action: mode, name: name, email: email, passHash: vals[0] }, vals[1]);
       return fetch(window.AUTH_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: mode, name: name, email: email, passHash: hash })
+        body: JSON.stringify(payload)
       });
     }).then(function(r){ return r.json(); }).then(function(res){
       submitBtn.disabled = false;
@@ -5702,7 +5850,7 @@ window.ST_reportActivity = function(type, detail){
      Tapping the button opens the account chooser with the Google accounts
      already on the phone. The credential Google returns is decoded for
      name / email / picture, then checked against the Users sheet through
-     the same backend: action 'google' logs the user in when the email is
+     the same backend: action 'googleLogin' logs the user in when the email is
      already in the sheet, and saves a new account row when it is not. */
   function parseJwtPayload(token){
     try {
@@ -5724,10 +5872,13 @@ window.ST_reportActivity = function(type, detail){
     var gPic = profile.picture || '';
     if(!window.AUTH_API_URL){ showMsg('info', SETUP_MSG); return; }
     gBusy(true);
-    fetch(window.AUTH_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'google', email: profile.email, name: gName, picture: gPic, idToken: resp.credential })
+    getClientIp().then(function(ip){
+      var payload = withLogFields({ action: 'googleLogin', email: profile.email, name: gName, picture: gPic, idToken: resp.credential }, ip);
+      return fetch(window.AUTH_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
     }).then(function(r){ return r.json(); }).then(function(res){
       gBusy(false);
       if(res && res.ok){
@@ -5755,9 +5906,50 @@ window.ST_reportActivity = function(type, detail){
   var gsiSlot = document.getElementById('gsiSlot');
   var gsiInitDone = false;
   var gsiRendered = false;
+  var greetPlanned = false;
+
+  /* Once GIS is ready, invite the visitor to sign in without waiting for
+     them to find the login button. First ask Google for its One Tap card —
+     it slides in at the side of the screen showing the visitor's own
+     Google account name and Gmail address, and one tap on it signs them
+     in. When Google cannot show that card at all (no Google session in
+     this browser, an in-app webview, or Google's own cooldown after an
+     earlier dismissal), our own invite popup takes over instead, carrying
+     the same official Google button. If the visitor closes Google's card
+     themselves, we respect that and do not stack our popup on top. */
+  function scheduleGreet(){
+    if(greetPlanned) return;
+    greetPlanned = true;
+    setTimeout(function(){
+      if(greetDismissed || window.ST_AUTH_USER) return;
+      if(overlay && !overlay.hidden) return; /* login sheet already open */
+      var otSettled = false;
+      try {
+        google.accounts.id['prompt'](function(n){
+          if(!n) return;
+          if(n.isDisplayedMoment && n.isDisplayedMoment()){
+            otSettled = true; /* Google's card is on screen — done */
+          } else if(n.isDismissedMoment && n.isDismissedMoment()){
+            otSettled = true; /* visitor closed it — respect that */
+          } else if((n.isNotDisplayedMoment && n.isNotDisplayedMoment()) ||
+                    (n.isSkippedMoment && n.isSkippedMoment())){
+            otSettled = true;
+            setTimeout(showGreet, 600);
+          }
+        });
+      } catch(e){
+        otSettled = true;
+        setTimeout(showGreet, 600);
+      }
+      /* Safety net: if Google never reports either way, show our popup. */
+      setTimeout(function(){ if(!otSettled) showGreet(); }, 6000);
+    }, 1500);
+  }
 
   function gBusy(on){
     if(gsiSlot) gsiSlot.classList.toggle('busy', !!on);
+    if(greetGsi) greetGsi.classList.toggle('busy', !!on);
+    if(greetFallback) greetFallback.disabled = !!on;
     googleBtn.disabled = !!on;
   }
 
@@ -5773,6 +5965,7 @@ window.ST_reportActivity = function(type, detail){
           cancel_on_tap_outside: false
         });
         gsiInitDone = true;
+        scheduleGreet();
       }
       if(!gsiRendered && gsiSlot){
         var w = (gsiSlot.clientWidth || googleBtn.clientWidth || 320);
@@ -5796,6 +5989,11 @@ window.ST_reportActivity = function(type, detail){
     gsiTries++;
     if(initGis() || gsiTries > 40) clearInterval(gsiTimer);
   }, 250);
+
+  /* If the GIS library never arrives (blocked script / offline), still
+     offer the invite popup — its button opens the login sheet, where the
+     email + password form works without Google. */
+  setTimeout(function(){ if(!gsiInitDone) showGreet(); }, 9000);
 
   /* Fallback button: only seen until Google's button renders (or if the
      GIS library cannot load). If the library is there but the rendered
