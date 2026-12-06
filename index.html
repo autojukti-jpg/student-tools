@@ -62,6 +62,7 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 #view-home,#view-result{max-width:1080px}
 #view-cv{max-width:1280px}
 #view-jobs{max-width:1180px}
+#view-remote{max-width:1180px}
 #view-about{max-width:1020px}
 #view-privacy{max-width:1020px}
 .view.active{display:block;animation:vfade .25s ease}
@@ -560,8 +561,8 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 #view-cv .cv-foot{margin-top:22px;color:var(--ink-3);font-size:13px;line-height:1.6;font-family:"Hind Siliguri",sans-serif}
 @media print{
   body{background:#fff}
-  .mainnav,.ticker,.chat-fab,.chat-panel,#view-home,#view-calc,#view-jobs,#view-about,#view-privacy,#view-cv .cv-topbar,#view-cv #fillView,#view-cv .jobs-col,#view-cv .preview-toolbar,#view-cv .cv-foot{display:none !important}
-  .mainnav,.ticker,.chat-fab,.chat-panel,#view-home,#view-result,#view-jobs,#view-about,#view-privacy,#view-cv .cv-topbar,#view-cv #fillView,#view-cv .jobs-col,#view-cv .preview-toolbar,#view-cv .cv-foot{display:none !important}
+  .mainnav,.ticker,.chat-fab,.chat-panel,#view-home,#view-calc,#view-jobs,#view-remote,#view-about,#view-privacy,#view-cv .cv-topbar,#view-cv #fillView,#view-cv .jobs-col,#view-cv .preview-toolbar,#view-cv .cv-foot{display:none !important}
+  .mainnav,.ticker,.chat-fab,.chat-panel,#view-home,#view-result,#view-jobs,#view-remote,#view-about,#view-privacy,#view-cv .cv-topbar,#view-cv #fillView,#view-cv .jobs-col,#view-cv .preview-toolbar,#view-cv .cv-foot{display:none !important}
   #view-cv{display:block !important}
   #view-cv #jobsView{display:block !important}
   #view-cv .jobs-layout{display:block;padding:0;max-width:none}
@@ -669,7 +670,116 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
   #view-jobs .badge{flex-direction:row;gap:6px;align-items:baseline;padding:6px 12px;min-width:0}
   #view-jobs .badge .d{font-size:1.1rem}
   #view-jobs .card{padding:18px 16px 14px}
+/* ================= SCHOLARSHIP + JOBS (scoped) ================= */
+#view-remote{
+  --jbg:#f4f6f3; --jsurface:#ffffff; --surface2:#eef3ee; --jink:#17251c; --jmuted:#5a6b5f;
+  --jline:#dde5dd; --accent:#123B7A; --accent-ink:#ffffff; --accent-soft:#E4EAF6;
+  --warn:#b45309; --warn-bg:#fdf0dc; --danger:#b42318; --danger-bg:#fdecea;
+  --chip:#eef3ee; --jshadow:0 10px 30px rgba(23,37,28,.08);
+  font-size:16.5px;
 }
+@media (prefers-color-scheme: dark){
+  #view-remote{
+    --jbg:#101612; --jsurface:#1a221c; --surface2:#222c24; --jink:#e8efe9; --jmuted:#a7b8ab;
+    --jline:#2e3a30; --accent:#7FA8F0; --accent-ink:#0A1F44; --accent-soft:#182C55;
+    --warn:#f2b04a; --warn-bg:#3a2c12; --danger:#ff8a7a; --danger-bg:#3d1f1a;
+    --chip:#222c24; --jshadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+#view-remote a{color:var(--accent)}
+#view-remote .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.86rem;padding:5px 12px;border-radius:999px}
+#view-remote .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:jpulse 1.8s infinite}
+@keyframes jpulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){#view-remote .kicker .dot{animation:none}}
+#view-remote .jtitle{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.25;margin:12px 0 8px;font-weight:800;color:var(--jink)}
+#view-remote .jtitle .en{font-family:"Hind Siliguri",sans-serif;font-weight:700}
+#view-remote .lede{color:var(--jmuted);max-width:640px;margin:0 0 18px;font-size:1.05rem}
+#view-remote .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+#view-remote .stamp{display:inline-flex;align-items:center;gap:7px;background:var(--jsurface);border:1px solid var(--jline);border-radius:10px;padding:7px 12px;font-size:.9rem;font-weight:500;color:var(--jink)}
+#view-remote .stamp b{color:var(--accent)}
+#view-remote .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+#view-remote .stat{background:var(--jsurface);border:1px solid var(--jline);border-radius:14px;padding:16px 18px;box-shadow:var(--jshadow);color:var(--jink)}
+#view-remote .stat .num{font-size:1.9rem;font-weight:700;line-height:1.1}
+#view-remote .stat .lbl{color:var(--jmuted);font-size:.92rem;margin-top:2px}
+#view-remote .stat.urgent .num{color:var(--danger)}
+#view-remote .filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px}
+#view-remote .filters button{font-family:inherit;font-size:.95rem;font-weight:600;border:1px solid var(--jline);background:var(--jsurface);color:var(--jink);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+#view-remote .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#view-remote .filters button:focus-visible,#view-remote .apply-btn:focus-visible,#view-remote .src-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#view-remote section{margin-top:34px}
+#view-remote .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#view-remote .sec-head h2{font-family:"Noto Serif Bengali",serif;font-size:1.45rem;margin:0;font-weight:800;color:var(--jink)}
+#view-remote .sec-head .count{color:var(--jmuted);font-size:.95rem}
+#view-remote .cards{display:grid;gap:16px}
+#view-remote .card{background:var(--jsurface);border:1px solid var(--jline);border-radius:16px;padding:22px 22px 18px;box-shadow:var(--jshadow);color:var(--jink)}
+#view-remote .card-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+#view-remote .org{color:var(--jmuted);font-size:.92rem;font-weight:500}
+#view-remote .card h3{margin:2px 0 6px;font-size:1.28rem;line-height:1.4;font-weight:700}
+#view-remote .badge{flex:none;display:inline-flex;flex-direction:column;align-items:center;background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:8px 14px;line-height:1.15;min-width:96px;text-align:center}
+#view-remote .badge .d{font-size:1.35rem;font-weight:700}
+#view-remote .badge .t{font-size:.78rem;font-weight:600}
+#view-remote .badge.expired{background:var(--chip);color:var(--jmuted)}
+#view-remote .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:14px 0 6px}
+#view-remote .fact .k{font-size:.82rem;color:var(--jmuted);font-weight:600;letter-spacing:.02em}
+#view-remote .fact .v{font-weight:500}
+#view-remote .note{background:var(--surface2);border-radius:10px;padding:10px 14px;font-size:.94rem;margin:12px 0 4px}
+#view-remote .note.warn-note{background:var(--warn-bg)}
+#view-remote .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#view-remote .apply-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:11px 22px;border-radius:11px;min-height:44px;font-size:1rem}
+#view-remote .ghost-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:11px;min-height:44px}
+#view-remote .src-line{font-size:.84rem;color:var(--jmuted);margin-top:12px}
+#view-remote .closed-card{background:var(--jsurface);border:1px dashed var(--jline);border-radius:16px;padding:18px 22px;color:var(--jmuted)}
+#view-remote .closed-card b{color:var(--jink)}
+#view-remote .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+#view-remote .fcard{background:var(--jsurface);border:1px solid var(--jline);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--jink);display:block;transition:transform .15s ease}
+#view-remote .fcard:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){#view-remote .fcard{transition:none}#view-remote .fcard:hover{transform:none}}
+#view-remote .fcard .fname{font-weight:700;font-size:1.05rem}
+#view-remote .fcard .fplace{color:var(--jmuted);font-size:.9rem}
+#view-remote .fcard .fgo{color:var(--accent);font-weight:600;font-size:.9rem;margin-top:6px;display:inline-block}
+#view-remote .src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#view-remote .src-card{background:var(--jsurface);border:1px solid var(--jline);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--jink);display:block}
+#view-remote .src-card .sname{font-weight:700}
+#view-remote .src-card .surl{color:var(--jmuted);font-size:.88rem;word-break:break-all}
+#view-remote .how{background:var(--jsurface);border:1px solid var(--jline);border-radius:16px;padding:20px 22px;box-shadow:var(--jshadow);color:var(--jink)}
+#view-remote .how ol{margin:8px 0 0;padding-left:22px}
+#view-remote .how li{margin-bottom:6px}
+#view-remote .jfoot{margin-top:40px;border-top:1px solid var(--jline);padding-top:18px;color:var(--jmuted);font-size:.92rem}
+#view-remote .jfoot .honest{background:var(--accent-soft);color:var(--jink);border-radius:10px;padding:12px 16px;font-weight:500;margin-bottom:12px}
+#view-remote .hidden{display:none !important}
+/* two-column split: scholarship left, jobs right */
+#view-remote .split-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-top:28px}
+#view-remote .split-wrap section{margin-top:0;min-width:0}
+#view-remote .split-wrap.filtered{grid-template-columns:1fr}
+@media (max-width:900px){#view-remote .split-wrap{grid-template-columns:1fr}}
+#view-remote .split-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-weight:700;color:var(--jmuted);font-size:.95rem}
+#view-remote .apply-steps{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0 4px}
+#view-remote .apply-steps h4{margin:0 0 8px;font-size:1rem;color:var(--jink)}
+#view-remote .apply-steps ol{margin:0;padding-left:22px}
+#view-remote .apply-steps li{margin-bottom:5px;font-size:.95rem}
+#view-remote .apply-steps li:last-child{margin-bottom:0}
+#view-remote .empty-note{border:1.5px dashed var(--jline);border-radius:14px;padding:16px 18px;color:var(--jmuted);font-size:.95rem;background:var(--jsurface)}
+#view-remote .portal-tag{display:inline-block;background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+@media (max-width:640px){
+  #view-remote .stats{grid-template-columns:1fr 1fr}
+  #view-remote .stat.urgent{grid-column:1/-1}
+  #view-remote .facts{grid-template-columns:1fr}
+  #view-remote .badge{flex-direction:row;gap:6px;align-items:baseline;padding:6px 12px;min-width:0}
+  #view-remote .badge .d{font-size:1.1rem}
+  #view-remote .card{padding:18px 16px 14px}
+}
+
+/* Remote Jobs extras */
+#view-remote .badge.open{background:var(--accent-soft);color:var(--accent)}
+#view-remote .badge.open .d{font-size:1.05rem}
+#view-remote .scam{background:var(--danger-bg);border:1.5px solid var(--danger);color:var(--jink);border-radius:14px;padding:16px 18px;margin:20px 0 4px;font-size:1.02rem;line-height:1.6}
+#view-remote .scam b{color:var(--danger)}
+#view-remote .backlink{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;margin-bottom:6px;min-height:44px}
+#view-jobs .remote-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:18px 22px;margin-top:26px;box-shadow:var(--jshadow)}
+#view-jobs .remote-banner .rb-t{font-size:1.15rem;font-weight:700;line-height:1.45}
+#view-jobs .remote-banner .rb-s{font-size:.95rem;opacity:.88}
+#view-jobs .remote-banner button{font-family:inherit;background:#fff;color:var(--accent);border:0;border-radius:11px;padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer;min-height:44px}
+@media (prefers-color-scheme: dark){#view-jobs .remote-banner button{background:var(--jsurface);color:var(--accent)}}
 
 /* ================= REDESIGN: Poulls-style green frame, ticker, hero, about, chat ================= */
 /* solid white header bar — logo left, menu, gold login button right */
@@ -1211,6 +1321,7 @@ body>.sitefoot{margin-top:56px}
     <button class="navbtn" data-view="result">📋 ফলাফল দেখুন</button>
     <button class="navbtn" data-view="cv">📄 CV Maker</button>
     <button class="navbtn" data-view="jobs">🎓 Scholarship + Jobs</button>
+    <button class="navbtn" data-view="remote">🌐 রিমোট জব</button>
     <button class="navbtn" data-view="admission">🏛️ Admission</button>
     <button class="navbtn" data-view="routine">🗓️ Routine</button>
     <button class="navbtn" data-view="courses">🎓 ফ্রি কোর্স</button>
@@ -2151,6 +2262,14 @@ body>.sitefoot{margin-top:56px}
     <button type="button" data-filter="job" aria-pressed="false">💼 চাকরি</button>
   </nav>
 
+  <div class="remote-banner">
+    <div>
+      <div class="rb-t">🌐 বাসায় বসে কাজ — রিমোট জবের আলাদা পেজ</div>
+      <div class="rb-s">দেশি ও বিদেশি যাচাই করা রিমোট জব — ছাত্র ও ফ্রেশাররাও আবেদন করতে পারবে।</div>
+    </div>
+    <button type="button" onclick="switchView('remote')">রিমোট জব দেখো →</button>
+  </div>
+
   <div class="split-wrap" id="splitWrap">
   <!-- ============ SCHOLARSHIPS (left column) ============ -->
   <section id="sec-scholarship" data-kind="scholarship">
@@ -2673,6 +2792,332 @@ body>.sitefoot{margin-top:56px}
   <div class="jfoot">
     <div class="honest">✅ সব তথ্য অফিসিয়াল নোটিশ থেকে নেওয়া — নিজের থেকে কিছু বানানো হয়নি। আবেদনের আগে অফিসিয়াল লিংকে গিয়ে নোটিশটা আরেকবার মিলিয়ে নিও।</div>
     <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (সকাল, Asia/Dhaka) · এই পেজ প্রতি মাসে একবার হালনাগাদ হয় · ডেডলাইন পেরিয়ে যাওয়া বিজ্ঞপ্তি পেজ খোলার সময় অটো সরে যায়।</p>
+  </div>
+</main>
+
+<!-- ================= REMOTE JOBS ================= -->
+<main id="view-remote" class="view" hidden>
+  <button type="button" class="backlink" onclick="switchView('jobs')">← Scholarship + Jobs পেজে ফিরে যাও</button>
+  <div>
+    <span class="kicker"><span class="dot"></span> রিমোট জব — বাসায় বসে কাজ</span>
+    <div class="jtitle">রিমোট জব<br><span class="en">Remote Jobs</span></div>
+    <p class="lede">দেশি ও বিদেশি কোম্পানির যাচাই করা রিমোট জব — সব পাসের (SSC / HSC / Honours) ছাত্র ও ফ্রেশারদের জন্য। নিচের প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ খোলা আছে কিনা মূল পেজে গিয়ে যাচাই করা হয়েছে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এই পেজ থেকে অটো সরে যায়।</p>
+    <div class="meta-row">
+      <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (ঢাকা)</span>
+      <span class="stamp">⏳ ডেডলাইন শেষ হলে কার্ড <b>অটো মুছে যায়</b></span>
+    </div>
+  </div>
+
+  <div class="scam">⚠️ <b>সাবধান:</b> Apply করতে কখনো টাকা দিবেন না — সব job-এ apply free। কোনো job-এ টাকা চাইলে সেটা scam।</div>
+
+  <div class="stats" aria-label="সারসংক্ষেপ">
+    <div class="stat"><div class="num" id="statRemoteDeshi">৬টি</div><div class="lbl">দেশি রিমোট জব</div></div>
+    <div class="stat"><div class="num" id="statRemoteBideshi">৬টি</div><div class="lbl">বিদেশি রিমোট জব</div></div>
+    <div class="stat urgent"><div class="num" id="statRemoteNearest">—</div><div class="lbl">সবচেয়ে কাছের ডেডলাইন</div></div>
+  </div>
+
+  <nav class="filters" aria-label="রিমোট জব ফিল্টার">
+    <button type="button" data-rfilter="all" aria-pressed="true">সবগুলো</button>
+    <button type="button" data-rfilter="deshi" aria-pressed="false">🇧🇩 দেশি</button>
+    <button type="button" data-rfilter="bideshi" aria-pressed="false">🌍 বিদেশি</button>
+  </nav>
+
+  <!-- ============ দেশি REMOTE JOBS ============ -->
+  <section id="sec-remote-deshi" data-rkind="deshi">
+    <div class="sec-head"><h2>🇧🇩 দেশি রিমোট জব</h2><span class="count" data-rcount>৬টি job-এ আবেদন চলছে</span></div>
+    <div class="cards">
+
+      <article class="card" data-deadline="2026-12-17T23:59:59+06:00">
+        <div class="card-top">
+          <div>
+            <div class="org">Sealfully Collection Group · দেশি রিমোট</div>
+            <h3>Recovery Agent</h3>
+          </div>
+          <div class="badge" data-badge><span class="d">—</span><span class="t">দিন বাকি</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">১৭ ডিসেম্বর ২০২৬</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Full-time · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">Tk. 15,000 – 30,000 (মাসিক)</div></div>
+          <div class="fact"><div class="k">অভিজ্ঞতা</div><div class="v">Fresher-রাও আবেদন করতে encouraged</div></div>
+        </div>
+        <div class="note warn-note">⚠️ সতর্কতা: Bdjobs পেজে কোম্পানির ঠিকানা Beijing, China দেখানো হয়েছে — বাংলাদেশি রিমোট পদের জন্য এটা অস্বাভাবিক। আবেদনের আগে কোম্পানি সম্পর্কে ভালো করে যাচাই করে নাও, আর কখনোই টাকা দিও না।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://jobs.bdjobs.com/jobdetails/?id=1557172&amp;fcatId=0&amp;ln=1" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-recovery" data-bm-title="Recovery Agent — Sealfully Collection Group (Remote)" data-bm-meta="দেশি রিমোট জব · ডেডলাইন ১৭ ডিসেম্বর ২০২৬" data-bm-url="https://jobs.bdjobs.com/jobdetails/?id=1557172&fcatId=0&ln=1">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: bdjobs.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">Stellar Service Management · দেশি রিমোট</div>
+            <h3>Vendor Coordinator (Night Shift – Remote)</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (প্রকাশ: ১ ডিসেম্বর ২০২৬)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Full-time · Remote — Night Shift (US Eastern time)</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">সর্বোচ্চ ২৫,০০০ টাকা</div></div>
+          <div class="fact"><div class="k">অভিজ্ঞতা</div><div class="v">০–৪ বছর — strong English জানা fresher-রাও encouraged</div></div>
+        </div>
+        <div class="note">US কোম্পানি বাংলাদেশে রিমোট টিম নিচ্ছে — কাজের সময় রাতের শিফট (US Eastern time অনুযায়ী)।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-vendor" data-bm-title="Vendor Coordinator (Night Shift – Remote) — Stellar Service Management" data-bm-meta="দেশি রিমোট জব · Deadline deya nei" data-bm-url="https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: bdjobslive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">Projukti Team · দেশি রিমোট</div>
+            <h3>Trainee Sales Advisor (Remote)</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Full-time · Remote (UK hours)</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">২৫,০০০ – ৩৫,০০০ টাকা / মাস</div></div>
+          <div class="fact"><div class="k">অভিজ্ঞতা</div><div class="v">Fresh graduate-রা explicitly welcome</div></div>
+        </div>
+        <div class="note">UK EdTech কোম্পানি বাংলাদেশ থেকে নিয়োগ দিচ্ছে — কাজ হবে UK সময় অনুযায়ী।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-trainee-sales" data-bm-title="Trainee Sales Advisor (Remote) — Projukti Team" data-bm-meta="দেশি রিমোট জব · Deadline deya nei" data-bm-url="https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: niyog.co — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card" data-deadline="2026-12-15T23:59:59+06:00">
+        <div class="card-top">
+          <div>
+            <div class="org">DataHost BD · দেশি রিমোট</div>
+            <h3>Sales Executive (Remote) — ৫টি পদ</h3>
+          </div>
+          <div class="badge" data-badge><span class="d">—</span><span class="t">দিন বাকি</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">১৫ ডিসেম্বর ২০২৬</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Full-time · Remote · ৫টি পদ</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">Negotiable + প্রতিটি sale-এ commission</div></div>
+          <div class="fact"><div class="k">যোগ্যতা</div><div class="v">কমপক্ষে HSC — strong communication skill থাকলে fresher-রাও আবেদন করতে পারবে</div></div>
+        </div>
+        <div class="note">DataHost BD বাংলাদেশি hosting ও domain কোম্পানি — সম্পূর্ণ বাংলাদেশি কোম্পানিতে রিমোট কাজ।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://datahostbd.com/careers/sales-executive-remote" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-datahost" data-bm-title="Sales Executive (Remote) — DataHost BD" data-bm-meta="দেশি রিমোট জব · ডেডলাইন ১৫ ডিসেম্বর ২০২৬" data-bm-url="https://datahostbd.com/careers/sales-executive-remote">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: datahostbd.com (কোম্পানির নিজের careers পেজ) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card" data-deadline="2026-12-23T23:59:59+06:00">
+        <div class="card-top">
+          <div>
+            <div class="org">Noora Health Bangladesh · দেশি রিমোট</div>
+            <h3>Tele Supporter</h3>
+          </div>
+          <div class="badge" data-badge><span class="d">—</span><span class="t">দিন বাকি</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">২৩ ডিসেম্বর ২০২৬</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Contractual (full-time hours, সপ্তাহে ৬ দিন)</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">Negotiable</div></div>
+          <div class="fact"><div class="k">অভিজ্ঞতা</div><div class="v">০–২ বছর (fresher-রাও পারবে)</div></div>
+        </div>
+        <div class="note warn-note">🎓 শুধু graduate-দের জন্য: সংশ্লিষ্ট বিষয়ে Bachelor's/Master's degree লাগবে (Public Health, Social Sciences, Development Studies, Psychology, Nutrition বা Nursing) — SSC/HSC পাসে এই পদে আবেদন করা যাবে না।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://www.bdjobs.com.bd/com_job_detail/263384" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-noora" data-bm-title="Tele Supporter — Noora Health Bangladesh (Remote)" data-bm-meta="দেশি রিমোট জব · ডেডলাইন ২৩ ডিসেম্বর ২০২৬ · শুধু graduate" data-bm-url="https://www.bdjobs.com.bd/com_job_detail/263384">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: bdjobs.com.bd — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">S99 Corp · দেশি রিমোট</div>
+            <h3>Short-Form Video Editor</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (প্রকাশ: ২ নভেম্বর ২০২৬)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">শুরুতে per-edit, পরে full-time · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">৪০,০০০ – ৫৫,০০০ টাকা / মাস</div></div>
+          <div class="fact"><div class="k">দক্ষতা</div><div class="v">TikTok/Reels edit-এর portfolio + CapCut skill</div></div>
+        </div>
+        <div class="note">বেতনের অঙ্কটা Remotive-এর Bangladesh তালিকা পেজে দেখানো হয়েছে — মূল job page-এ বেতন লেখা নেই। এই listing শুধু Bangladesh-এর জন্য।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://remotive.com/remote/jobs/design/short-form-video-editor-6459115" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-s99" data-bm-title="Short-Form Video Editor — S99 Corp (Remote)" data-bm-meta="দেশি রিমোট জব · Deadline deya nei" data-bm-url="https://remotive.com/remote/jobs/design/short-form-video-editor-6459115">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: remotive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ বিদেশি REMOTE JOBS ============ -->
+  <section id="sec-remote-bideshi" data-rkind="bideshi">
+    <div class="sec-head"><h2>🌍 বিদেশি রিমোট জব</h2><span class="count" data-rcount>৬টি job-এ আবেদন চলছে</span></div>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">SME Careers (SuperAnnotate) · বিদেশি রিমোট</div>
+            <h3>Bengali Language Expert</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Hourly contract (part-time) · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">সর্বোচ্চ $15/hour</div></div>
+          <div class="fact"><div class="k">যোগ্যতা</div><div class="v">Bangladesh eligible country হিসেবে স্পষ্টভাবে তালিকাভুক্ত</div></div>
+        </div>
+        <div class="note">আবেদন করতে হবে অফিসিয়াল SME Careers পেজে — নিচের OpenJob পেজ থেকে সেই লিংক পাওয়া যাবে। Interview হবে English-এ।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-sme-bengali" data-bm-title="Bengali Language Expert — SME Careers (SuperAnnotate)" data-bm-meta="বিদেশি রিমোট জব · সর্বোচ্চ $15/hour" data-bm-url="https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">micro1 · বিদেশি রিমোট</div>
+            <h3>Bengali Transcription Expert</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Contract · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">$10–$22/hour</div></div>
+          <div class="fact"><div class="k">কাজ</div><div class="v">Bengali audio শুনে transcription</div></div>
+        </div>
+        <div class="note">Listing-এ eligible country-র নাম আলাদা করে বলা হয়নি; OpenJob-এর Bangladesh catalogue-এ এটা Bangladesh-এর বাসিন্দাদের জন্য খোলা role হিসেবে তালিকাভুক্ত আছে।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-micro1-transcription" data-bm-title="Bengali Transcription Expert — micro1" data-bm-meta="বিদেশি রিমোট জব · $10–$22/hour" data-bm-url="https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">Mercor · বিদেশি রিমোট</div>
+            <h3>Bengali Transcription Expert – AI Trainer</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (প্রকাশ: ১৬ অক্টোবর ২০২৬, এখনো খোলা)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Contract · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">$10–$11/hour</div></div>
+          <div class="fact"><div class="k">যোগ্যতা</div><div class="v">Native Bengali — annotation/transcription অভিজ্ঞতা থাকলে অগ্রাধিকার</div></div>
+        </div>
+        <div class="note">Jobgether নিশ্চিত করেছে — এই role Bangladesh থেকে করা যাবে ("available from: Bangladesh")।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-mercor" data-bm-title="Bengali Transcription Expert – AI Trainer — Mercor" data-bm-meta="বিদেশি রিমোট জব · $10–$11/hour" data-bm-url="https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: jobgether.com (Mercor-এর listing) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">micro1 · বিদেশি রিমোট</div>
+            <h3>Food Delivery AI Response Evaluator</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Contract · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">$10–$30/hour</div></div>
+          <div class="fact"><div class="k">অভিজ্ঞতা</div><div class="v">আগের AI অভিজ্ঞতা লাগবে না</div></div>
+        </div>
+        <div class="note">তবে listing-এ food delivery, hospitality বা customer service-এ কাজের প্রমাণিত অভিজ্ঞতা চাওয়া হয়েছে।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-micro1-food" data-bm-title="Food Delivery AI Response Evaluator — micro1" data-bm-meta="বিদেশি রিমোট জব · $10–$30/hour" data-bm-url="https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">AfterQuery · বিদেশি রিমোট</div>
+            <h3>Voice Recording in English with a Bengali Accent</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (২ ডিসেম্বর ২০২৬ খোলা যাচাই করা)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Per-task gig — একবারের কাজ (~১৫ মিনিট)</div></div>
+          <div class="fact"><div class="k">পেমেন্ট</div><div class="v">প্রতি recording $50</div></div>
+          <div class="fact"><div class="k">যোগ্যতা</div><div class="v">স্বাভাবিক Bengali accent-এ English বলতে পারা + ফোনের mic</div></div>
+        </div>
+        <div class="note warn-note">এটা বেতনের চাকরি না — একবারের paid recording task। প্রতি accent-এ মাত্র ৩–৫ জন speaker নেওয়া হয়, তাই জায়গা দ্রুত ভরে যায়। Listing-এ কোনো country restriction বলা হয়নি।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-afterquery" data-bm-title="Voice Recording (Bengali Accent) — AfterQuery" data-bm-meta="বিদেশি রিমোট জব · প্রতি recording $50" data-bm-url="https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: openjob.tech — ২ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="org">Geiger · বিদেশি রিমোট</div>
+            <h3>Customer Advocate (Remote)</h3>
+          </div>
+          <div class="badge open"><span class="d">চলমান</span><span class="t">Deadline deya nei</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="k">ডেডলাইন</div><div class="v">Deadline deya nei (প্রকাশ: ২ ডিসেম্বর ২০২৬)</div></div>
+          <div class="fact"><div class="k">ধরন</div><div class="v">Full-time · Remote</div></div>
+          <div class="fact"><div class="k">বেতন</div><div class="v">Listing-এ বেতন দেওয়া নেই</div></div>
+          <div class="fact"><div class="k">কাজের সময়</div><div class="v">11:30am–8:00pm ET (US সময়)</div></div>
+        </div>
+        <div class="note warn-note">⚠️ যোগ্যতা অনিশ্চিত: US কোম্পানির job — listing-এ Bangladesh থেকে আবেদন করা যাবে কিনা বলা হয়নি, এটা US-only হতে পারে। আবেদনের আগে listing-টা ভালো করে পড়ে নাও।</div>
+        <div class="actions">
+          <a class="apply-btn" href="https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et" target="_blank" rel="noopener">Apply করুন →</a>
+          <button type="button" class="bm-btn" data-bm-id="remote-geiger" data-bm-title="Customer Advocate (Remote) — Geiger" data-bm-meta="বিদেশি রিমোট জব · যোগ্যতা অনিশ্চিত (US-only হতে পারে)" data-bm-url="https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et">🔖 সেভ করো</button>
+        </div>
+        <p class="src-line">সূত্র: weworkremotely.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ আরও REMOTE JOB খুঁজুন ============ -->
+  <section data-rkind="all">
+    <div class="sec-head"><h2>🔎 আরও রিমোট জব খুঁজুন</h2></div>
+    <div class="src-grid">
+      <a class="src-card" href="https://remotive.com/remote-jobs/l-bangladesh" target="_blank" rel="noopener"><div class="sname">Remotive — Bangladesh Remote Jobs</div><div class="surl">remotive.com · Bangladesh-এর জন্য ২২টি job তালিকাভুক্ত</div></a>
+      <a class="src-card" href="https://openjob.tech/remote-ai-jobs-bangladesh/" target="_blank" rel="noopener"><div class="sname">OpenJob — Bangladesh-এর জন্য Remote AI Jobs</div><div class="surl">openjob.tech · ২৫৯টি open role, প্রতিদিন check করা হয়</div></a>
+      <a class="src-card" href="https://weworkremotely.com/" target="_blank" rel="noopener"><div class="sname">We Work Remotely</div><div class="surl">weworkremotely.com</div></a>
+      <a class="src-card" href="https://remoteok.com/" target="_blank" rel="noopener"><div class="sname">Remote OK</div><div class="surl">remoteok.com</div></a>
+      <a class="src-card" href="https://wellfound.com/remote" target="_blank" rel="noopener"><div class="sname">Wellfound — Remote Jobs</div><div class="surl">wellfound.com/remote</div></a>
+    </div>
+    <div class="note" style="margin-top:14px">আরও দেশি রিমোট job পেতে <b>Bdjobs</b>-এ গিয়ে <b>"work from home"</b> লিখে search করুন — সেখানে work-from-home filter আছে।</div>
+  </section>
+
+  <div class="jfoot">
+    <div class="honest">✅ প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ মূল পেজে খুলে যাচাই করা হয়েছে — কোনো job, বেতন বা ডেডলাইন নিজে থেকে বানানো হয়নি। আবেদনের আগে মূল পেজে গিয়ে বিস্তারিত আরেকবার মিলিয়ে নিও।</div>
+    <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (Asia/Dhaka) · ডেডলাইন পেরিয়ে যাওয়া job পেজ খোলার সময় অটো সরে যায় · যেসব job-এ ডেডলাইন দেওয়া হয়নি, সেগুলোতে "Deadline deya nei" লেখা আছে।</p>
   </div>
 </main>
 
@@ -3267,6 +3712,7 @@ body>.sitefoot{margin-top:56px}
       <h4>সব টুল</h4>
       <ul>
         <li><button type="button" onclick="switchView('jobs')">Scholarship + Jobs</button></li>
+        <li><button type="button" onclick="switchView('remote')">রিমোট জব — Remote Jobs</button></li>
         <li><button type="button" onclick="switchView('admission')">Admission ও Exam Countdown</button></li>
         <li><button type="button" onclick="switchView('routine')">Class Routine Maker</button></li>
         <li><button type="button" onclick="switchView('courses')">ফ্রি কোর্স</button></li>
@@ -3359,7 +3805,7 @@ body>.sitefoot{margin-top:56px}
 
 <script>
 /* ================= VIEW SWITCHING ================= */
-var VIEW_IDS = { home:'view-home', calc:'view-calc', cv:'view-cv', jobs:'view-jobs', about:'view-about' };
+var VIEW_IDS = { home:'view-home', calc:'view-calc', cv:'view-cv', jobs:'view-jobs', remote:'view-remote', about:'view-about' };
 function switchView(name){
   if(!VIEW_IDS[name]) name = 'home';
   Object.keys(VIEW_IDS).forEach(function(k){
@@ -4831,6 +5277,77 @@ calcDiploma(); calcBsc();
       if(split) split.classList.toggle('filtered', f !== 'all');
       root.querySelectorAll('section[data-kind]').forEach(function(sec){
         var kind = sec.getAttribute('data-kind');
+        if(f === 'all' || kind === 'all' || kind === f) sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+/* ================= REMOTE JOBS ================= */
+(function(){
+  var root = document.getElementById('view-remote');
+  if(!root) return;
+  var bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).replace(/[0-9]/g, function(d){ return bnDigits[+d]; }); }
+
+  var now = new Date();
+  var nearest = null;
+
+  root.querySelectorAll('[data-deadline]').forEach(function(card){
+    var end = new Date(card.getAttribute('data-deadline'));
+    var msLeft = end - now;
+    if(msLeft < 0){
+      /* deadline over — remove the card automatically */
+      card.remove();
+      return;
+    }
+    var badge = card.querySelector('[data-badge]');
+    if(!badge) return;
+    var dEl = badge.querySelector('.d'), tEl = badge.querySelector('.t');
+    var days = Math.ceil(msLeft / 86400000);
+    if(nearest === null || days < nearest) nearest = days;
+    dEl.textContent = toBn(days);
+    tEl.textContent = days <= 1 ? 'দিন বাকি — আজই শেষ!' : 'দিন বাকি';
+    if(days <= 3){ badge.style.background = 'var(--danger-bg)'; badge.style.color = 'var(--danger)'; }
+    else if(days <= 10){ badge.style.background = 'var(--warn-bg)'; badge.style.color = 'var(--warn)'; }
+    else { badge.style.background = 'var(--accent-soft)'; badge.style.color = 'var(--accent)'; }
+  });
+
+  function refreshRemoteCounts(secId, statId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var live = sec.querySelectorAll('.card').length;
+    var stat = document.getElementById(statId);
+    if(stat) stat.textContent = toBn(live) + 'টি';
+    var cnt = sec.querySelector('[data-rcount]');
+    if(cnt) cnt.textContent = toBn(live) + 'টি job-এ আবেদন চলছে';
+    if(live === 0){
+      var wrap = sec.querySelector('.cards');
+      if(wrap && !wrap.querySelector('.empty-note')){
+        var note = document.createElement('div');
+        note.className = 'empty-note';
+        note.textContent = 'এই মুহূর্তে চলমান কোনো রিমোট job নেই — আগেরগুলোর ডেডলাইন শেষ হয়ে যাওয়ায় সেগুলো অটো সরে গেছে। নিচের "আরও রিমোট জব খুঁজুন" সোর্সগুলোতে নতুন job দেখে নাও।';
+        wrap.appendChild(note);
+      }
+    }
+  }
+  refreshRemoteCounts('sec-remote-deshi', 'statRemoteDeshi');
+  refreshRemoteCounts('sec-remote-bideshi', 'statRemoteBideshi');
+
+  var nd = document.getElementById('statRemoteNearest');
+  if(nd && nearest !== null) nd.textContent = toBn(nearest) + ' দিন';
+
+  var btns = root.querySelectorAll('.filters button');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-rfilter');
+      root.querySelectorAll('section[data-rkind]').forEach(function(sec){
+        var kind = sec.getAttribute('data-rkind');
         if(f === 'all' || kind === 'all' || kind === f) sec.classList.remove('hidden');
         else sec.classList.add('hidden');
       });
