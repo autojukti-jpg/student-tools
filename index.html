@@ -80,6 +80,17 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 #view-remote{max-width:1180px}
 #view-about{max-width:1020px}
 #view-privacy{max-width:1020px}
+#view-other{max-width:1080px}
+/* ---------- 5-page nav bar (Home / Job / Course / About / Other) ---------- */
+.pagenav{background:var(--green-dark);border-bottom:3px solid var(--gold)}
+.pagenav-in{max-width:1180px;margin:0 auto;padding:8px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pagenav .navbtn{border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#D9E4F8;font-size:15px;border-radius:12px;padding:9px 6px;text-align:center;line-height:1.25}
+.pagenav .navbtn small{display:block;font-size:11.5px;font-weight:500;color:#A9C3F7;margin-top:1px}
+.pagenav .navbtn:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+.pagenav .navbtn.active{background:var(--gold);color:#0A1F44;border-color:var(--gold)}
+.pagenav .navbtn.active small{color:#5C4300}
+@media(max-width:640px){.pagenav-in{padding:7px 8px;gap:5px}.pagenav .navbtn{font-size:12.5px;padding:8px 2px;border-radius:10px}.pagenav .navbtn small{font-size:10px}}
+.other-note{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15.5px;margin-bottom:6px}
 .view.active{display:block;animation:vfade .25s ease}
 @keyframes vfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
@@ -1335,33 +1346,42 @@ body>.sitefoot{margin-top:56px}
     <div class="menu-wrap">
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ মেনু <span class="chev" aria-hidden="true">▾</span></button>
       <div class="menu-panel" id="menuPanel" hidden>
-        <div class="menu-groups">
+        <div class="menu-groups" style="grid-template-columns:1fr 1fr">
           <div class="menu-group">
-            <h4>প্রধান টুল</h4>
-            <button class="menu-item navbtn active" type="button" data-view="home">🏠 হোম</button>
+            <h4>পেজ — মোট ৫টি</h4>
+            <button class="menu-item navbtn active" type="button" data-view="home">🏠 Home Page — হোম</button>
+            <button class="menu-item navbtn" type="button" data-view="jobs">💼 Job Page — জব, স্কলারশিপ ও রিমোট জব</button>
+            <button class="menu-item navbtn" type="button" data-view="courses">🎓 Course Page — ফ্রি কোর্স</button>
+            <button class="menu-item navbtn" type="button" data-view="about">🤝 About Page — আমাদের সম্পর্কে</button>
+            <button class="menu-item navbtn" type="button" data-view="other">📦 Other Page — অন্যান্য সব টুল</button>
+          </div>
+          <div class="menu-group">
+            <h4>Other Page-এর ভিতরে যা আছে</h4>
             <button class="menu-item navbtn" type="button" data-view="calc">🧮 CGPA Calculator</button>
             <button class="menu-item navbtn" type="button" data-view="result">📋 ফলাফল দেখুন</button>
             <button class="menu-item navbtn" type="button" data-view="cv">📄 CV Maker</button>
-          </div>
-          <div class="menu-group">
-            <h4>পড়াশোনা</h4>
             <button class="menu-item navbtn" type="button" data-view="admission">🏛️ Admission</button>
             <button class="menu-item navbtn" type="button" data-view="routine">🗓️ Routine</button>
-            <button class="menu-item navbtn" type="button" data-view="courses">🎓 ফ্রি কোর্স</button>
             <button class="menu-item navbtn" type="button" data-view="books">📖 বই</button>
-          </div>
-          <div class="menu-group">
-            <h4>চাকরি ও সুযোগ</h4>
-            <button class="menu-item navbtn" type="button" data-view="jobs">🎓 Scholarship + Jobs</button>
-            <button class="menu-item sub" type="button" id="menuRemoteBtn">🌐 রিমোট জব — Jobs-এর ভিতরে</button>
             <button class="menu-item navbtn" type="button" data-view="saved">🔖 সেভ করা</button>
-            <button class="menu-item navbtn" type="button" data-view="about">🤝 About</button>
+            <button class="menu-item sub" type="button" id="menuRemoteBtn">🌐 রিমোট জব — Job Page-এর ভিতরে</button>
           </div>
         </div>
       </div>
     </div>
     <button class="login-btn" id="loginBtn" type="button">👤 লগইন</button>
     <span class="user-chip" id="userChip" hidden><span class="uavatar" id="userAvatar">?</span><span id="userName"></span><button class="logout-btn" id="logoutBtn" type="button">লগআউট</button></span>
+  </div>
+</nav>
+
+<!-- ================= 5 PAGES NAV: Home / Job / Course / About / Other ================= -->
+<nav class="pagenav" aria-label="প্রধান ৫টি পেজ">
+  <div class="pagenav-in">
+    <button class="navbtn active" type="button" data-view="home">🏠 Home<small>হোম পেজ</small></button>
+    <button class="navbtn" type="button" data-view="jobs">💼 Job<small>জব পেজ</small></button>
+    <button class="navbtn" type="button" data-view="courses">🎓 Course<small>কোর্স পেজ</small></button>
+    <button class="navbtn" type="button" data-view="about">🤝 About<small>অ্যাবাউট পেজ</small></button>
+    <button class="navbtn" type="button" data-view="other">📦 Other<small>অন্যান্য পেজ</small></button>
   </div>
 </nav>
 
@@ -3724,6 +3744,93 @@ body>.sitefoot{margin-top:56px}
   <div id="savedList"></div>
 </main>
 
+<!-- ================= OTHER PAGE ================= -->
+<main id="view-other" class="view" hidden>
+  <div class="tool-head">
+    <h2>Other Page — <span>অন্যান্য সব টুল</span></h2>
+    <p>Home, Job, Course আর About — এই ৪ পেজের বাইরে বাকি সব টুল এখানে, এই এক পেজে। যেটা লাগবে সেটায় চাপ দিলেই সেই টুলের পেজ খুলবে।</p>
+  </div>
+
+  <div class="other-note">📌 এই সাইটে মোট <b>৫টি পেজ</b> — <b>🏠 Home</b> · <b>💼 Job</b> (স্কলারশিপ, চাকরি ও রিমোট জব) · <b>🎓 Course</b> (ফ্রি কোর্স) · <b>🤝 About</b> · <b>📦 Other</b> (এই পেজ)। উপরের বার থেকে যেকোনো পেজে যাওয়া যায়।</div>
+
+  <div class="tool-grid">
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🧮</div>
+      <h2>CGPA / GPA Calculator</h2>
+      <p>Diploma, BSc, SSC ও HSC — নম্বর বা গ্রেড বসালেই সাথে সাথে CGPA / GPA হিসাব।</p>
+      <button class="open-btn" onclick="switchView('calc')">Calculator খোলো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">📋</div>
+      <h2>ফলাফল দেখুন</h2>
+      <p>Diploma, SSC, HSC ও BSc — চারটা পরীক্ষার অফিসিয়াল রেজাল্ট এক জায়গায়, PDFসহ।</p>
+      <button class="open-btn" onclick="switchView('result')">ফলাফল দেখো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">📄</div>
+      <h2>CV Maker</h2>
+      <p>ফর্মে তথ্য বসিয়ে সুন্দর CV বানাও — ডাউনলোডের পর এক ক্লিকে এই CV দিয়েই জব খোঁজা যায়।</p>
+      <button class="open-btn" onclick="switchView('cv')">CV বানাও →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🏛️</div>
+      <h2>Admission তথ্য</h2>
+      <p>সব বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার তারিখ, অফিসিয়াল সাইটের লিংক আর পরীক্ষার কাউন্টডাউন।</p>
+      <button class="open-btn" onclick="switchView('admission')">Admission দেখো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🗓️</div>
+      <h2>Class Routine Maker</h2>
+      <p>দিন, সময়, সাবজেক্ট আর শিক্ষক/রুম বসিয়ে সাপ্তাহিক ক্লাস রুটিন বানাও — PDF ডাউনলোডসহ।</p>
+      <button class="open-btn" onclick="switchView('routine')">রুটিন বানাও →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">📖</div>
+      <h2>বই — NCTB পাঠ্যবই</h2>
+      <p>নবম-দশম শ্রেণির NCTB পাঠ্যবইয়ের PDF — নাম দিয়ে খুঁজে সরাসরি পড়া বা ডাউনলোড করা যায়।</p>
+      <button class="open-btn" onclick="switchView('books')">বই দেখো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🔖</div>
+      <h2>সেভ করা (Bookmark)</h2>
+      <p>পছন্দের স্কলারশিপ, চাকরি বা ভর্তি তথ্য যেগুলো 🔖 দিয়ে সেভ করেছো — সব এক জায়গায়।</p>
+      <button class="open-btn" onclick="switchView('saved')">সেভ করা দেখো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">💼</div>
+      <h2>Job Page-এ যাও</h2>
+      <p>স্কলারশিপ, সরকারি-বেসরকারি চাকরি আর দেশি-বিদেশি রিমোট জব — সব Job Page-এ।</p>
+      <button class="open-btn" onclick="switchView('jobs')">Job Page খোলো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🎓</div>
+      <h2>Course Page-এ যাও</h2>
+      <p>Harvard, Stanford, Google-সহ বিশ্বের সেরা প্রতিষ্ঠানের যাচাই করা ফ্রি অনলাইন কোর্স।</p>
+      <button class="open-btn" onclick="switchView('courses')">Course Page খোলো →</button>
+      </div>
+    </article>
+  </div>
+
+  <p class="shell-foot">Student Tools — ৫টি পেজ: Home · Job · Course · About · Other<br />তৈরি করেছে <b>AutoJukti</b> · <a href="#privacy" onclick="switchView('privacy');return false;">Privacy Policy</a></p>
+</main>
+
 <!-- ================= AI CHAT ASSISTANT ================= -->
 <footer class="sitefoot">
   <div class="sitefoot-in">
@@ -3732,13 +3839,13 @@ body>.sitefoot{margin-top:56px}
       <p>বাংলাদেশের শিক্ষার্থীদের জন্য CGPA হিসাব, অফিসিয়াল রেজাল্ট, CV তৈরি, স্কলারশিপ ও চাকরির বিজ্ঞপ্তি, ভর্তি তথ্য, ফ্রি কোর্স আর পাঠ্যবই — পড়াশোনা থেকে প্রথম চাকরি পর্যন্ত সব টুল এক ওয়েবসাইটে।</p>
     </div>
     <div>
-      <h4>দ্রুত লিংক</h4>
+      <h4>৫টি পেজ</h4>
       <ul>
-        <li><button type="button" onclick="switchView('home')">হোম</button></li>
-        <li><button type="button" onclick="switchView('calc')">CGPA Calculator</button></li>
-        <li><button type="button" onclick="switchView('result')">ফলাফল দেখুন</button></li>
-        <li><button type="button" onclick="switchView('cv')">CV Maker</button></li>
-        <li><button type="button" onclick="switchView('about')">About — AutoJukti</button></li>
+        <li><button type="button" onclick="switchView('home')">🏠 Home Page — হোম</button></li>
+        <li><button type="button" onclick="switchView('jobs')">💼 Job Page — জব</button></li>
+        <li><button type="button" onclick="switchView('courses')">🎓 Course Page — কোর্স</button></li>
+        <li><button type="button" onclick="switchView('about')">🤝 About Page — AutoJukti</button></li>
+        <li><button type="button" onclick="switchView('other')">📦 Other Page — অন্যান্য টুল</button></li>
       </ul>
     </div>
     <div>
@@ -5646,6 +5753,7 @@ calcDiploma(); calcBsc();
   VIEW_IDS.books = 'view-books';
   VIEW_IDS.saved = 'view-saved';
   VIEW_IDS.privacy = 'view-privacy';
+  VIEW_IDS.other = 'view-other';
   var hash = (location.hash || '').replace('#','');
   if(VIEW_IDS[hash] && hash !== 'home') switchView(hash);
   window.addEventListener('hashchange', function(){
