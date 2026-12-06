@@ -54,6 +54,21 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 .navbtn{border:1.5px solid transparent;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:14.5px;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
 .navbtn:hover{color:var(--ink)}
 .navbtn.active{background:var(--green);color:#fff}
+.menu-wrap{position:relative;margin-left:auto}
+.menu-btn{border:0;background:var(--green);color:#fff;font-family:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:10px 22px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.menu-btn:hover{background:var(--green-dark)}
+.menu-btn .chev{font-size:12px;transition:transform .2s ease}
+.menu-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.menu-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(680px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(10,31,68,.22);padding:18px;z-index:80;max-height:calc(100vh - 110px);overflow-y:auto}
+.menu-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:640px){.menu-groups{grid-template-columns:1fr}.menu-panel{position:fixed;top:168px;left:12px;right:12px;width:auto;padding:14px;max-height:calc(100vh - 190px)}}
+.menu-group h4{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.menu-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:600;font-size:15px;border-radius:12px;padding:11px 12px;cursor:pointer;min-height:44px}
+.menu-item:hover{background:var(--green-soft)}
+.menu-item.active{background:var(--green);color:#fff}
+.menu-item.sub{font-size:14px;color:var(--muted);padding-left:34px}
+.menu-item.sub:hover{color:var(--ink)}
+.menu-item.sub.active{color:#fff}
 @media(max-width:640px){.brand small{display:none}.navbtn{font-size:13px;padding:8px 10px}.brand{font-size:17px}.mainnav{position:static}#view-calc .tabs{top:8px !important}#view-result .tabs{top:8px !important}}
 
 /* ---------- views ---------- */
@@ -779,6 +794,7 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 #view-jobs .remote-banner .rb-t{font-size:1.15rem;font-weight:700;line-height:1.45}
 #view-jobs .remote-banner .rb-s{font-size:.95rem;opacity:.88}
 #view-jobs .remote-banner button{font-family:inherit;background:#fff;color:var(--accent);border:0;border-radius:11px;padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer;min-height:44px}
+#view-jobs #view-remote{margin-top:44px;padding-top:34px;border-top:2px dashed var(--jline)}
 @media (prefers-color-scheme: dark){#view-jobs .remote-banner button{background:var(--jsurface);color:var(--accent)}}
 
 /* ================= REDESIGN: Poulls-style green frame, ticker, hero, about, chat ================= */
@@ -1316,18 +1332,34 @@ body>.sitefoot{margin-top:56px}
 <nav class="mainnav" aria-label="Student Tools">
   <div class="mainnav-in">
     <div class="brand"><span class="dotlogo">🎓</span><span>Student Tools<small>ছাত্রদের সব টুল, এক ওয়েবসাইটে</small></span></div>
-    <button class="navbtn active" data-view="home">🏠 হোম</button>
-    <button class="navbtn" data-view="calc">🧮 CGPA Calculator</button>
-    <button class="navbtn" data-view="result">📋 ফলাফল দেখুন</button>
-    <button class="navbtn" data-view="cv">📄 CV Maker</button>
-    <button class="navbtn" data-view="jobs">🎓 Scholarship + Jobs</button>
-    <button class="navbtn" data-view="remote">🌐 রিমোট জব</button>
-    <button class="navbtn" data-view="admission">🏛️ Admission</button>
-    <button class="navbtn" data-view="routine">🗓️ Routine</button>
-    <button class="navbtn" data-view="courses">🎓 ফ্রি কোর্স</button>
-    <button class="navbtn" data-view="books">📖 বই</button>
-    <button class="navbtn" data-view="saved">🔖 সেভ করা</button>
-    <button class="navbtn" data-view="about">🤝 About</button>
+    <div class="menu-wrap">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ মেনু <span class="chev" aria-hidden="true">▾</span></button>
+      <div class="menu-panel" id="menuPanel" hidden>
+        <div class="menu-groups">
+          <div class="menu-group">
+            <h4>প্রধান টুল</h4>
+            <button class="menu-item navbtn active" type="button" data-view="home">🏠 হোম</button>
+            <button class="menu-item navbtn" type="button" data-view="calc">🧮 CGPA Calculator</button>
+            <button class="menu-item navbtn" type="button" data-view="result">📋 ফলাফল দেখুন</button>
+            <button class="menu-item navbtn" type="button" data-view="cv">📄 CV Maker</button>
+          </div>
+          <div class="menu-group">
+            <h4>পড়াশোনা</h4>
+            <button class="menu-item navbtn" type="button" data-view="admission">🏛️ Admission</button>
+            <button class="menu-item navbtn" type="button" data-view="routine">🗓️ Routine</button>
+            <button class="menu-item navbtn" type="button" data-view="courses">🎓 ফ্রি কোর্স</button>
+            <button class="menu-item navbtn" type="button" data-view="books">📖 বই</button>
+          </div>
+          <div class="menu-group">
+            <h4>চাকরি ও সুযোগ</h4>
+            <button class="menu-item navbtn" type="button" data-view="jobs">🎓 Scholarship + Jobs</button>
+            <button class="menu-item sub" type="button" id="menuRemoteBtn">🌐 রিমোট জব — Jobs-এর ভিতরে</button>
+            <button class="menu-item navbtn" type="button" data-view="saved">🔖 সেভ করা</button>
+            <button class="menu-item navbtn" type="button" data-view="about">🤝 About</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <button class="login-btn" id="loginBtn" type="button">👤 লগইন</button>
     <span class="user-chip" id="userChip" hidden><span class="uavatar" id="userAvatar">?</span><span id="userName"></span><button class="logout-btn" id="logoutBtn" type="button">লগআউট</button></span>
   </div>
@@ -2242,7 +2274,7 @@ body>.sitefoot{margin-top:56px}
   <div>
     <span class="kicker"><span class="dot"></span> ডিসেম্বর ২০২৬ — এই মাসের বিজ্ঞপ্তি</span>
     <div class="jtitle">স্কলারশিপ ও চাকরি<br><span class="en">Scholarship + Jobs</span></div>
-    <p class="lede">এই মাসের যাচাই করা স্কলারশিপ আর সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি — শুধু অফিসিয়াল নোটিশ থেকে নেওয়া। বাম দিকে স্কলারশিপ, ডান দিকে চাকরি; প্রতিটা কার্ডের নিচে ধাপে ধাপে লেখা আছে কীভাবে আবেদন করবে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এই পেজ থেকে অটো সরে যায়।</p>
+    <p class="lede">এই মাসের যাচাই করা স্কলারশিপ আর সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি — শুধু অফিসিয়াল নোটিশ থেকে নেওয়া। বাম দিকে স্কলারশিপ, ডান দিকে চাকরি — আর এই পেজের নিচেই আছে দেশি ও বিদেশি রিমোট জব; প্রতিটা কার্ডের নিচে ধাপে ধাপে লেখা আছে কীভাবে আবেদন করবে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এই পেজ থেকে অটো সরে যায়।</p>
     <div class="meta-row">
       <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (সকাল, ঢাকা)</span>
       <span class="stamp">🔄 এই পেজ <b>প্রতি মাসে একবার</b> হালনাগাদ হয় — নতুন মাসের সব বিজ্ঞপ্তি এখানে যোগ হয়</span>
@@ -2256,18 +2288,19 @@ body>.sitefoot{margin-top:56px}
     <div class="stat urgent"><div class="num" id="nearestDays">—</div><div class="lbl">সবচেয়ে কাছের ডেডলাইন: PMEAT উপবৃত্তি, ৮ ডিসেম্বর</div></div>
   </div>
 
-  <nav class="filters" aria-label="ফিল্টার">
+  <nav class="filters" id="jobsFilters" aria-label="ফিল্টার">
     <button type="button" data-filter="all" aria-pressed="true">সবগুলো</button>
     <button type="button" data-filter="scholarship" aria-pressed="false">🎓 স্কলারশিপ</button>
     <button type="button" data-filter="job" aria-pressed="false">💼 চাকরি</button>
+    <button type="button" data-filter="remote" aria-pressed="false">🌐 রিমোট জব</button>
   </nav>
 
   <div class="remote-banner">
     <div>
-      <div class="rb-t">🌐 বাসায় বসে কাজ — রিমোট জবের আলাদা পেজ</div>
+      <div class="rb-t">🌐 বাসায় বসে কাজ — রিমোট জব এই পেজেই নিচে</div>
       <div class="rb-s">দেশি ও বিদেশি যাচাই করা রিমোট জব — ছাত্র ও ফ্রেশাররাও আবেদন করতে পারবে।</div>
     </div>
-    <button type="button" onclick="switchView('remote')">রিমোট জব দেখো →</button>
+    <button type="button" onclick="document.getElementById('view-remote').scrollIntoView({behavior:'smooth'})">রিমোট জব দেখো ↓</button>
   </div>
 
   <div class="split-wrap" id="splitWrap">
@@ -2793,15 +2826,13 @@ body>.sitefoot{margin-top:56px}
     <div class="honest">✅ সব তথ্য অফিসিয়াল নোটিশ থেকে নেওয়া — নিজের থেকে কিছু বানানো হয়নি। আবেদনের আগে অফিসিয়াল লিংকে গিয়ে নোটিশটা আরেকবার মিলিয়ে নিও।</div>
     <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (সকাল, Asia/Dhaka) · এই পেজ প্রতি মাসে একবার হালনাগাদ হয় · ডেডলাইন পেরিয়ে যাওয়া বিজ্ঞপ্তি পেজ খোলার সময় অটো সরে যায়।</p>
   </div>
-</main>
 
-<!-- ================= REMOTE JOBS ================= -->
-<main id="view-remote" class="view" hidden>
-  <button type="button" class="backlink" onclick="switchView('jobs')">← Scholarship + Jobs পেজে ফিরে যাও</button>
+  <!-- ============ REMOTE JOBS (Jobs-এর ভিতরে) ============ -->
+<section id="view-remote" data-kind="remote">
   <div>
     <span class="kicker"><span class="dot"></span> রিমোট জব — বাসায় বসে কাজ</span>
     <div class="jtitle">রিমোট জব<br><span class="en">Remote Jobs</span></div>
-    <p class="lede">দেশি ও বিদেশি কোম্পানির যাচাই করা রিমোট জব — সব পাসের (SSC / HSC / Honours) ছাত্র ও ফ্রেশারদের জন্য। নিচের প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ খোলা আছে কিনা মূল পেজে গিয়ে যাচাই করা হয়েছে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এই পেজ থেকে অটো সরে যায়।</p>
+    <p class="lede">দেশি ও বিদেশি কোম্পানির যাচাই করা রিমোট জব — সব পাসের (SSC / HSC / Honours) ছাত্র ও ফ্রেশারদের জন্য। নিচের প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ খোলা আছে কিনা মূল পেজে গিয়ে যাচাই করা হয়েছে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এখান থেকে অটো সরে যায়।</p>
     <div class="meta-row">
       <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (ঢাকা)</span>
       <span class="stamp">⏳ ডেডলাইন শেষ হলে কার্ড <b>অটো মুছে যায়</b></span>
@@ -2816,7 +2847,7 @@ body>.sitefoot{margin-top:56px}
     <div class="stat urgent"><div class="num" id="statRemoteNearest">—</div><div class="lbl">সবচেয়ে কাছের ডেডলাইন</div></div>
   </div>
 
-  <nav class="filters" aria-label="রিমোট জব ফিল্টার">
+  <nav class="filters" id="remoteFilters" aria-label="রিমোট জব ফিল্টার">
     <button type="button" data-rfilter="all" aria-pressed="true">সবগুলো</button>
     <button type="button" data-rfilter="deshi" aria-pressed="false">🇧🇩 দেশি</button>
     <button type="button" data-rfilter="bideshi" aria-pressed="false">🌍 বিদেশি</button>
@@ -3119,7 +3150,9 @@ body>.sitefoot{margin-top:56px}
     <div class="honest">✅ প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ মূল পেজে খুলে যাচাই করা হয়েছে — কোনো job, বেতন বা ডেডলাইন নিজে থেকে বানানো হয়নি। আবেদনের আগে মূল পেজে গিয়ে বিস্তারিত আরেকবার মিলিয়ে নিও।</div>
     <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (Asia/Dhaka) · ডেডলাইন পেরিয়ে যাওয়া job পেজ খোলার সময় অটো সরে যায় · যেসব job-এ ডেডলাইন দেওয়া হয়নি, সেগুলোতে "Deadline deya nei" লেখা আছে।</p>
   </div>
+</section>
 </main>
+
 
 <!-- ================= ADMISSION + EXAM COUNTDOWN ================= -->
 <main id="view-admission" class="view" hidden>
@@ -3712,7 +3745,7 @@ body>.sitefoot{margin-top:56px}
       <h4>সব টুল</h4>
       <ul>
         <li><button type="button" onclick="switchView('jobs')">Scholarship + Jobs</button></li>
-        <li><button type="button" onclick="switchView('remote')">রিমোট জব — Remote Jobs</button></li>
+        <li><button type="button" onclick="switchView('jobs');setTimeout(function(){var e=document.getElementById('view-remote');if(e)e.scrollIntoView({behavior:'smooth'});},120)">রিমোট জব — Remote Jobs (Jobs-এর ভিতরে)</button></li>
         <li><button type="button" onclick="switchView('admission')">Admission ও Exam Countdown</button></li>
         <li><button type="button" onclick="switchView('routine')">Class Routine Maker</button></li>
         <li><button type="button" onclick="switchView('courses')">ফ্রি কোর্স</button></li>
@@ -3805,7 +3838,7 @@ body>.sitefoot{margin-top:56px}
 
 <script>
 /* ================= VIEW SWITCHING ================= */
-var VIEW_IDS = { home:'view-home', calc:'view-calc', cv:'view-cv', jobs:'view-jobs', remote:'view-remote', about:'view-about' };
+var VIEW_IDS = { home:'view-home', calc:'view-calc', cv:'view-cv', jobs:'view-jobs', about:'view-about' };
 function switchView(name){
   if(!VIEW_IDS[name]) name = 'home';
   Object.keys(VIEW_IDS).forEach(function(k){
@@ -3825,6 +3858,40 @@ function switchView(name){
 document.querySelectorAll('.navbtn').forEach(function(b){
   b.addEventListener('click', function(){ switchView(b.getAttribute('data-view')); });
 });
+/* ---- single Menu button: open/close the grouped panel ---- */
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var panel = document.getElementById('menuPanel');
+  if(!btn || !panel) return;
+  function closeMenu(){
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded','false');
+  }
+  window.__closeMenu = closeMenu;
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){ if(!panel.hidden) closeMenu(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+  panel.querySelectorAll('.navbtn').forEach(function(b){
+    b.addEventListener('click', closeMenu);
+  });
+  var rb = document.getElementById('menuRemoteBtn');
+  if(rb) rb.addEventListener('click', function(){
+    closeMenu();
+    switchView('jobs');
+    setTimeout(function(){
+      var el = document.getElementById('view-remote');
+      if(el) el.scrollIntoView({ behavior:'smooth' });
+      var rf = document.querySelector('#jobsFilters [data-filter="remote"]');
+      if(rf) rf.click();
+    }, 120);
+  });
+})();
 (function(){
   var h = (location.hash || '').replace('#','');
   if(VIEW_IDS[h] && h !== 'home') switchView(h);
@@ -5267,19 +5334,26 @@ calcDiploma(); calcBsc();
   var nd = document.getElementById('nearestDays');
   if(nd && nearest !== null) nd.textContent = toBn(nearest) + ' দিন';
 
-  var btns = root.querySelectorAll('.filters button');
+  var btns = root.querySelectorAll('#jobsFilters button');
   btns.forEach(function(btn){
     btn.addEventListener('click', function(){
       btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
       btn.setAttribute('aria-pressed','true');
       var f = btn.getAttribute('data-filter');
       var split = document.getElementById('splitWrap');
-      if(split) split.classList.toggle('filtered', f !== 'all');
+      if(split){
+        split.classList.toggle('filtered', f !== 'all' && f !== 'remote');
+        split.classList.toggle('hidden', f === 'remote');
+      }
       root.querySelectorAll('section[data-kind]').forEach(function(sec){
         var kind = sec.getAttribute('data-kind');
+        if(sec.id === 'view-remote') return; /* remote block handled below */
+        if(f === 'remote'){ sec.classList.add('hidden'); return; }
         if(f === 'all' || kind === 'all' || kind === f) sec.classList.remove('hidden');
         else sec.classList.add('hidden');
       });
+      var rb = document.getElementById('view-remote');
+      if(rb) rb.classList.toggle('hidden', !(f === 'all' || f === 'remote'));
     });
   });
 })();
@@ -5340,7 +5414,7 @@ calcDiploma(); calcBsc();
   var nd = document.getElementById('statRemoteNearest');
   if(nd && nearest !== null) nd.textContent = toBn(nearest) + ' দিন';
 
-  var btns = root.querySelectorAll('.filters button');
+  var btns = root.querySelectorAll('#remoteFilters button');
   btns.forEach(function(btn){
     btn.addEventListener('click', function(){
       btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
