@@ -18,6 +18,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ================= SHELL ================= */
 :root{
@@ -2442,14 +2443,14 @@ body>.sitefoot{margin-top:56px}
     <div class="about-card">
       <p>লগইন বা রেজিস্টার করলেই শুধু এই তথ্যগুলো জমা হয়:</p>
       <p>• তোমার <b>নাম</b><br />• তোমার <b>ইমেইল ঠিকানা</b><br />• Google দিয়ে লগইন করলে তোমার <b>Google প্রোফাইলের ছবি</b> (যদি থাকে)</p>
-      <p>পাসওয়ার্ড কখনোই সরাসরি রাখা হয় না — পাসওয়ার্ড <b>হ্যাশ (SHA-256) করে</b> রাখা হয়, যাতে আসল পাসওয়ার্ড কেউ দেখতে না পারে। লগইন ছাড়া সাইট ব্যবহার করলে কোনো ব্যক্তিগত তথ্য জমা হয় না।</p>
+      <p>পাসওয়ার্ড আমরা নিজেরা রাখিই না — লগইন সিস্টেম <b>Supabase Auth</b> দিয়ে চলে, পাসওয়ার্ড সার্ভারে নিরাপদ হ্যাশ (bcrypt) হয়ে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না। লগইনের সময় নিরাপত্তা লগের জন্য লগইনের <b>সময় ও IP ঠিকানা</b> রাখা হয়। লগইন ছাড়া সাইট ব্যবহার করলে কোনো ব্যক্তিগত তথ্য জমা হয় না।</p>
     </div>
   </section>
 
   <section class="about-sec">
     <h3>তথ্য কোথায় থাকে</h3>
     <div class="about-card">
-      <p>এই তথ্য একটি <b>Google Sheet</b>-এ থাকে, যেটা শুধুমাত্র এই সাইটের <b>লগইন ডাটাবেস</b> হিসেবে ব্যবহার হয়। অন্য কোথাও এই তথ্যের কপি রাখা হয় না।</p>
+      <p>এই তথ্য <b>Supabase</b> ডাটাবেসে থাকে, যেটা শুধুমাত্র এই সাইটের <b>লগইন সিস্টেম</b> হিসেবে ব্যবহার হয়। প্রতিটা ইউজার শুধু নিজের তথ্যই দেখতে পারে (Row Level Security)। অন্য কোথাও এই তথ্যের কপি রাখা হয় না।</p>
     </div>
   </section>
 
@@ -6580,40 +6581,52 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script>
-/* ================= LOGIN / ACCOUNT (Google Sheets backend) =================
-   Backend: this site's own https://transcendent-cocada-d4f0a4.netlify.app/api/auth endpoint (Netlify edge function), which
-   forwards to a Google Apps Script Web App that reads/writes a Google Sheet
-   (Users sheet). AUTH_API_URL and GOOGLE_CLIENT_ID below hold the live
-   values, so email/password login + signup and Google sign-in all work.
-   Email/password login: the backend checks the Users sheet — login succeeds
-   only when the email exists AND the password hash matches; a missing email
-   answers errorCode 'no_account', a duplicate signup 'exists'.
+/* ================= LOGIN / ACCOUNT (Supabase Auth) =================
+   Backend: Supabase (project "student-tools"). All user data lives in
+   Supabase — auth.users holds the accounts, public.profiles keeps one
+   row per user (email, name, provider, photo, last login, last IP,
+   login count) and public.logins keeps one row per sign-in (email,
+   time, IP, user-agent, provider). Passwords are handled by Supabase
+   Auth only (bcrypt, server-side): the page never hashes or stores a
+   password itself. The old Google Sheet + https://transcendent-cocada-d4f0a4.netlify.app/api/auth auth backend is
+   retired; the https://transcendent-cocada-d4f0a4.netlify.app/api/* result-checker endpoints are separate and stay.
    Google sign-in: Google Identity Services (script loaded in <head>)
    renders Google's official button inside the login bottom sheet.
    Tapping it opens Google's account chooser, which lists the phone's
-   Google accounts with their emails; tapping one signs the user in.
+   Google accounts with their emails; the ID token Google returns is
+   handed to supabase.auth.signInWithIdToken — no redirect flow.
    On top of that, shortly after the page opens, a logged-out visitor is
    invited automatically: Google's One Tap card is requested first (it
    shows the visitor's own Google account + Gmail, one tap connects);
    when Google cannot show it, an in-page invite popup slides in from
-   the side (bottom sheet on phones) carrying the same official button. The
-   email Google returns is checked against the same sheet — existing user
-   logs in, a new email is saved as a new account (name + email + profile
-   picture).
-   The password is NEVER sent or stored in plain text: it is hashed with
-   SHA-256 in the browser first, and only the hash leaves the page. */
-window.AUTH_API_URL = 'https://transcendent-cocada-d4f0a4.netlify.app/api/auth';
+   the side (bottom sheet on phones) carrying the same official button. */
+window.SUPABASE_URL = 'https://lpmulscoglychlyyhyal.supabase.co';
+window.SUPABASE_KEY = 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS';
+window.sb = null;
+try {
+  if(window.supabase && window.supabase.createClient){
+    window.sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+  }
+} catch(e){ window.sb = null; }
 window.GOOGLE_CLIENT_ID = '635192982644-29jgr4887l46qv6tggpjumh4fo1cgpiu.apps.googleusercontent.com';
 window.ST_AUTH_USER = null;
+window.ST_AUTH_UID = null;
 
+/* Saved-item activity is kept in the same Supabase logins table, with
+   the activity type in the action column. Fire-and-forget: a failed log
+   write never affects the page. */
 window.ST_reportActivity = function(type, detail){
-  if(!window.AUTH_API_URL || !window.ST_AUTH_USER) return;
+  var sb = window.sb;
+  if(!sb || !window.ST_AUTH_USER || !window.ST_AUTH_UID) return;
   try {
-    fetch(window.AUTH_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'activity', email: window.ST_AUTH_USER.email, type: type, detail: detail || {}, at: new Date().toISOString() })
-    }).catch(function(){});
+    sb.from('logins').insert({
+      user_id: window.ST_AUTH_UID,
+      email: window.ST_AUTH_USER.email,
+      login_at: new Date().toISOString(),
+      user_agent: navigator.userAgent || '',
+      provider: window.ST_AUTH_USER.provider || '',
+      action: type
+    }).then(function(){}, function(){});
   } catch(e){}
 };
 
@@ -6769,6 +6782,7 @@ window.ST_reportActivity = function(type, detail){
 
   function setUser(user){
     window.ST_AUTH_USER = user;
+    window.ST_AUTH_UID = user ? (user.uid || null) : null;
     if(user){
       /* Signed in — the invite popup and any One Tap card go away. */
       greetDismissed = true;
@@ -6793,26 +6807,16 @@ window.ST_reportActivity = function(type, detail){
   }
   if(logoutBtn) logoutBtn.addEventListener('click', function(){
     window.ST_reportActivity('logout', {});
+    if(window.sb){ try { window.sb.auth.signOut(); } catch(e){} }
     setUser(null);
   });
 
-  function sha256Hex(text){
-    if(!(window.crypto && crypto.subtle && crypto.subtle.digest)){
-      return Promise.reject(new Error('no-subtle'));
-    }
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf), function(b){
-        return ('0' + b.toString(16)).slice(-2);
-      }).join('');
-    });
-  }
-
   /* ---- Sign-in log details: public IP + browser user-agent ----
-     Every auth request (login, register, Google) carries the visitor's
-     public IP and user-agent so the backend can keep a sign-in log.
-     The IP comes from api.ipify.org with a ~3s timeout; if that lookup
-     fails or times out, the auth request still goes out — just without
-     the ip field, so a blocked IP service can never block a login.
+     After every successful sign-in, the visitor's public IP and
+     user-agent are written to the Supabase profiles / logins rows as
+     the sign-in log. The IP comes from api.ipify.org with a ~3s
+     timeout; if that lookup fails or times out, the log row is written
+     without an IP — a blocked IP service can never block a login.
      The result is cached: one lookup per page view is enough. */
   var clientIpPromise = null;
   function getClientIp(){
@@ -6831,13 +6835,61 @@ window.ST_reportActivity = function(type, detail){
     });
     return clientIpPromise;
   }
-  function withLogFields(payload, ip){
-    payload.userAgent = navigator.userAgent || '';
-    if(ip) payload.ip = ip;
-    return payload;
+  var SERVER_ERR = 'সার্ভারে সমস্যা হয়েছে, পরে আবার চেষ্টা করেন।';
+
+  /* Supabase Auth errors -> Bangla messages for the sheet. */
+  function authErrText(err){
+    var m = (err && err.message) ? String(err.message) : '';
+    if(/email not confirmed/i.test(m)) return 'ইমেইল কনফার্ম করেন — ইনবক্সে লিংক গেছে।';
+    if(/invalid login credentials/i.test(m)) return 'ভুল পাসওয়ার্ড — এই ইমেইলে অ্যাকাউন্ট না থাকলে আগে রেজিস্টার করেন।';
+    if(/already registered|already exists|already been registered/i.test(m)) return 'এই ইমেইলে অ্যাকাউন্ট আছে — লগইন করেন।';
+    return SERVER_ERR;
   }
 
-  var SETUP_MSG = 'দুঃখিত — লগইন সিস্টেমের ব্যাকএন্ড (Google Sheet) এখনো সেটআপ চলছে, তাই এখনই অ্যাকাউন্ট তৈরি বা লগইন করা যাচ্ছে না। সেটআপ শেষ হলেই এই বাটন কাজ করবে। ততক্ষণ লগইন ছাড়াই সব টুল ব্যবহার করা যাবে।';
+  /* After a successful sign-in, keep the user's profiles row current
+     (last login time + IP, login count +1) and add one row to the
+     logins sign-in log — all through the signed-in Supabase session,
+     so RLS lets the user write only their own rows. Never blocks the
+     sign-in itself: failures are swallowed. */
+  function recordLogin(user, provider, action){
+    if(!window.sb || !user) return Promise.resolve();
+    var meta = user.user_metadata || {};
+    var name = meta.name || meta.full_name || '';
+    var photo = meta.avatar_url || meta.picture || '';
+    return getClientIp().then(function(ip){
+      var now = new Date().toISOString();
+      return window.sb.from('profiles').select('login_count').eq('id', user.id).maybeSingle()
+        .then(function(res){
+          var count = (res && res.data && typeof res.data.login_count === 'number') ? res.data.login_count : 0;
+          return window.sb.from('profiles').upsert({
+            id: user.id, email: user.email || '', name: name, provider: provider,
+            photo_url: photo, last_login_at: now, last_ip: ip || null,
+            login_count: count + 1
+          });
+        })
+        .then(function(){
+          return window.sb.from('logins').insert({
+            user_id: user.id, email: user.email || '', login_at: now,
+            ip: ip || null, user_agent: navigator.userAgent || '',
+            provider: provider, action: action
+          });
+        });
+    }).then(function(){}, function(){});
+  }
+
+  /* Build the header-chip user object from a Supabase session. */
+  function userFromSession(session){
+    if(!session || !session.user) return null;
+    var u = session.user;
+    var meta = u.user_metadata || {};
+    return {
+      uid: u.id,
+      name: meta.name || meta.full_name || u.email || '',
+      email: u.email || '',
+      picture: meta.avatar_url || meta.picture || '',
+      provider: (u.app_metadata && u.app_metadata.provider) || ''
+    };
+  }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -6847,87 +6899,79 @@ window.ST_reportActivity = function(type, detail){
     if(mode === 'signup' && !name){ showMsg('err', 'তোমার নামটা লেখো।'); nameInput.focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMsg('err', 'সঠিক একটা ইমেইল ঠিকানা দাও।'); emailInput.focus(); return; }
     if(pass.length < 6){ showMsg('err', 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'); passInput.focus(); return; }
-    if(!window.AUTH_API_URL){ showMsg('info', SETUP_MSG); return; }
+    if(!window.sb){ showMsg('err', SERVER_ERR); return; }
     submitBtn.disabled = true;
     submitBtn.textContent = 'অপেক্ষা করো…';
-    Promise.all([sha256Hex(pass), getClientIp()]).then(function(vals){
-      var payload = withLogFields({ action: mode, name: name, email: email, passHash: vals[0] }, vals[1]);
-      return fetch(window.AUTH_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    }).then(function(r){ return r.json(); }).then(function(res){
+    function done(){
       submitBtn.disabled = false;
       submitBtn.textContent = (mode === 'login') ? 'লগইন করুন' : 'অ্যাকাউন্ট তৈরি করুন';
-      if(res && res.ok){
-        setUser({ name: res.name || name || email, email: email, picture: res.picture || '' });
-        passInput.value = '';
-        closeAuth();
-      } else {
-        var code = res && res.errorCode;
-        if(code === 'no_account'){
-          showMsg('err', 'এই ইমেইলে অ্যাকাউন্ট নেই — আগে রেজিস্টার করেন।');
-        } else if(code === 'exists'){
-          showMsg('err', 'এই ইমেইলে অ্যাকাউন্ট আছে — লগইন করেন।');
-        } else if(code === 'wrong_password'){
-          showMsg('err', 'পাসওয়ার্ড মেলেনি — আবার চেষ্টা করো।');
-        } else {
-          showMsg('err', (res && res.error) ? res.error : 'কিছু একটা সমস্যা হয়েছে — আবার চেষ্টা করো।');
-        }
-      }
-    }).catch(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = (mode === 'login') ? 'লগইন করুন' : 'অ্যাকাউন্ট তৈরি করুন';
-      showMsg('err', 'সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না — ইন্টারনেট চেক করে আবার চেষ্টা করো।');
-    });
+    }
+    if(mode === 'signup'){
+      window.sb.auth.signUp({ email: email, password: pass, options: { data: { name: name } } })
+        .then(function(res){
+          done();
+          if(res.error){ showMsg('err', authErrText(res.error)); return; }
+          if(res.data && res.data.session && res.data.user){
+            recordLogin(res.data.user, 'email', 'signup').then(function(){
+              setUser(userFromSession(res.data.session));
+              passInput.value = '';
+              closeAuth();
+            });
+          } else {
+            /* Email confirmation is on: no session until the user
+               clicks the link Supabase emailed them. */
+            setMode('login');
+            showMsg('info', 'অ্যাকাউন্ট তৈরি হয়েছে — ইমেইল কনফার্ম করেন, ইনবক্সে লিংক গেছে। তারপর লগইন করো।');
+          }
+        })
+        .catch(function(){ done(); showMsg('err', SERVER_ERR); });
+    } else {
+      window.sb.auth.signInWithPassword({ email: email, password: pass })
+        .then(function(res){
+          done();
+          if(res.error){ showMsg('err', authErrText(res.error)); return; }
+          recordLogin(res.data.user, 'email', 'login').then(function(){
+            setUser(userFromSession(res.data.session));
+            passInput.value = '';
+            closeAuth();
+          });
+        })
+        .catch(function(){ done(); showMsg('err', SERVER_ERR); });
+    }
   });
 
   /* ---- Google sign-in via Google Identity Services (GIS) ----
      Tapping the button opens the account chooser with the Google accounts
-     already on the phone. The credential Google returns is decoded for
-     name / email / picture, then checked against the Users sheet through
-     the same backend: action 'googleLogin' logs the user in when the email is
-     already in the sheet, and saves a new account row when it is not. */
-  function parseJwtPayload(token){
-    try {
-      var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-      while(part.length % 4) part += '=';
-      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(part), function(c){
-        return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2);
-      }).join('')));
-    } catch(e){ return null; }
-  }
-
+     already on the phone. The ID token Google returns goes straight to
+     Supabase Auth (signInWithIdToken): Supabase verifies it against the
+     site's Google provider, logs the user in, and creates the account
+     the first time. Name / email / picture come back on the Supabase
+     user, so nothing is decoded or posted by hand any more. */
   function onGoogleCredential(resp){
-    var profile = resp && resp.credential ? parseJwtPayload(resp.credential) : null;
-    if(!profile || !profile.email){
+    if(!resp || !resp.credential){
       showMsg('err', 'Google থেকে তোমার তথ্য পাওয়া যায়নি — আবার চেষ্টা করো।');
       return;
     }
-    var gName = profile.name || profile.email;
-    var gPic = profile.picture || '';
-    if(!window.AUTH_API_URL){ showMsg('info', SETUP_MSG); return; }
+    if(!window.sb){ showMsg('err', SERVER_ERR); return; }
     gBusy(true);
-    getClientIp().then(function(ip){
-      var payload = withLogFields({ action: 'googleLogin', email: profile.email, name: gName, picture: gPic, idToken: resp.credential }, ip);
-      return fetch(window.AUTH_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+    window.sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential })
+      .then(function(res){
+        gBusy(false);
+        if(res.error || !res.data || !res.data.user){
+          showMsg('err', 'Google দিয়ে লগইন করা যায়নি — আবার চেষ্টা করেন।');
+          return;
+        }
+        var u = res.data.user;
+        var isNew = u.created_at && (Date.now() - new Date(u.created_at).getTime() < 120000);
+        recordLogin(u, 'google', isNew ? 'signup' : 'login').then(function(){
+          setUser(userFromSession(res.data.session));
+          closeAuth();
+        });
+      })
+      .catch(function(){
+        gBusy(false);
+        showMsg('err', 'Google দিয়ে লগইন করা যায়নি — আবার চেষ্টা করেন।');
       });
-    }).then(function(r){ return r.json(); }).then(function(res){
-      gBusy(false);
-      if(res && res.ok){
-        setUser({ name: res.name || gName, email: profile.email, picture: res.picture || gPic });
-        closeAuth();
-      } else {
-        showMsg('err', (res && res.error) ? res.error : 'Google দিয়ে লগইন করা যায়নি — আবার চেষ্টা করো।');
-      }
-    }).catch(function(){
-      gBusy(false);
-      showMsg('err', 'সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না — ইন্টারনেট চেক করে আবার চেষ্টা করো।');
-    });
   }
 
   /* ---- Google's own rendered sign-in button ----
@@ -7057,7 +7101,24 @@ window.ST_reportActivity = function(type, detail){
     }
   });
 
-  /* When logged in, saved-item activity is reported to the same backend
+  /* ---- Session: restore the signed-in user on page load, and keep
+     the header chip in sync with Supabase Auth from then on. Restoring
+     a session does NOT write a new login-log row — only a fresh
+     sign-in does (recordLogin above). */
+  if(window.sb){
+    try {
+      window.sb.auth.getSession().then(function(res){
+        var u = userFromSession(res && res.data ? res.data.session : null);
+        if(u) setUser(u);
+      }, function(){});
+      window.sb.auth.onAuthStateChange(function(event, session){
+        if(session){ setUser(userFromSession(session)); }
+        else if(event === 'SIGNED_OUT'){ setUser(null); }
+      });
+    } catch(e){}
+  }
+
+  /* When logged in, saved-item activity is logged to Supabase
      (capture phase: runs before the bookmark toggle itself). */
   document.addEventListener('click', function(e){
     var t = e.target;
