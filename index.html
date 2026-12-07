@@ -2367,6 +2367,7 @@ body>.sitefoot{margin-top:56px}
 
     <section class="card panel" id="n8nPanel" style="margin-top:22px">
       <input id="webhookUrl" type="hidden" value="https://n8n-f2ty.srv1670697.hstgr.cloud/webhook-test/cv-submit" />
+      <input id="cvWebsite" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <button type="button" class="btn btn-primary btn-big" id="sendWebhook" style="width:100%">এই CV দিয়ে জব খুঁজুন</button>
       <div class="status" id="webhookStatus" role="status" aria-live="polite"></div>
     </section>
@@ -2459,6 +2460,17 @@ body>.sitefoot{margin-top:56px}
     <div class="about-card">
       <p>তোমার তথ্য <b>শুধু লগইনের জন্য</b> ব্যবহার হয় — লগইনের সময় তোমার ইমেইল আর পাসওয়ার্ড মিলিয়ে দেখা, আর লগইনের পর তোমার নাম (ও ছবি থাকলে ছবি) দেখানো।</p>
       <p>এর বাইরে <b>আর কোনো কাজে ব্যবহার করা হয় না</b> — কোনো বিজ্ঞাপন, মার্কেটিং বা অন্য কোনো উদ্দেশ্যে না। আর তোমার তথ্য <b>কারো সাথে শেয়ার করা হয় না</b>।</p>
+    </div>
+  </section>
+
+  <section class="about-sec">
+    <h3>CV Maker-এর তথ্য</h3>
+    <div class="about-card">
+      <p>CV Maker-এর ফর্মে তুমি যা লিখো — <b>নাম, ফোন নম্বর, ঠিকানা, ইমেইল, শিক্ষা, স্কিল আর অভিজ্ঞতা</b> — সেগুলো শুধু তোমার ব্রাউজারেই থাকে। <b>ফর্ম ভরার সময় কিছুই পাঠানো হয় না।</b></p>
+      <p>শুধু তুমি নিজে যখন <b>“এই CV দিয়ে জব খুঁজুন”</b> বাটনে ক্লিক করো, তখনই তোমার CV-টা পাঠানো হয়:</p>
+      <p>• AutoJukti-র নিজের <b>n8n ওয়ার্কফ্লোতে</b> — যেটা তোমার CV দেখে মিলে এমন জব খুঁজে দেয়<br />• জব মেলানোর জন্য <b>“CV Answers - AutoJukti”</b> নামের Google Sheet-এ জমা হয়<br />• n8n ওয়ার্কফ্লোর নিজের execution log-এও একটা কপি থাকে</p>
+      <p>এই তথ্য <b>শুধু তোমার জন্য জব খুঁজে দিতেই</b> ব্যবহার হয় — <b>বিক্রি করা হয় না, আর কারো সাথে শেয়ারও করা হয় না।</b></p>
+      <p>CV-র তথ্য Sheet আর n8n log-এ <b>ততদিনই থাকে, যতদিন তুমি মুছে ফেলতে না বলো</b>। মুছে ফেলতে চাইলে নিচের ইমেইলে জানালেই মুছে দেওয়া হবে।</p>
     </div>
   </section>
 
@@ -5512,6 +5524,9 @@ calcDiploma(); calcBsc();
     el.className = "status show " + type;
     el.innerHTML = html;
   }
+  /* ---- CV সাবমিটে স্প্যাম প্রটেকশন (ক্লায়েন্ট-সাইড): honeypot + কুলডাউন + একই CV আবার পাঠানো ব্লক ---- */
+  var cvLastAt = 0;
+  var cvLastPayload = '';
   $("sendWebhook").addEventListener("click", function(){
     var url = val("webhookUrl");
     var payload = buildPayload();
@@ -5520,6 +5535,25 @@ calcDiploma(); calcBsc();
       setTimeout(function(){ var n = $("fName"); if(n) n.focus(); }, 120);
       return;
     }
+    /* honeypot: মানুষের চোখে দেখা যায় না এমন ফিল্ড ভরা থাকলে বট — পাঠানো হবে না */
+    var hp = $("cvWebsite");
+    if(hp && hp.value){
+      setStatus("warn", "পাঠানো যায়নি — আবার চেষ্টা করুন।");
+      return;
+    }
+    var nowMs = Date.now();
+    var payloadJson = JSON.stringify(payload);
+    /* একই CV ২ মিনিটের মধ্যে আবার পাঠানো যাবে না */
+    if(cvLastPayload === payloadJson && nowMs - cvLastAt < 120000){
+      setStatus("warn", "এই একই CV একটু আগেই পাঠানো হয়েছে — আবার পাঠাতে হবে না।");
+      return;
+    }
+    /* যেকোনো সাবমিটের পর ১৫ সেকেন্ড কুলডাউন */
+    if(nowMs - cvLastAt < 15000){
+      setStatus("warn", "একটু ধীরে — কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।");
+      return;
+    }
+    cvLastAt = nowMs;
     if(!url){
       setStatus("warn", "Webhook URL বসানো হয়নি — CV পাঠানো যাবে না।");
       return;
@@ -5536,6 +5570,7 @@ calcDiploma(); calcBsc();
         var data = null;
         try { data = JSON.parse(text); } catch(e){ /* plain text response is fine */ }
         if(!res.ok) throw new Error("HTTP " + res.status);
+        cvLastPayload = payloadJson; /* সফল হলেই এই CV-টা "পাঠানো হয়েছে" বলে মনে রাখো */
         if(data && Array.isArray(data.jobs) && data.jobs.length){
           liveJobs = data.jobs;
           renderJobSuggestions(collect());
@@ -5885,6 +5920,35 @@ calcDiploma(); calcBsc();
   var input = document.getElementById('chatInput');
   var greeted = false;
 
+  /* ---- স্প্যাম প্রটেকশন: সর্বোচ্চ প্রতি ৩ সেকেন্ডে ১টা মেসেজ, ১০ মিনিটে ১৫টা ---- */
+  var lastSentAt = 0;
+  var sentTimes = [];
+  var lastText = '';
+  var lastTextAt = 0;
+  function tooFastMsg(){
+    addMsg('bot','<p>একটু ধীরে — আবার চেষ্টা করো 🙏</p>');
+  }
+  function sendUser(text){
+    var now = Date.now();
+    /* একই মেসেজ কয়েক সেকেন্ডের মধ্যে আবার পাঠালে আটকে দাও (ডুপ্লিকেট স্প্যাম) */
+    if(text === lastText && now - lastTextAt < 5000){
+      addMsg('bot','<p>একই মেসেজ আবার পাঠাতে হবে না — উপরে উত্তরটা দেখো। 🙏</p>');
+      return false;
+    }
+    /* প্রতি ৩ সেকেন্ডে সর্বোচ্চ ১টা মেসেজ */
+    if(now - lastSentAt < 3000){ tooFastMsg(); return false; }
+    /* ১০ মিনিটে সর্বোচ্চ ১৫টা মেসেজ */
+    sentTimes = sentTimes.filter(function(t){ return now - t < 600000; });
+    if(sentTimes.length >= 15){ tooFastMsg(); return false; }
+    lastSentAt = now;
+    sentTimes.push(now);
+    lastText = text;
+    lastTextAt = now;
+    addUser(text);
+    addMsg('bot', answerFor(text));
+    return true;
+  }
+
   var FOREIGN = [
     { name:'Chevening', place:'যুক্তরাজ্য (UK)', url:'https://www.chevening.org' },
     { name:'Commonwealth Scholarship', place:'যুক্তরাজ্য (UK)', url:'https://cscuk.fcdo.gov.uk' },
@@ -6026,14 +6090,14 @@ calcDiploma(); calcBsc();
   }
   window.askChat = function(text){
     openPanel();
-    if(text){ addUser(text); addMsg('bot', answerFor(text)); }
+    if(text){ sendUser(text); }
   };
   fab.addEventListener('click', function(){ panel.hidden ? openPanel() : closePanel(); });
   document.getElementById('chatClose').addEventListener('click', closePanel);
   document.querySelectorAll('#chatChips button').forEach(function(b){
     b.addEventListener('click', function(){
       var q = b.getAttribute('data-q');
-      addUser(q); addMsg('bot', answerFor(q));
+      sendUser(q);
     });
   });
   body.addEventListener('click', function(e){
@@ -6049,8 +6113,7 @@ calcDiploma(); calcBsc();
     var text = input.value.trim();
     if(!text) return;
     input.value = '';
-    addUser(text);
-    addMsg('bot', answerFor(text));
+    sendUser(text);
   });
 
   /* hero search pill */
