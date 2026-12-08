@@ -116,6 +116,13 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 .report-err{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;background:transparent}
 .report-err:hover{color:var(--ink);border-color:var(--muted)}
 .report-err{font-family:inherit;cursor:pointer}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.card-actions a,.card-actions button,.card-actions span.mini-btn{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;text-decoration:none;font-family:inherit}
+.card-actions a:hover,.card-actions button:hover,.card-actions span.mini-btn:hover{color:var(--ink);border-color:var(--muted)}
+.fb-form label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+.fb-form input,.fb-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:14px;background:var(--card);color:var(--ink)}
+.fb-form .fb-note{margin:10px 0 0;color:var(--accent);font-size:13px;min-height:16px}
+.elig-item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
 /* ---- cookie consent bar + error-report modal (items 7, 12) ---- */
 .cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:12px;align-items:center;max-width:720px;margin:0 auto}
 .cookie-bar p{margin:0;font-size:13.5px;line-height:1.5}
@@ -1600,6 +1607,8 @@ body>.sitefoot{margin-top:56px}
             <button class="menu-item sub" type="button" id="menuRemoteBtn">🌐 রিমোট জব — Job Page-এর ভিতরে</button>
             <button class="menu-item navbtn" type="button" data-view="cv">📄 CV Maker</button>
             <button class="menu-item navbtn" type="button" data-view="saved">🔖 সেভ করা</button>
+            <button class="menu-item" type="button" onclick="goAboutSec('sec-contact')">✉️ যোগাযোগ — Contact</button>
+            <button class="menu-item" type="button" onclick="goAboutSec('sec-terms')">📜 শর্তাবলি — Terms</button>
           </div>
         </div>
       </div>
@@ -1923,6 +1932,22 @@ body>.sitefoot{margin-top:56px}
           <div><span>সাধারণ গড় (ওজন ছাড়া)</span><b id="dipPlain">—</b></div>
         </div>
       </aside>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>🎯 লক্ষ্য CGPA — বাকি সেমিস্টারে কত লাগবে?</h3>
+      <p class="lead">উপরে শেষ করা সেমিস্টারের GPA বসানো থাকলে, আর লক্ষ্য CGPA দিলে — বাকি সেমিস্টারে গড়ে কত GPA লাগবে, সেটা এখানে বের হবে। ওজন ধরা হয় উপরে সিলেক্ট করা Probidhan অনুযায়ী।</p>
+      <div class="feat-form">
+        <div class="frow">
+          <div>
+            <label for="planTarget">লক্ষ্য CGPA (যেমন ৩.৫)</label>
+            <input id="planTarget" type="number" min="0" max="4" step="0.01" placeholder="3.50" inputmode="decimal" />
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button type="button" class="feat-btn" id="planBtn" style="width:100%">হিসাব করো</button>
+          </div>
+        </div>
+        <p id="planOut" style="margin:12px 0 0;font-weight:700"></p>
+      </div>
     </div>
   </section>
 
@@ -2479,13 +2504,35 @@ body>.sitefoot{margin-top:56px}
     </div>
   </section>
 
-  <section class="about-sec">
+  <section class="about-sec" id="sec-contact">
     <h3>যোগাযোগ</h3>
     <div class="about-card">
       <p>তোমার ব্যবসার জন্য AI automation লাগলে, কিংবা এই ওয়েবসাইট নিয়ে কোনো মতামত থাকলে AutoJukti-কে ইমেইল করো:</p>
       <div class="about-contact">
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=autojukti@gmail.com" target="_blank" rel="noopener">✉️ autojukti@gmail.com</a>
       </div>
+      <form class="fb-form" id="feedbackForm" novalidate>
+        <h4 style="margin:16px 0 4px">মতামত পাঠাও</h4>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 4px">সাইট নিয়ে কিছু জানাতে চাইলে এখানে লিখো — নাম/ইমেইল না দিলেও চলবে।</p>
+        <label for="fbName">তোমার নাম (ঐচ্ছিক)</label>
+        <input id="fbName" type="text" placeholder="নাম" />
+        <label for="fbEmail">ইমেইল (ঐচ্ছিক)</label>
+        <input id="fbEmail" type="email" placeholder="you@example.com" />
+        <label for="fbMsg">মতামত *</label>
+        <textarea id="fbMsg" rows="4" placeholder="যেমন: এই টুলটা আরো ভালো করা যায়…" required></textarea>
+        <button type="submit" class="btn" style="margin-top:12px">পাঠাও</button>
+        <p class="fb-note" id="fbNote"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="about-sec" id="sec-terms">
+    <h3>শর্তাবলি</h3>
+    <div class="about-card">
+      <p><b>সাইটের উদ্দেশ্য:</b> Student Tools বাংলাদেশের শিক্ষার্থীদের জন্য সম্পূর্ণ ফ্রি তথ্য ও টুলের ওয়েবসাইট — CGPA হিসাব, রেজাল্ট চেক, CV তৈরি, চাকরির বিজ্ঞপ্তি, স্কলারশিপ, ভর্তি তথ্য ও ফ্রি কোর্স এক জায়গায় দেওয়া।</p>
+      <p><b>তথ্য শুধু জানার জন্য:</b> এখানকার সব তথ্য শুধু তথ্য হিসেবে দেওয়া হয় — কোনো গ্যারান্টি দেওয়া হয় না। ডেডলাইন, ফি, যোগ্যতা বা পরীক্ষার তারিখ বদলে যেতে পারে; আবেদনের আগে সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইটেই যাচাই করে নাও।</p>
+      <p><b>তোমার তথ্য:</b> লগইন, CV ম্যাচিং, ব্যবহারের লগ, ডাউনলোড ও রেজাল্ট চেকের জন্য কী তথ্য জমা হয়, তা <a href="#privacy" onclick="switchView('privacy');return false;">Privacy Policy</a>-তে আলাদা করে লেখা আছে।</p>
+      <p><b>দায়িত্ব:</b> এই সাইট ব্যবহার করে কোনো আবেদন বা সিদ্ধান্ত নিলে তার দায়িত্ব তোমার — অফিসিয়াল নোটিশই সবসময় চূড়ান্ত।</p>
     </div>
   </section>
 
@@ -2973,6 +3020,36 @@ body>.sitefoot{margin-top:56px}
     <div class="adm-empty" id="admEmpty" hidden>কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি — অন্য নামে খুঁজে দেখো, অথবা “সবগুলো” ফিল্টার চাপো।</div>
     <p class="adm-note">তারিখ অফিসিয়াল সার্কুলার অনুযায়ী — পরিবর্তন হলে বিশ্ববিদ্যালয়ের নিজের সাইটই চূড়ান্ত।<br />শেষ যাচাই: <span data-last-verified>৮ ডিসেম্বর ২০২৬</span> · ২০২৬–২৭ শিক্ষাবর্ষ</p>
   </section>
+
+  <section class="feat-sec" id="sec-eligibility">
+    <h3>🎓 ভর্তি যোগ্যতা যাচাই — SSC + HSC GPA</h3>
+    <p class="sub">SSC আর HSC GPA + গ্রুপ বসাও — কোন বিশ্ববিদ্যালয়ে আবেদনের যোগ্যতা আছে, সেটা দেখাবে। <b>তথ্য ২০২৫-২৬ সেশনের অফিসিয়াল সার্কুলার থেকে নেওয়া</b> — চূড়ান্ত সিদ্ধান্তের আগে সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল সার্কুলার দেখো।</p>
+    <div class="feat-form">
+      <div class="frow">
+        <div>
+          <label for="eligSsc">SSC GPA (৫.০০-এর মধ্যে)</label>
+          <input id="eligSsc" type="number" min="0" max="5" step="0.01" placeholder="5.00" inputmode="decimal" />
+        </div>
+        <div>
+          <label for="eligHsc">HSC GPA (৫.০০-এর মধ্যে)</label>
+          <input id="eligHsc" type="number" min="0" max="5" step="0.01" placeholder="5.00" inputmode="decimal" />
+        </div>
+        <div>
+          <label for="eligGroup">গ্রুপ</label>
+          <select id="eligGroup">
+            <option value="science">বিজ্ঞান</option>
+            <option value="arts">মানবিক</option>
+            <option value="commerce">ব্যবসায় শিক্ষা</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button type="button" class="feat-btn" id="eligBtn" style="width:100%">যোগ্যতা দেখো</button>
+        </div>
+      </div>
+    </div>
+    <div id="eligOut" style="margin-top:14px"></div>
+    <script type="application/json" id="eligibility-data">[{"name": "ঢাকা বিশ্ববিদ্যালয় — বিজ্ঞান ইউনিট", "group": "science", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 8.0, "note": "HSC বিজ্ঞান বিভাগ থেকে পাস হতে হবে; Physics, Chemistry, Biology ও Mathematics-এ পাস আবশ্যক। GPA চতুর্থ বিষয়সহ গণনা করা হয়। SSC ২০২০–২০২৩, HSC ২০২৫। সূত্র: https://admission.eis.du.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "ঢাকা বিশ্ববিদ্যালয় — কলা, আইন ও সামাজিক বিজ্ঞান ইউনিট", "group": "arts", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.5, "note": "বিজ্ঞান ও বাণিজ্য বিভাগের শিক্ষার্থীরাও আবেদন করতে পারে। GPA চতুর্থ বিষয়সহ গণনা করা হয়। সূত্র: https://admission.eis.du.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "ঢাকা বিশ্ববিদ্যালয় — ব্যবসায় শিক্ষা ইউনিট", "group": "commerce", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.5, "note": "বিজ্ঞান বিভাগের শিক্ষার্থীরাও আবেদন করতে পারে; একটি সূত্র অনুযায়ী তাদের ক্ষেত্রে মোট GPA ৮.০০ প্রয়োজন। HSC-তে Accounting, Business Organisation, Economics ও Math/Statistics-এ পাস আবশ্যক। সূত্র: https://admission.eis.du.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "ঢাকা বিশ্ববিদ্যালয় — চারুকলা ইউনিট", "group": "all", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 6.5, "note": "সব বিভাগের শিক্ষার্থী আবেদন করতে পারে। সূত্র: https://admission.eis.du.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "ঢাকা বিশ্ববিদ্যালয় — IBA ইউনিট", "group": "all", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 8.0, "note": "IBA ইউনিটের জন্য মোট GPA ৮.০০ (প্রতিটিতে কমপক্ষে ৩.৫০)। সূত্র: https://admission.eis.du.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "রাজশাহী বিশ্ববিদ্যালয় — A ইউনিট (মানবিক)", "group": "arts", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.0, "note": "কলা, আইন, সামাজিক বিজ্ঞান, চারুকলা অনুষদ ও শিক্ষা ও গবেষণা ইনস্টিটিউট। HSC ২০২৪ বা ২০২৫। GPA চতুর্থ বিষয়সহ গণনা করা হয়। সূত্র: http://admission.ru.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "রাজশাহী বিশ্ববিদ্যালয় — B ইউনিট (ব্যবসায় শিক্ষা)", "group": "commerce", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.0, "note": "ব্যবসায় শিক্ষা অনুষদ ও IBA। সূত্র: http://admission.ru.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "রাজশাহী বিশ্ববিদ্যালয় — C ইউনিট (বিজ্ঞান)", "group": "science", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 8.0, "note": "বিজ্ঞান, কৃষি, প্রকৌশল, জীব ও ভূবিজ্ঞান, মৎস্য, ভেটেরিনারি ও প্রাণিবিজ্ঞান অনুষদ। সূত্র: http://admission.ru.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — A ইউনিট (বিজ্ঞান)", "group": "science", "minSsc": 4.0, "minHsc": 3.25, "minTotal": 7.75, "note": "২০২৫-২৬ সেশনে ন্যূনতম GPA ০.২৫ কমানো হয়েছে (সংশোধিত বিজ্ঞপ্তি)। HSC-তে Physics, Chemistry ও Mathematics/Biology-তে পাস আবশ্যক। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — B ইউনিট (কলা ও মানবিক) (মানবিক বিভাগের জন্য)", "group": "arts", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.0, "note": "মানবিক বিভাগের শিক্ষার্থীদের জন্য B ইউনিটে মোট GPA ৭.০০। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — B ইউনিট (কলা ও মানবিক) (বিজ্ঞান বিভাগের জন্য)", "group": "science", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য B ইউনিটে মোট GPA ৭.৫০। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — B ইউনিট (কলা ও মানবিক) (ব্যবসায় শিক্ষা বিভাগের জন্য)", "group": "commerce", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "বাণিজ্য বিভাগের শিক্ষার্থীদের জন্য B ইউনিটে মোট GPA ৭.৫০। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — C ইউনিট (ব্যবসায় প্রশাসন)", "group": "commerce", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "২০২৫-২৬ সেশনে মোট GPA ৮.০০ থেকে কমিয়ে ৭.৫০ করা হয়েছে। ব্যক্তিগত ন্যূনতম GPA নিয়ে সূত্রে ভিন্ন তথ্য আছে (একটিতে ৩.০০, অন্যটিতে ৩.৫০); এখানে বিজ্ঞপ্তির টেবিল অনুযায়ী ৩.৫০ দেওয়া হয়েছে। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — D ইউনিট (সামাজিক বিজ্ঞান)", "group": "all", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 7.0, "note": "সব বিভাগের শিক্ষার্থী আবেদন করতে পারে। ২০২৫-২৬ সেশনে মোট GPA ৭.৫০ থেকে কমিয়ে ৭.০০ করা হয়েছে। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "চট্টগ্রাম বিশ্ববিদ্যালয় — D1 ইউনিট", "group": "all", "minSsc": 2.5, "minHsc": 2.5, "minTotal": 6.0, "note": "D1 উপ-ইউনিট; ব্যবহারিক পরীক্ষা থাকতে পারে। সূত্র: https://admission.cu.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — A ইউনিট (গাণিতিক ও ভৌত বিজ্ঞান)", "group": "science", "minSsc": 4.0, "minHsc": 4.0, "minTotal": 8.5, "note": "গাণিতিক ও ভৌতবিজ্ঞান অনুষদ ও IIT। GPA চতুর্থ বিষয়সহ গণনা করা হয়। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — B ইউনিট (সামাজিক বিজ্ঞান) (বিজ্ঞান বিভাগের জন্য)", "group": "science", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 8.5, "note": "বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৮.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — B ইউনিট (সামাজিক বিজ্ঞান) (মানবিক বিভাগের জন্য)", "group": "arts", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "মানবিক বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৭.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — B ইউনিট (সামাজিক বিজ্ঞান) (ব্যবসায় শিক্ষা বিভাগের জন্য)", "group": "commerce", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "বাণিজ্য বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৭.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C ইউনিট (কলা ও মানবিক) (বিজ্ঞান বিভাগের জন্য)", "group": "science", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 8.5, "note": "বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৮.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C ইউনিট (কলা ও মানবিক) (মানবিক বিভাগের জন্য)", "group": "arts", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "মানবিক বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৭.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C ইউনিট (কলা ও মানবিক) (ব্যবসায় শিক্ষা বিভাগের জন্য)", "group": "commerce", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "বাণিজ্য বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৭.৫০। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C1 ইউনিট", "group": "all", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "নাটক ও নাট্যতত্ত্ব এবং চারুকলা। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — D ইউনিট (জীববিজ্ঞান)", "group": "science", "minSsc": 4.0, "minHsc": 4.0, "minTotal": 9.0, "note": "জীববিজ্ঞান অনুষদ; সব ইউনিটের মধ্যে সর্বোচ্চ GPA শর্ত। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — E ইউনিট (ব্যবসায় শিক্ষা)", "group": "commerce", "minSsc": 4.0, "minHsc": 3.5, "minTotal": 8.0, "note": "E ইউনিটের GPA নিয়ে দুটি সূত্রে ভিন্ন তথ্য আছে — একটি সূত্রে মোট ৮.০০ (SSC ৪.০০, HSC ৩.৫০), অন্য সূত্রে B/C ইউনিটের মতো (বিজ্ঞান ৮.৫০, অন্যরা ৭.৫০)। অফিসিয়াল বিজ্ঞপ্তিতে যাচাই করে নেওয়া উচিত। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — IBA-JU ইউনিট", "group": "all", "minSsc": 3.5, "minHsc": 3.5, "minTotal": 7.5, "note": "বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য মোট GPA ৮.০০। একটি সূত্রে বিজ্ঞান বিভাগের ব্যক্তিগত ন্যূনতম ৩.৭৫ উল্লেখ আছে। সূত্র: https://ju-admission.org (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "বুয়েট — ক/খ (ইঞ্জিনিয়ারিং)", "group": "science", "minSsc": 4.0, "minHsc": 5.0, "minTotal": 9.0, "note": "BUET-এ মোট GPA-র আলাদা শর্ত নেই; বাধ্যতামূলক শর্ত: SSC-তে GPA ৪.০০, HSC-তে GPA ৫.০০ এবং উচ্চতর গণিত, পদার্থবিজ্ঞান ও রসায়নে প্রতিটিতে GP ৫.০০। এই তিন বিষয়ের HSC নম্বরের ভিত্তিতে সেরা ১০,০০০ জন পরীক্ষায় বসে। Biomedical Engineering-এ HSC জীববিজ্ঞানে GP ৪.০০ প্রয়োজন। (min_total ৯.০০ = ৪.০০ + ৫.০০, শুধু যোগফল হিসেবে।) সূত্র: https://ugadmission.buet.ac.bd (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "মেডিকেল (MBBS) — MBBS", "group": "science", "minSsc": 4.0, "minHsc": 4.0, "minTotal": 8.5, "note": "SSC ২০২২/২০২৩ ও HSC ২০২৪/২০২৫; HSC-তে Physics, Chemistry ও Biology আবশ্যক; HSC জীববিজ্ঞানে কমপক্ষে GP ৩.৫০। উপজাতি/পার্বত্য জেলার প্রার্থীদের জন্য মোট GPA ৮.০০, প্রতিটিতে কমপক্ষে ৩.৫০। সূত্র: http://dgme.teletalk.com.bd/mbbs/index.php (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "GST গুচ্ছ — A ইউনিট (বিজ্ঞান)", "group": "science", "minSsc": 3.25, "minHsc": 3.25, "minTotal": 7.0, "note": "১৯টি পাবলিক বিশ্ববিদ্যালয়ের সমন্বিত ভর্তি পরীক্ষা। কিছু মাধ্যমিক সাইটে পুরোনো (২০২৪-২৫) নিয়ম ৩.৫০/৮.০০ দেখানো আছে; এখানে ২০২৫-২৬ অফিসিয়াল প্রসপেক্টাস অনুযায়ী দেওয়া হয়েছে। সূত্র: https://gstadmission.ac.bd/assets/pdf/docs/GST_Admission_Prospectus_2025_26.pdf (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "GST গুচ্ছ — B ইউনিট (মানবিক)", "group": "arts", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 6.0, "note": "মানবিক বিভাগের শিক্ষার্থীদের জন্য। সূত্র: https://gstadmission.ac.bd/assets/pdf/docs/GST_Admission_Prospectus_2025_26.pdf (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "GST গুচ্ছ — C ইউনিট (ব্যবসায় শিক্ষা)", "group": "commerce", "minSsc": 3.0, "minHsc": 3.0, "minTotal": 6.25, "note": "বাণিজ্য বিভাগের শিক্ষার্থীদের জন্য। কিছু সাইটে C ইউনিটের মোট GPA ৬.০০ দেখানো আছে; অফিসিয়াল প্রসপেক্টাস অনুযায়ী ৬.২৫। সূত্র: https://gstadmission.ac.bd/assets/pdf/docs/GST_Admission_Prospectus_2025_26.pdf (সেশন ২০২৫-২৬)।", "verified": true}, {"name": "কৃষি গুচ্ছ — সমন্বিত (৯ বিশ্ববিদ্যালয়)", "group": "science", "minSsc": 4.0, "minHsc": 4.0, "minTotal": 8.5, "note": "GPA চতুর্থ বিষয় ছাড়া গণনা করা হয় (SSC ও HSC প্রতিটিতে ৪.০০, মোট ৮.৫০)। বিজ্ঞান বিভাগ থেকে Biology, Chemistry, Physics ও Mathematics থাকতে হবে। ৯টি বিশ্ববিদ্যালয়, ৩,৭০১ আসন। সূত্র: https://acas.edu.bd (সেশন ২০২৫-২৬)।", "verified": true}]</script>
+  </section>
 </main>
 
 <!-- ================= CLASS ROUTINE MAKER ================= -->
@@ -3153,6 +3230,8 @@ body>.sitefoot{margin-top:56px}
         <li><button type="button" onclick="switchView('education')">📚 Education Page — শিক্ষা</button></li>
         <li><button type="button" onclick="switchView('courses')">🎓 Course Page — কোর্স</button></li>
         <li><button type="button" onclick="switchView('about')">🤝 About Page — AutoJukti</button></li>
+        <li><button type="button" onclick="goAboutSec('sec-contact')">✉️ যোগাযোগ — Contact</button></li>
+        <li><button type="button" onclick="goAboutSec('sec-terms')">📜 শর্তাবলি — Terms</button></li>
         <li><button type="button" onclick="switchView('other')">📦 টুলস — অন্যান্য টুল</button></li>
       </ul>
     </div>
@@ -4800,2039 +4879,7 @@ calcDiploma(); calcBsc();
 })();
 </script>
 
-<script type="application/json" id="site-data">
-{
- "last_verified": "2026-12-08",
- "jobs": [
-  {
-   "deadline": "2026-12-13T23:59:59+06:00",
-   "portalTag": null,
-   "org": "bKash Limited · বেসরকারি চাকরি",
-   "title": "Senior Engineer / Assistant Lead Engineer / Lead Engineer, Cyber Defense Operations",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "১৩ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।",
-    "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>১৩ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://jobs.bdjobs.com/jobdetails/?id=1562207&fcatId=0&ln=1",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "bkash-cyber",
-    "title": "bKash — Cyber Defense Operations (Engineer পদ)",
-    "meta": "চাকরি · ডেডলাইন ১৩ ডিসেম্বর ২০২৬",
-    "url": "https://jobs.bdjobs.com/jobdetails/?id=1562207&fcatId=0&ln=1"
-   },
-   "source": "সূত্র: bdjobs.com — bKash Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-15T23:59:59+06:00",
-   "portalTag": null,
-   "org": "bKash Limited · বেসরকারি চাকরি",
-   "title": "Officer, BTL Media (Event Management)",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "১৫ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।",
-    "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>১৫ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://jobs.bdjobs.com/jobdetails/?id=1561864&fcatId=0&ln=1",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "bkash-btl",
-    "title": "bKash — Officer, BTL Media (Event Management)",
-    "meta": "চাকরি · ডেডলাইন ১৫ ডিসেম্বর ২০২৬",
-    "url": "https://jobs.bdjobs.com/jobdetails/?id=1561864&fcatId=0&ln=1"
-   },
-   "source": "সূত্র: bdjobs.com — bKash Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-13T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Eastern Bank PLC · বেসরকারি ব্যাংক",
-   "title": "Customer Service Officer (Teller)",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "১৩ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "সারা দেশের শাখায়"
-    },
-    {
-     "k": "বেতন",
-     "v": "৩৬,০০০ টাকা/মাস"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে Eastern Bank-এর ক্যারিয়ার পেজ <b>ebl.bdjobs.com</b>-এ যাও।",
-    "<b>Current Openings</b> থেকে Customer Service Officer (Teller) পোস্টটি খুঁজে খোলো।",
-    "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নির্দেশনা অনুযায়ী আবেদন সম্পন্ন করো — ডেডলাইন <b>১৩ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://ebl.bdjobs.com/",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "ebl-teller",
-    "title": "Eastern Bank PLC — Customer Service Officer (Teller)",
-    "meta": "চাকরি · ডেডলাইন ১৩ ডিসেম্বর ২০২৬",
-    "url": "https://ebl.bdjobs.com/"
-   },
-   "source": "সূত্র: bdjobs.com — Eastern Bank PLC-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-08T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Nagad Limited · বেসরকারি চাকরি",
-   "title": "Head of Remittance",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "৮ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।",
-    "তারপর <b>bdjobs.com</b>-এ গিয়ে <b>“Head of Remittance Nagad”</b> লিখে খুঁজে পোস্টটি খোলো।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>৮ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://bdjobslive.com/bdjobs-details/head-of-remittance-1djlB",
-     "text": "পুরো বিজ্ঞপ্তি দেখো →"
-    }
-   ],
-   "bookmark": {
-    "id": "nagad-remittance",
-    "title": "Nagad — Head of Remittance",
-    "meta": "চাকরি · ডেডলাইন ৮ ডিসেম্বর ২০২৬",
-    "url": "https://bdjobslive.com/bdjobs-details/head-of-remittance-1djlB"
-   },
-   "source": "সূত্র: bdjobs.com — Nagad Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-15T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Huawei Technologies (Bangladesh) Limited · বেসরকারি চাকরি",
-   "title": "৪০টি পদ, ৪ ক্যাটাগরি — ডাকযোগে আবেদন",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন (আবেদন পৌঁছানোর শেষ তারিখ)",
-     "v": "১৫ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা (ফিল্ড-ভিত্তিক)"
-    },
-    {
-     "k": "মোট পদ",
-     "v": "৪০টি পদ, ৪ ক্যাটাগরি"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "ডাকযোগে — অনলাইন নয়"
-    },
-    {
-     "k": "আবেদন পাঠানোর ঠিকানা",
-     "v": "Head of HR, Human Resource Dept, Huawei Technologies (Bangladesh) Limited, Simpletree GSR, Plot No-01, Block-CEN(H), Holding No-130, Road-109, Gulshan Avenue, Dhaka-1212"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।",
-    "এই বিজ্ঞপ্তিতে আবেদন <b>অনলাইনে নয় — ডাকযোগে</b> পাঠাতে হবে। বিজ্ঞপ্তির নির্দেশনা অনুযায়ী আবেদনপত্র তৈরি করো।",
-    "আবেদনপত্র পাঠাও এই ঠিকানায়: <b>Head of HR, Human Resource Dept, Huawei Technologies (Bangladesh) Limited, Simpletree GSR, Plot No-01, Block-CEN(H), Holding No-130, Road-109, Gulshan Avenue, Dhaka-1212</b>।",
-    "আবেদন যেন <b>১৫ ডিসেম্বর ২০২৬-এর আগেই</b> পৌঁছায় — ডাকের সময় হাতে রেখে আগেভাগে পাঠিয়ে দাও।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://students.bd/en/job/huawei-technologies-bangladesh-limited-job-circular-2026",
-     "text": "পুরো বিজ্ঞপ্তি দেখো →"
-    }
-   ],
-   "bookmark": {
-    "id": "huawei-40",
-    "title": "Huawei Technologies (Bangladesh) — ৪০টি পদ, ৪ ক্যাটাগরি",
-    "meta": "চাকরি · ডেডলাইন ১৫ ডিসেম্বর ২০২৬ · ডাকযোগে আবেদন",
-    "url": "https://students.bd/en/job/huawei-technologies-bangladesh-limited-job-circular-2026"
-   },
-   "source": "সূত্র: Huawei Technologies (Bangladesh) Limited-এর বিজ্ঞপ্তি — আবেদন ডাকযোগে, উপরের ঠিকানায়।"
-  },
-  {
-   "deadline": "2026-12-31T23:59:59+06:00",
-   "portalTag": null,
-   "org": "North South University · বেসরকারি বিশ্ববিদ্যালয়",
-   "title": "৫টি পদ — Assistant Engineer (৪টি বিভাগ) + ১টি প্রশাসনিক পদ",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "৩১ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "পদসমূহ",
-     "v": "Assistant Electro-mechanical Engineer, Assistant Civil Engineer, Assistant Electronic Control Systems Engineer, Assistant Electrical Engineer + ১টি প্রশাসনিক পদ"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "শুধু অফিসিয়াল career portal — jobs.northsouth.edu"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে NSU-এর অফিসিয়াল career portal <b>jobs.northsouth.edu</b>-তে যাও।",
-    "নিজের যোগ্যতা অনুযায়ী পোস্টটি বেছে নিয়ে <b>View Details</b>-এ ক্লিক করে পুরো বিজ্ঞপ্তি পড়ো।",
-    "পোর্টালে <b>রেজিস্টার</b> করে অনলাইনে আবেদন সম্পন্ন করো।",
-    "সবকিছু <b>৩১ ডিসেম্বর ২০২৬-এর আগেই</b> শেষ করো।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://jobs.northsouth.edu",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "nsu-5",
-    "title": "North South University — ৫টি পদ",
-    "meta": "চাকরি · ডেডলাইন ৩১ ডিসেম্বর ২০২৬",
-    "url": "https://jobs.northsouth.edu"
-   },
-   "source": "সূত্র: North South University-এর অফিসিয়াল career portal — jobs.northsouth.edu।"
-  },
-  {
-   "deadline": "2026-12-14T23:59:59+06:00",
-   "portalTag": null,
-   "org": "The Premier Bank PLC · বেসরকারি ব্যাংক",
-   "title": "CFO, CHRO, Head of Audit, Head of Branches — ৪টি সিনিয়র পদ",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "১৪ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "ব্যাংকের recruitment portal-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে ব্যাংকের recruitment portal <b>recruitment.thepremierbankplc.com</b>-এ যাও।",
-    "৪টি সিনিয়র পদের (CFO, CHRO, Head of Audit, Head of Branches) মধ্যে নিজের পছন্দের পদটা বেছে নিয়ে পুরো বিজ্ঞপ্তি পড়ো।",
-    "পোর্টালে <b>রেজিস্টার</b> করে অনলাইনে আবেদন সম্পন্ন করো।",
-    "সবকিছু <b>১৪ ডিসেম্বর ২০২৬-এর আগেই</b> শেষ করো।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://recruitment.thepremierbankplc.com",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "premier-bank",
-    "title": "The Premier Bank PLC — CFO, CHRO, Head of Audit, Head of Branches",
-    "meta": "চাকরি · ডেডলাইন ১৪ ডিসেম্বর ২০২৬",
-    "url": "https://recruitment.thepremierbankplc.com"
-   },
-   "source": "সূত্র: The Premier Bank PLC-এর অফিসিয়াল recruitment portal — recruitment.thepremierbankplc.com।"
-  },
-  {
-   "deadline": "2026-12-09T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Shahjalal Islami Bank PLC · বেসরকারি ব্যাংক",
-   "title": "Investment Officers (EO-FAVP)",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "৯ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা / চট্টগ্রাম / নারায়ণগঞ্জ বা দেশের যেকোনো জায়গা"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।",
-    "তারপর <b>bdjobs.com</b>-এ গিয়ে <b>“Investment Officers EO-FAVP”</b> লিখে খুঁজে পোস্টটি খোলো।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>৯ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://jobs.niyog.co/jobs/investment-officers-eo-favp-eaefdcb7",
-     "text": "পুরো বিজ্ঞপ্তি দেখো →"
-    }
-   ],
-   "bookmark": {
-    "id": "sjibl-io",
-    "title": "Shahjalal Islami Bank PLC — Investment Officers (EO-FAVP)",
-    "meta": "চাকরি · ডেডলাইন ৯ ডিসেম্বর ২০২৬",
-    "url": "https://jobs.niyog.co/jobs/investment-officers-eo-favp-eaefdcb7"
-   },
-   "source": "সূত্র: bdjobs.com — Shahjalal Islami Bank PLC-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-26T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Epyllion Group · বেসরকারি চাকরি",
-   "title": "Assistant Manager, Finance & Accounts (Corporate Office)",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "২৬ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা (তেজগাঁও)"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।",
-    "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>২৬ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://www.bdjobs.com.bd/com_job_detail/263372",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "epyllion-am",
-    "title": "Epyllion Group — Assistant Manager, Finance & Accounts",
-    "meta": "চাকরি · ডেডলাইন ২৬ ডিসেম্বর ২০২৬",
-    "url": "https://www.bdjobs.com.bd/com_job_detail/263372"
-   },
-   "source": "সূত্র: bdjobs.com — Epyllion Group-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-24T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Ajinomoto Bangladesh Ltd. · বেসরকারি চাকরি",
-   "title": "Executive, Finance & Accounts",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "২৪ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "কর্মস্থল",
-     "v": "ঢাকা (বারিধারা)"
-    },
-    {
-     "k": "আবেদনের মাধ্যম",
-     "v": "bdjobs.com-এ অনলাইন"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।",
-    "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।",
-    "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।",
-    "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>২৪ ডিসেম্বর ২০২৬</b>।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://www.bdjobs.com.bd/com_job_detail/263344",
-     "text": "আবেদনের পেজে যাও →"
-    }
-   ],
-   "bookmark": {
-    "id": "ajinomoto-exec",
-    "title": "Ajinomoto Bangladesh Ltd. — Executive, Finance & Accounts",
-    "meta": "চাকরি · ডেডলাইন ২৪ ডিসেম্বর ২০২৬",
-    "url": "https://www.bdjobs.com.bd/com_job_detail/263344"
-   },
-   "source": "সূত্র: bdjobs.com — Ajinomoto Bangladesh Ltd.-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"
-  },
-  {
-   "deadline": "2026-12-27T23:59:59+06:00",
-   "portalTag": null,
-   "org": "বাংলাদেশ ব্যাংক · বিজ্ঞপ্তি নং ৯০/২০২৬ (প্রকাশ: ২৬ নভেম্বর ২০২৬)",
-   "title": "সহকারী পরিচালক (Assistant Director) — ১৫০ পদ",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "২৭ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "আবেদনের সময়",
-     "v": "৩০ নভেম্বর — ২৭ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "পদ ও বেতন স্কেল",
-     "v": "৯ম গ্রেড · ৳৪৪,০০০–১,০৫,৯০০ · ১৫০টি শূন্য পদ (বাড়তে/কমতে পারে)"
-    },
-    {
-     "k": "আবেদন ফি",
-     "v": "৳২০০ (অফেরতযোগ্য), Bangla QR দিয়ে · পেমেন্ট যাচাই শেষ: ৩০ ডিসেম্বর ২০২৬, রাত ১১:৫৯"
-    },
-    {
-     "k": "যোগ্যতা",
-     "v": "মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতক — ফলাফল ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে হবে"
-    }
-   ],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের “এখনই আবেদন করো” বাটনে চাপ দিয়ে <b>erecruitment.bb.org.bd</b>-তে যাও।",
-    "সেখানে <b>CV তৈরি</b> করে বিজ্ঞপ্তি নং <b>৯০/২০২৬</b> (সহকারী পরিচালক) বেছে নিয়ে <b>Online Application Form</b> পূরণ করো — মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতকের ফলাফল ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত থাকতে হবে।",
-    "আবেদন ফি <b>৳২০০</b> (অফেরতযোগ্য) <b>Bangla QR</b> দিয়ে পরিশোধ করো।",
-    "<b>২৭ ডিসেম্বর ২০২৬-এর আগেই</b> আবেদন শেষ করো, আর <b>৩০ ডিসেম্বর ২০২৬-এর মধ্যে পেমেন্ট ভেরিফিকেশন</b> সম্পন্ন করো।",
-    "আবেদনের কপি আর পেমেন্টের প্রমাণ নিজের কাছে সংরক্ষণ করে রাখো।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://erecruitment.bb.org.bd",
-     "text": "এখনই আবেদন করো →"
-    },
-    {
-     "cls": "ghost-btn",
-     "href": "https://www.bb.org.bd",
-     "text": "বাংলাদেশ ব্যাংক ওয়েবসাইট"
-    }
-   ],
-   "bookmark": {
-    "id": "bb-ad",
-    "title": "বাংলাদেশ ব্যাংক — Assistant Director, ১৫০ পদ",
-    "meta": "চাকরি · ডেডলাইন ২৭ ডিসেম্বর ২০২৬",
-    "url": "https://erecruitment.bb.org.bd"
-   },
-   "source": "সূত্র: অফিসিয়াল বিজ্ঞপ্তি নং ৯০/২০২৬ — students.bd, morejobsbd.com, ezjobsbangla.com, kamla.bd, voiceofstartup.bd ও ziggasa.com-এ একই তথ্য দিয়ে যাচাই করা (৫ ডিসেম্বর ২০২৬)।"
-  },
-  {
-   "deadline": "2026-12-13T23:59:59+06:00",
-   "portalTag": null,
-   "org": "বাংলাদেশ ব্যাংক · SICIP প্রকল্প (অর্থ বিভাগ)",
-   "title": "অফিসার, SICIP প্রকল্প — চুক্তিভিত্তিক, ১ পদ",
-   "unverified": "⚠ অযাচাইকৃত — একটিমাত্র সূত্রে পাওয়া",
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "আবেদন পৌঁছানোর শেষ তারিখ",
-     "v": "১৩ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "চাকরির ধরন",
-     "v": "চুক্তিভিত্তিক — প্রাথমিকভাবে ৩১ মার্চ ২০২৮ পর্যন্ত"
-    },
-    {
-     "k": "প্রকল্প",
-     "v": "Skills for Industry Competitiveness and Innovation Programme (SICIP)"
-    },
-    {
-     "k": "আবেদন পাঠানোর ঠিকানা",
-     "v": "Additional Director and Programme Director, PIU-SICIP, SME and Special Programmes Department, 24th Floor (2nd Annex Building), Bangladesh Bank Head Office, Motijheel, Dhaka"
-    }
-   ],
-   "note": {
-    "cls": "note warn-note",
-    "html": "⚠️ এই তথ্যটি একটি মাত্র সূত্রে (banking.gurukul.edu.bd-এর সংবাদ প্রতিবেদন) পাওয়া গেছে — আবেদনের আগে বাংলাদেশ ব্যাংকের ক্যারিয়ার পেজে অফিসিয়াল নোটিশটা নিজে যাচাই করে নিও।"
-   },
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।",
-    "বিজ্ঞপ্তির নির্দেশনা অনুযায়ী আবেদনপত্র তৈরি করো — এটি অনলাইন আবেদন নয়, আবেদন <b>ডাকযোগে/হাতে</b> পৌঁছাতে হবে।",
-    "আবেদন পাঠাও এই ঠিকানায়: <b>Additional Director and Programme Director, PIU-SICIP, SME and Special Programmes Department, 24th floor (2nd Annex Building), Bangladesh Bank, Head Office, Motijheel, Dhaka</b>।",
-    "আবেদন যেন <b>১৩ ডিসেম্বর ২০২৬-এর আগেই</b> পৌঁছায় — শেষ দিনের অপেক্ষা না করে আগেভাগে পাঠিয়ে দাও।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://ezjobsbangla.com/job-circular/sicip-job-circular",
-     "text": "পুরো বিজ্ঞপ্তি দেখো →"
-    }
-   ],
-   "bookmark": {
-    "id": "sicip",
-    "title": "অফিসার, SICIP প্রকল্প — বাংলাদেশ ব্যাংক",
-    "meta": "চাকরি · আবেদন পৌঁছানোর শেষ তারিখ ১৩ ডিসেম্বর ২০২৬",
-    "url": "https://ezjobsbangla.com/job-circular/sicip-job-circular"
-   },
-   "source": "সূত্র: banking.gurukul.edu.bd-এ প্রকাশিত অফিসিয়াল নোটিশের প্রতিবেদন (৫ ডিসেম্বর ২০২৬)।"
-  },
-  {
-   "deadline": null,
-   "portalTag": "বেসরকারি চাকরি · পোর্টাল কার্ড",
-   "org": "Bdjobs ও LinkedIn Jobs — বেসরকারি খাতের চলমান বিজ্ঞপ্তি",
-   "title": "এই মাসের বেসরকারি চাকরি — IT, ব্যাংক, NGO, গার্মেন্টস, সেলস ও আরও",
-   "unverified": null,
-   "badge": null,
-   "desc": {
-    "style": "color:var(--jmuted);margin:10px 0 0",
-    "html": "এটি নির্দিষ্ট একটি বিজ্ঞপ্তি নয় — বেসরকারি কোম্পানির নতুন বিজ্ঞপ্তি প্রতিদিনই যোগ হয়, তাই এই মাসের চলমান বেসরকারি বিজ্ঞপ্তিগুলো সরাসরি এই দুই পোর্টালে গিয়ে দেখতে হয়। পছন্দের ক্যাটাগরি আর এলাকা দিয়ে ফিল্টার করে নাও।"
-   },
-   "facts": [],
-   "note": null,
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের বাটনে চাপ দিয়ে <b>Bdjobs</b> বা <b>LinkedIn Jobs</b>-এ যাও।",
-    "নিজের ক্যাটাগরি (যেমন IT, Accounts, Marketing) আর পছন্দের এলাকা দিয়ে খুঁজে এই মাসের চলমান বিজ্ঞপ্তিগুলো বের করো।",
-    "বিজ্ঞপ্তিটা ভালো করে পড়ো — যোগ্যতা, অভিজ্ঞতা আর <b>আবেদনের শেষ তারিখ</b> মিলিয়ে দেখো।",
-    "সাইটে অ্যাকাউন্ট খুলে (বা লগইন করে) নিজের CV আপলোড করে ওই পদের “Apply” বাটনে আবেদন করো। CV না থাকলে এই সাইটের <b>CV Maker</b> দিয়ে আগে বানিয়ে নাও।",
-    "ডেডলাইন পেরোনো বিজ্ঞপ্তিতে আবেদন করা যায় না — প্রতিটা বিজ্ঞপ্তির শেষ তারিখটা অবশ্যই দেখে নাও।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://www.bdjobs.com",
-     "text": "Bdjobs-এ বেসরকারি চাকরি দেখো →"
-    },
-    {
-     "cls": "ghost-btn",
-     "href": "https://www.linkedin.com/jobs",
-     "text": "LinkedIn Jobs"
-    }
-   ],
-   "bookmark": null,
-   "source": "পোর্টাল: bdjobs.com ও linkedin.com/jobs — বেসরকারি বিজ্ঞপ্তি এই পোর্টালগুলোতেই প্রতিদিন হালনাগাদ হয়।"
-  }
- ],
- "remoteDeshi": [
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "Stellar Service Management · দেশি রিমোট",
-   "title": "Vendor Coordinator (Night Shift – Remote)",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (প্রকাশ: ১ ডিসেম্বর ২০২৬)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Full-time · Remote — Night Shift (US Eastern time)"
-    },
-    {
-     "k": "বেতন",
-     "v": "সর্বোচ্চ ২৫,০০০ টাকা"
-    },
-    {
-     "k": "অভিজ্ঞতা",
-     "v": "০–৪ বছর — strong English জানা fresher-রাও encouraged"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "US কোম্পানি বাংলাদেশে রিমোট টিম নিচ্ছে — কাজের সময় রাতের শিফট (US Eastern time অনুযায়ী)।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-vendor",
-    "title": "Vendor Coordinator (Night Shift – Remote) — Stellar Service Management",
-    "meta": "দেশি রিমোট জব · ডেডলাইন নেই",
-    "url": "https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK"
-   },
-   "source": "সূত্র: bdjobslive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "Projukti Team · দেশি রিমোট",
-   "title": "Trainee Sales Advisor (Remote)",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই"
-    },
-    {
-     "k": "ধরন",
-     "v": "Full-time · Remote (UK hours)"
-    },
-    {
-     "k": "বেতন",
-     "v": "২৫,০০০ – ৩৫,০০০ টাকা / মাস"
-    },
-    {
-     "k": "অভিজ্ঞতা",
-     "v": "Fresh graduate-রা explicitly welcome"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "UK EdTech কোম্পানি বাংলাদেশ থেকে নিয়োগ দিচ্ছে — কাজ হবে UK সময় অনুযায়ী।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-trainee-sales",
-    "title": "Trainee Sales Advisor (Remote) — Projukti Team",
-    "meta": "দেশি রিমোট জব · ডেডলাইন নেই",
-    "url": "https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57"
-   },
-   "source": "সূত্র: niyog.co — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": "2026-12-15T23:59:59+06:00",
-   "portalTag": null,
-   "org": "DataHost BD · দেশি রিমোট",
-   "title": "Sales Executive (Remote) — ৫টি পদ",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "১৫ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "ধরন",
-     "v": "Full-time · Remote · ৫টি পদ"
-    },
-    {
-     "k": "বেতন",
-     "v": "Negotiable + প্রতিটি sale-এ commission"
-    },
-    {
-     "k": "যোগ্যতা",
-     "v": "কমপক্ষে HSC — strong communication skill থাকলে fresher-রাও আবেদন করতে পারবে"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "DataHost BD বাংলাদেশি hosting ও domain কোম্পানি — সম্পূর্ণ বাংলাদেশি কোম্পানিতে রিমোট কাজ।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://datahostbd.com/careers/sales-executive-remote",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-datahost",
-    "title": "Sales Executive (Remote) — DataHost BD",
-    "meta": "দেশি রিমোট জব · ডেডলাইন ১৫ ডিসেম্বর ২০২৬",
-    "url": "https://datahostbd.com/careers/sales-executive-remote"
-   },
-   "source": "সূত্র: datahostbd.com (কোম্পানির নিজের careers পেজ) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": "2026-12-23T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Noora Health Bangladesh · দেশি রিমোট",
-   "title": "Tele Supporter",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "২৩ ডিসেম্বর ২০২৬"
-    },
-    {
-     "k": "ধরন",
-     "v": "Contractual (full-time hours, সপ্তাহে ৬ দিন)"
-    },
-    {
-     "k": "বেতন",
-     "v": "Negotiable"
-    },
-    {
-     "k": "অভিজ্ঞতা",
-     "v": "০–২ বছর (fresher-রাও পারবে)"
-    }
-   ],
-   "note": {
-    "cls": "note warn-note",
-    "html": "🎓 শুধু graduate-দের জন্য: সংশ্লিষ্ট বিষয়ে Bachelor's/Master's degree লাগবে (Public Health, Social Sciences, Development Studies, Psychology, Nutrition বা Nursing) — SSC/HSC পাসে এই পদে আবেদন করা যাবে না।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://www.bdjobs.com.bd/com_job_detail/263384",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-noora",
-    "title": "Tele Supporter — Noora Health Bangladesh (Remote)",
-    "meta": "দেশি রিমোট জব · ডেডলাইন ২৩ ডিসেম্বর ২০২৬ · শুধু graduate",
-    "url": "https://www.bdjobs.com.bd/com_job_detail/263384"
-   },
-   "source": "সূত্র: bdjobs.com.bd — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "S99 Corp · দেশি রিমোট",
-   "title": "Short-Form Video Editor",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (প্রকাশ: ২ নভেম্বর ২০২৬)"
-    },
-    {
-     "k": "ধরন",
-     "v": "শুরুতে per-edit, পরে full-time · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "৪০,০০০ – ৫৫,০০০ টাকা / মাস"
-    },
-    {
-     "k": "দক্ষতা",
-     "v": "TikTok/Reels edit-এর portfolio + CapCut skill"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "বেতনের অঙ্কটা Remotive-এর Bangladesh তালিকা পেজে দেখানো হয়েছে — মূল job page-এ বেতন লেখা নেই। এই listing শুধু Bangladesh-এর জন্য।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://remotive.com/remote/jobs/design/short-form-video-editor-6459115",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-s99",
-    "title": "Short-Form Video Editor — S99 Corp (Remote)",
-    "meta": "দেশি রিমোট জব · ডেডলাইন নেই",
-    "url": "https://remotive.com/remote/jobs/design/short-form-video-editor-6459115"
-   },
-   "source": "সূত্র: remotive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  }
- ],
- "remoteBideshi": [
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "SME Careers (SuperAnnotate) · বিদেশি রিমোট",
-   "title": "Bengali Language Expert",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Hourly contract (part-time) · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "সর্বোচ্চ $15/hour"
-    },
-    {
-     "k": "যোগ্যতা",
-     "v": "Bangladesh eligible country হিসেবে স্পষ্টভাবে তালিকাভুক্ত"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "আবেদন করতে হবে অফিসিয়াল SME Careers পেজে — নিচের OpenJob পেজ থেকে সেই লিংক পাওয়া যাবে। Interview হবে English-এ।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-sme-bengali",
-    "title": "Bengali Language Expert — SME Careers (SuperAnnotate)",
-    "meta": "বিদেশি রিমোট জব · সর্বোচ্চ $15/hour",
-    "url": "https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/"
-   },
-   "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "micro1 · বিদেশি রিমোট",
-   "title": "Bengali Transcription Expert",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Contract · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "$10–$22/hour"
-    },
-    {
-     "k": "কাজ",
-     "v": "Bengali audio শুনে transcription"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "Listing-এ eligible country-র নাম আলাদা করে বলা হয়নি; OpenJob-এর Bangladesh catalogue-এ এটা Bangladesh-এর বাসিন্দাদের জন্য খোলা role হিসেবে তালিকাভুক্ত আছে।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-micro1-transcription",
-    "title": "Bengali Transcription Expert — micro1",
-    "meta": "বিদেশি রিমোট জব · $10–$22/hour",
-    "url": "https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/"
-   },
-   "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "Mercor · বিদেশি রিমোট",
-   "title": "Bengali Transcription Expert – AI Trainer",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (প্রকাশ: ১৬ অক্টোবর ২০২৬, এখনো খোলা)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Contract · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "$10–$11/hour"
-    },
-    {
-     "k": "যোগ্যতা",
-     "v": "Native Bengali — annotation/transcription অভিজ্ঞতা থাকলে অগ্রাধিকার"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "Jobgether নিশ্চিত করেছে — এই role Bangladesh থেকে করা যাবে (\"available from: Bangladesh\")।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-mercor",
-    "title": "Bengali Transcription Expert – AI Trainer — Mercor",
-    "meta": "বিদেশি রিমোট জব · $10–$11/hour",
-    "url": "https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer"
-   },
-   "source": "সূত্র: jobgether.com (Mercor-এর listing) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "micro1 · বিদেশি রিমোট",
-   "title": "Food Delivery AI Response Evaluator",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Contract · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "$10–$30/hour"
-    },
-    {
-     "k": "অভিজ্ঞতা",
-     "v": "আগের AI অভিজ্ঞতা লাগবে না"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "তবে listing-এ food delivery, hospitality বা customer service-এ কাজের প্রমাণিত অভিজ্ঞতা চাওয়া হয়েছে।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-micro1-food",
-    "title": "Food Delivery AI Response Evaluator — micro1",
-    "meta": "বিদেশি রিমোট জব · $10–$30/hour",
-    "url": "https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/"
-   },
-   "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "AfterQuery · বিদেশি রিমোট",
-   "title": "Voice Recording in English with a Bengali Accent",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (২ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Per-task gig — একবারের কাজ (~১৫ মিনিট)"
-    },
-    {
-     "k": "পেমেন্ট",
-     "v": "প্রতি recording $50"
-    },
-    {
-     "k": "যোগ্যতা",
-     "v": "স্বাভাবিক Bengali accent-এ English বলতে পারা + ফোনের mic"
-    }
-   ],
-   "note": {
-    "cls": "note warn-note",
-    "html": "এটা বেতনের চাকরি না — একবারের paid recording task। প্রতি accent-এ মাত্র ৩–৫ জন speaker নেওয়া হয়, তাই জায়গা দ্রুত ভরে যায়। Listing-এ কোনো country restriction বলা হয়নি।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-afterquery",
-    "title": "Voice Recording (Bengali Accent) — AfterQuery",
-    "meta": "বিদেশি রিমোট জব · প্রতি recording $50",
-    "url": "https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/"
-   },
-   "source": "সূত্র: openjob.tech — ২ ডিসেম্বর ২০২৬ যাচাই করা।"
-  },
-  {
-   "deadline": null,
-   "portalTag": null,
-   "org": "Geiger · বিদেশি রিমোট",
-   "title": "Customer Advocate (Remote)",
-   "unverified": null,
-   "badge": {
-    "type": "open",
-    "d": "চলমান",
-    "t": "ডেডলাইন নেই"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "ডেডলাইন নেই (প্রকাশ: ২ ডিসেম্বর ২০২৬)"
-    },
-    {
-     "k": "ধরন",
-     "v": "Full-time · Remote"
-    },
-    {
-     "k": "বেতন",
-     "v": "Listing-এ বেতন দেওয়া নেই"
-    },
-    {
-     "k": "কাজের সময়",
-     "v": "11:30am–8:00pm ET (US সময়)"
-    }
-   ],
-   "note": {
-    "cls": "note warn-note",
-    "html": "⚠️ যোগ্যতা অনিশ্চিত: US কোম্পানির job — listing-এ Bangladesh থেকে আবেদন করা যাবে কিনা বলা হয়নি, এটা US-only হতে পারে। আবেদনের আগে listing-টা ভালো করে পড়ে নাও।"
-   },
-   "stepsTitle": null,
-   "steps": null,
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et",
-     "text": "Apply করো →"
-    }
-   ],
-   "bookmark": {
-    "id": "remote-geiger",
-    "title": "Customer Advocate (Remote) — Geiger",
-    "meta": "বিদেশি রিমোট জব · যোগ্যতা অনিশ্চিত (US-only হতে পারে)",
-    "url": "https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et"
-   },
-   "source": "সূত্র: weworkremotely.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"
-  }
- ],
- "scholarships": [
-  {
-   "deadline": "2026-12-08T23:59:59+06:00",
-   "portalTag": null,
-   "org": "Prime Minister's Education Assistance Trust (PMEAT) — প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট",
-   "title": "ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬",
-   "unverified": null,
-   "badge": {
-    "type": "countdown"
-   },
-   "desc": null,
-   "facts": [
-    {
-     "k": "ডেডলাইন",
-     "v": "৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯"
-    },
-    {
-     "k": "আবেদনের সময়",
-     "v": "২ ডিসেম্বর সকাল ৯টা — ৮ ডিসেম্বর রাত ১১:৫৯"
-    },
-    {
-     "k": "কারা আবেদন করতে পারবে",
-     "v": "জাতীয় বিশ্ববিদ্যালয় ও ইসলামী আরবি বিশ্ববিদ্যালয়ভুক্ত প্রতিষ্ঠানের ডিগ্রি (পাস) ও ফাজিল শিক্ষার্থী — ২০২৪–২৫ সেশন (১ম বর্ষ), ২০২৩–২৪ (২য় বর্ষ), ২০২২–২৩ (৩য় বর্ষ)"
-    },
-    {
-     "k": "মেয়েদের জন্য",
-     "v": "১০০% সার্বজনীন উপবৃত্তি — সব ছাত্রী আবেদনকারীকে সুপারিশ/ফরোয়ার্ড করা হবে; ছেলেদের ক্ষেত্রে বিদ্যমান পদ্ধতি"
-    },
-    {
-     "k": "আবেদনের ধরন",
-     "v": "সম্পূর্ণ অনলাইন — কোনো হার্ড কপি লাগবে না"
-    },
-    {
-     "k": "প্রতিষ্ঠানের সুপারিশ",
-     "v": "৯ ডিসেম্বর সকাল ৯টা — ১২ ডিসেম্বর রাত ১১:৫৯ (প্রতিষ্ঠান প্রধান করবে)"
-    }
-   ],
-   "note": {
-    "cls": "note",
-    "html": "📞 হেল্পলাইন (সকাল ৯টা–বিকেল ৫টা): 02-55000428, 01778958356, 01778964156 · ইমেইল: ad.stipend@pmeat.gov.bd"
-   },
-   "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে",
-   "steps": [
-    "নিচের “এখনই আবেদন করো” বাটনে চাপ দিয়ে <b>estipend.pmeat.gov.bd</b>-তে যাও — আবেদন সম্পূর্ণ অনলাইনে, কোনো হার্ড কপি লাগবে না।",
-    "তোমার শিক্ষা প্রতিষ্ঠান, সেশন (২০২৪–২৫ / ২০২৩–২৪ / ২০২২–২৩) আর ব্যক্তিগত তথ্য ঠিকমতো মিলিয়ে ফর্মটা পূরণ করো।",
-    "সব তথ্য আরেকবার যাচাই করে <b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯-এর আগেই</b> সাবমিট করো।",
-    "সাবমিটের পর কনফার্মেশন/আবেদনের কপিটা নিজের কাছে রেখে দাও — পরে প্রতিষ্ঠান প্রধানের সুপারিশের সময় (৯–১২ ডিসেম্বর) লাগতে পারে।",
-    "কোনো সমস্যা হলে উপরের হেল্পলাইন নম্বরে (সকাল ৯টা–বিকেল ৫টা) ফোন করো।"
-   ],
-   "links": [
-    {
-     "cls": "apply-btn",
-     "href": "https://estipend.pmeat.gov.bd",
-     "text": "এখনই আবেদন করো →"
-    },
-    {
-     "cls": "ghost-btn",
-     "href": "https://www.pmeat.gov.bd",
-     "text": "PMEAT ওয়েবসাইট"
-    }
-   ],
-   "bookmark": {
-    "id": "pmeat",
-    "title": "PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬",
-    "meta": "স্কলারশিপ · ডেডলাইন ৮ ডিসেম্বর ২০২৬",
-    "url": "https://estipend.pmeat.gov.bd"
-   },
-   "source": "সূত্র: অফিসিয়াল নোটিশ — dainikshiksha.com, shikshasangbad.com, dailyazad.com ও dailyresultbd.com-এ একই তারিখ ও লিংক দিয়ে যাচাই করা (৫ ডিসেম্বর ২০২৬)।"
-  }
- ],
- "foreignScholarships": [
-  {
-   "name": "Chevening",
-   "place": "যুক্তরাজ্য (UK)",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.chevening.org",
-   "bookmark": {
-    "id": "chevening",
-    "title": "Chevening Scholarship",
-    "meta": "বিদেশি স্কলারশিপ · যুক্তরাজ্য (UK)",
-    "url": "https://www.chevening.org"
-   }
-  },
-  {
-   "name": "Commonwealth Scholarship",
-   "place": "যুক্তরাজ্য (UK)",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://cscuk.fcdo.gov.uk",
-   "bookmark": {
-    "id": "commonwealth",
-    "title": "Commonwealth Scholarship",
-    "meta": "বিদেশি স্কলারশিপ · যুক্তরাজ্য (UK)",
-    "url": "https://cscuk.fcdo.gov.uk"
-   }
-  },
-  {
-   "name": "MEXT",
-   "place": "জাপান",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.studyinjapan.go.jp",
-   "bookmark": {
-    "id": "mext",
-    "title": "MEXT Scholarship",
-    "meta": "বিদেশি স্কলারশিপ · জাপান",
-    "url": "https://www.studyinjapan.go.jp"
-   }
-  },
-  {
-   "name": "DAAD",
-   "place": "জার্মানি",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.daad.de",
-   "bookmark": {
-    "id": "daad",
-    "title": "DAAD Scholarship",
-    "meta": "বিদেশি স্কলারশিপ · জার্মানি",
-    "url": "https://www.daad.de"
-   }
-  },
-  {
-   "name": "Erasmus Mundus",
-   "place": "ইউরোপ",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://erasmus-plus.ec.europa.eu",
-   "bookmark": {
-    "id": "erasmus",
-    "title": "Erasmus Mundus",
-    "meta": "বিদেশি স্কলারশিপ · ইউরোপ",
-    "url": "https://erasmus-plus.ec.europa.eu"
-   }
-  },
-  {
-   "name": "Australia Awards",
-   "place": "অস্ট্রেলিয়া",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.australiaawards.gov.au",
-   "bookmark": {
-    "id": "ausawards",
-    "title": "Australia Awards",
-    "meta": "বিদেশি স্কলারশিপ · অস্ট্রেলিয়া",
-    "url": "https://www.australiaawards.gov.au"
-   }
-  },
-  {
-   "name": "Türkiye Burslari",
-   "place": "তুরস্ক",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.turkiyeburslari.gov.tr",
-   "bookmark": {
-    "id": "turkiye",
-    "title": "Türkiye Burslari",
-    "meta": "বিদেশি স্কলারশিপ · তুরস্ক",
-    "url": "https://www.turkiyeburslari.gov.tr"
-   }
-  },
-  {
-   "name": "CSC (Chinese Government Scholarship)",
-   "place": "চীন",
-   "go": "অফিসিয়াল সাইট →",
-   "url": "https://www.campuschina.org",
-   "bookmark": {
-    "id": "csc",
-    "title": "CSC — Chinese Government Scholarship",
-    "meta": "বিদেশি স্কলারশিপ · চীন",
-    "url": "https://www.campuschina.org"
-   }
-  }
- ],
- "admission": [
-  {
-   "cat": "gen",
-   "name": "ঢাকা বিশ্ববিদ্যালয় dhaka university du ঢাবি",
-   "dates": "2026-12-05,2026-12-12,2026-12-19,2026-12-22,2026-12-26",
-   "end": "2026-12-26",
-   "time": "11:00",
-   "hname": "ঢাকা বিশ্ববিদ্যালয়",
-   "hdate": "১২ ডিসেম্বর ২০২৬",
-   "url": "https://admission.eis.du.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৬ দিন বাকি",
-   "title": "ঢাকা বিশ্ববিদ্যালয়",
-   "en": "Dhaka University · DU",
-   "dateHtml": "১২ ডিসেম্বর ২০২৬",
-   "detail": "বিজ্ঞান ইউনিট — ১২ ডিসেম্বর · কলা, আইন ও সামাজিক বিজ্ঞান — ১৯ ডিসেম্বর · চারুকলা — ২২ ডিসেম্বর · ব্যবসায় শিক্ষা — ২৬ ডিসেম্বর · IBA — ৫ ডিসেম্বর (শেষ)",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.eis.du.ac.bd"
-  },
-  {
-   "cat": "med",
-   "name": "মেডিকেল medical mbbs bds ডেন্টাল dgme",
-   "dates": "2026-12-18",
-   "end": "2026-12-18",
-   "time": "10:00",
-   "hname": "মেডিকেল ভর্তি — MBBS / BDS",
-   "hdate": "১৮ ডিসেম্বর ২০২৬",
-   "url": "https://dgme.teletalk.com.bd",
-   "catLabel": "🩺 মেডিকেল",
-   "daysLabel": "আর ১২ দিন বাকি",
-   "title": "মেডিকেল ভর্তি — MBBS / BDS",
-   "en": "Medical Admission · MBBS & BDS",
-   "dateHtml": "১৮ ডিসেম্বর ২০২৬",
-   "detail": "পরীক্ষার সময়: সকাল ১০:০০ – ১১:১৫",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://dgme.teletalk.com.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "জগন্নাথ বিশ্ববিদ্যালয় jagannath university jnu জবি",
-   "dates": "2027-01-01,2027-01-08,2027-01-15,2027-01-22",
-   "end": "2027-01-23",
-   "time": "11:00",
-   "hname": "জগন্নাথ বিশ্ববিদ্যালয়",
-   "hdate": "১ জানুয়ারি ২০২৭",
-   "url": "https://admission.jnu.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ২৬ দিন বাকি",
-   "title": "জগন্নাথ বিশ্ববিদ্যালয়",
-   "en": "Jagannath University · JnU",
-   "dateHtml": "১ জানুয়ারি ২০২৭",
-   "detail": "A ইউনিট — ১ জানুয়ারি · E ইউনিট — ৮ জানুয়ারি · B ইউনিট — ১৫ জানুয়ারি · C ও D ইউনিট — ২২–২৩ জানুয়ারি ২০২৭",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.jnu.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস bangladesh university of professionals bup বিইউপি",
-   "dates": "2027-01-01,2027-01-02,2027-01-08,2027-01-09",
-   "end": "2027-01-09",
-   "time": "11:00",
-   "hname": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস",
-   "hdate": "১ জানুয়ারি ২০২৭",
-   "url": "https://bup.edu.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ২৬ দিন বাকি",
-   "title": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস",
-   "en": "Bangladesh University of Professionals · BUP",
-   "dateHtml": "১ জানুয়ারি ২০২৭",
-   "detail": "পরীক্ষা: ১, ২, ৮ ও ৯ জানুয়ারি ২০২৭ (ইউনিটভিত্তিক)",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://bup.edu.bd"
-  },
-  {
-   "cat": "cluster",
-   "name": "কৃষি গুচ্ছ agriculture cluster agri কৃষি বিশ্ববিদ্যালয়",
-   "dates": "2027-01-02",
-   "end": "2027-01-02",
-   "time": "11:00",
-   "hname": "কৃষি গুচ্ছ ভর্তি",
-   "hdate": "২ জানুয়ারি ২০২৭",
-   "url": "https://admission-agri.org",
-   "catLabel": "🧩 গুচ্ছ",
-   "daysLabel": "আর ২৭ দিন বাকি",
-   "title": "কৃষি গুচ্ছ ভর্তি",
-   "en": "Agriculture Cluster Admission",
-   "dateHtml": "২ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>",
-   "detail": "কৃষি বিশ্ববিদ্যালয়গুলোর গুচ্ছ ভর্তি পরীক্ষা",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission-agri.org"
-  },
-  {
-   "cat": "eng",
-   "name": "খুলনা প্রকৌশল khulna university of engineering kuet কুয়েট",
-   "dates": "2027-01-08",
-   "end": "2027-01-08",
-   "time": "10:00",
-   "hname": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "hdate": "৮ জানুয়ারি ২০২৭",
-   "url": "https://admission.kuet.ac.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৩৩ দিন বাকি",
-   "title": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "en": "Khulna University of Engineering & Technology · KUET",
-   "dateHtml": "৮ জানুয়ারি ২০২৭",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.kuet.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় jahangirnagar university ju জাবি",
-   "dates": "2027-01-10",
-   "end": "2027-01-21",
-   "time": "11:00",
-   "hname": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
-   "hdate": "১০ – ২১ জানুয়ারি ২০২৭",
-   "url": "https://admission.juniv.edu",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৩৫ দিন বাকি",
-   "title": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
-   "en": "Jahangirnagar University · JU",
-   "dateHtml": "১০ – ২১ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>",
-   "detail": "ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে জানানো হবে",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.juniv.edu"
-  },
-  {
-   "cat": "eng",
-   "name": "চট্টগ্রাম প্রকৌশল chittagong university of engineering cuet চুয়েট",
-   "dates": "2027-01-23",
-   "end": "2027-01-23",
-   "time": "10:00",
-   "hname": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "hdate": "২৩ জানুয়ারি ২০২৭",
-   "url": "https://www.cuet.ac.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৪৮ দিন বাকি",
-   "title": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "en": "Chittagong University of Engineering & Technology · CUET",
-   "dateHtml": "২৩ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.cuet.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "শাহজালাল বিজ্ঞান ও প্রযুক্তি shahjalal university sust সাস্ট",
-   "dates": "2027-01-26",
-   "end": "2027-01-27",
-   "time": "11:00",
-   "hname": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "hdate": "২৬ – ২৭ জানুয়ারি ২০২৭",
-   "url": "https://www.sust.edu",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৫১ দিন বাকি",
-   "title": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "en": "Shahjalal University of Science and Technology · SUST",
-   "dateHtml": "২৬ – ২৭ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.sust.edu"
-  },
-  {
-   "cat": "eng",
-   "name": "রাজশাহী প্রকৌশল rajshahi university of engineering ruet রুয়েট",
-   "dates": "2027-01-28",
-   "end": "2027-01-28",
-   "time": "10:00",
-   "hname": "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "hdate": "২৮ জানুয়ারি ২০২৭",
-   "url": "https://www.ruet.ac.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৫৩ দিন বাকি",
-   "title": "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
-   "en": "Rajshahi University of Engineering & Technology · RUET",
-   "dateHtml": "২৮ জানুয়ারি ২০২৭",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.ruet.ac.bd"
-  },
-  {
-   "cat": "eng",
-   "name": "বাংলাদেশ টেক্সটাইল bangladesh university of textiles butex বুটেক্স",
-   "dates": "2027-01-29",
-   "end": "2027-01-29",
-   "time": "10:00",
-   "hname": "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়",
-   "hdate": "২৯ জানুয়ারি ২০২৭",
-   "url": "https://www.butex.edu.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৫৪ দিন বাকি",
-   "title": "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়",
-   "en": "Bangladesh University of Textiles · BUTEX",
-   "dateHtml": "২৯ জানুয়ারি ২০২৭",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.butex.edu.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "চট্টগ্রাম বিশ্ববিদ্যালয় university of chittagong cu চবি",
-   "dates": "2027-01-29,2027-01-30,2027-02-03,2027-02-04,2027-02-05,2027-02-06,2027-02-08",
-   "end": "2027-02-08",
-   "time": "11:00",
-   "hname": "চট্টগ্রাম বিশ্ববিদ্যালয়",
-   "hdate": "২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭",
-   "url": "https://admission.cu.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৫৪ দিন বাকি",
-   "title": "চট্টগ্রাম বিশ্ববিদ্যালয়",
-   "en": "University of Chittagong · CU",
-   "dateHtml": "২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭",
-   "detail": "C — ২৯ জানুয়ারি · A — ৩০ জানুয়ারি · B1 — ৩ ফেব্রুয়ারি · B2 — ৪ ফেব্রুয়ারি · B — ৫ ফেব্রুয়ারি · D — ৬ ফেব্রুয়ারি · D1 — ৮ ফেব্রুয়ারি",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.cu.ac.bd"
-  },
-  {
-   "cat": "eng",
-   "name": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় bangladesh university of engineering buet বুয়েট",
-   "dates": "2027-02-01",
-   "end": "2027-02-01",
-   "time": "10:00",
-   "hname": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়",
-   "hdate": "১ ফেব্রুয়ারি ২০২৭",
-   "url": "https://www.buet.ac.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৫৭ দিন বাকি",
-   "title": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়",
-   "en": "Bangladesh University of Engineering and Technology · BUET",
-   "dateHtml": "১ ফেব্রুয়ারি ২০২৭",
-   "detail": "আগের ১৬ জানুয়ারির তারিখ সার্কুলারে বদলে ১ ফেব্রুয়ারি হয়েছে",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.buet.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "খুলনা বিশ্ববিদ্যালয় khulna university ku খুবি",
-   "dates": "2027-02-04",
-   "end": "2027-02-05",
-   "time": "11:00",
-   "hname": "খুলনা বিশ্ববিদ্যালয়",
-   "hdate": "৪ – ৫ ফেব্রুয়ারি ২০২৭",
-   "url": "https://ku.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৬০ দিন বাকি",
-   "title": "খুলনা বিশ্ববিদ্যালয়",
-   "en": "Khulna University · KU",
-   "dateHtml": "৪ – ৫ ফেব্রুয়ারি ২০২৭",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://ku.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "কুমিল্লা বিশ্ববিদ্যালয় comilla university cou কুবি",
-   "dates": "2027-02-05,2027-02-06,2027-02-07",
-   "end": "2027-02-07",
-   "time": "11:00",
-   "hname": "কুমিল্লা বিশ্ববিদ্যালয়",
-   "hdate": "৫ ফেব্রুয়ারি ২০২৭",
-   "url": "https://cou.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৬১ দিন বাকি",
-   "title": "কুমিল্লা বিশ্ববিদ্যালয়",
-   "en": "Comilla University · CoU",
-   "dateHtml": "৫ ফেব্রুয়ারি ২০২৭",
-   "detail": "A ইউনিট — ৫ ফেব্রুয়ারি · B ইউনিট — ৬ ফেব্রুয়ারি · C ইউনিট — ৭ ফেব্রুয়ারি ২০২৭",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://cou.ac.bd"
-  },
-  {
-   "cat": "eng",
-   "name": "মিলিটারি ইনস্টিটিউট military institute of science mist এমআইএসটি",
-   "dates": "2027-02-05,2027-02-06",
-   "end": "2027-02-06",
-   "time": "10:00",
-   "hname": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
-   "hdate": "৫ ফেব্রুয়ারি ২০২৭",
-   "url": "https://mist.ac.bd",
-   "catLabel": "⚙️ ইঞ্জিনিয়ারিং",
-   "daysLabel": "আর ৬১ দিন বাকি",
-   "title": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
-   "en": "Military Institute of Science and Technology · MIST",
-   "dateHtml": "৫ ফেব্রুয়ারি ২০২৭",
-   "detail": "C ইউনিট — ৫ ফেব্রুয়ারি · A ও B ইউনিট — ৬ ফেব্রুয়ারি ২০২৭",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://mist.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "রাজশাহী বিশ্ববিদ্যালয় university of rajshahi ru রাবি",
-   "dates": "2027-02-12",
-   "end": "2027-02-20",
-   "time": "11:00",
-   "hname": "রাজশাহী বিশ্ববিদ্যালয়",
-   "hdate": "১২ – ২০ ফেব্রুয়ারি ২০২৭",
-   "url": "https://admission.ru.ac.bd",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "আর ৬৮ দিন বাকি",
-   "title": "রাজশাহী বিশ্ববিদ্যালয়",
-   "en": "University of Rajshahi · RU",
-   "dateHtml": "১২ – ২০ ফেব্রুয়ারি ২০২৭",
-   "detail": null,
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://admission.ru.ac.bd"
-  },
-  {
-   "cat": "cluster",
-   "name": "gst গুচ্ছ cluster জিএসটি",
-   "dates": "2027-03-19,2027-03-20,2027-03-21,2027-03-27",
-   "end": "2027-03-27",
-   "time": "11:00",
-   "hname": "GST গুচ্ছ ভর্তি",
-   "hdate": "১৯ মার্চ ২০২৭",
-   "url": "https://gstadmission.ac.bd",
-   "catLabel": "🧩 গুচ্ছ",
-   "daysLabel": "আর ১০৩ দিন বাকি",
-   "title": "GST গুচ্ছ ভর্তি",
-   "en": "GST Cluster Admission · ২০+ বিশ্ববিদ্যালয়",
-   "dateHtml": "১৯ মার্চ ২০২৭",
-   "detail": "C ইউনিট — ১৯ মার্চ · B ইউনিট — ২০ মার্চ · A ইউনিট — ২১ মার্চ · আর্কিটেকচার ড্রয়িং — ২৭ মার্চ ২০২৭ (৫ ডিসেম্বরের অফিসিয়াল নোটিশ অনুযায়ী)",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://gstadmission.ac.bd"
-  },
-  {
-   "cat": "gen",
-   "name": "জাতীয় বিশ্ববিদ্যালয় national university nu অনার্স",
-   "dates": null,
-   "end": null,
-   "time": null,
-   "hname": null,
-   "hdate": null,
-   "url": "https://www.nu.ac.bd/admissions",
-   "catLabel": "🎓 সাধারণ",
-   "daysLabel": "মেধা তালিকায় ভর্তি",
-   "title": "জাতীয় বিশ্ববিদ্যালয়",
-   "en": "National University · NU",
-   "dateHtml": "ভর্তি পরীক্ষা হয় না",
-   "detail": "SSC ও HSC-র ফলাফলের ভিত্তিতে মেধা তালিকায় ভর্তি",
-   "visitText": "University visit করতে এখানে ক্লিক করো →",
-   "visitUrl": "https://www.nu.ac.bd/admissions"
-  }
- ],
- "courses": [
-  {
-   "cat": "programming",
-   "search": "cs50 harvard computer science programming কোডিং প্রোগ্রামিং",
-   "meta": "💻 প্রোগ্রামিং",
-   "free": "ফ্রি",
-   "title": "CS50x 2026: CS50's Introduction to Computer Science",
-   "org": "🏛️ Harvard University",
-   "desc": "বিশ্বের সবচেয়ে জনপ্রিয় কম্পিউটার সায়েন্স কোর্স — Scratch, C, Python, SQL আর ওয়েব ডেভেলপমেন্টের ভিত্তি একসাথে। Harvard-এর নিজের সাইটে ফ্রি সার্টিফিকেটও পাওয়া যায়।",
-   "url": "https://www.classcentral.com/course/independent-cs50x-2026-cs50-s-introduction-to-computer-science-535608",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "programming",
-   "search": "python programming for everybody michigan coursera পাইথন প্রোগ্রামিং",
-   "meta": "💻 প্রোগ্রামিং",
-   "free": "ফ্রি",
-   "title": "Programming for Everybody (Getting Started with Python)",
-   "org": "🏛️ University of Michigan · Coursera",
-   "desc": "একদম শূন্য থেকে Python শেখার সবচেয়ে সহজ শুরু — আগে কোনো কোডিং জানা না থাকলেও চলবে। Dr. Chuck-এর বিখ্যাত বিগিনার-বান্ধব কোর্স।",
-   "url": "https://www.classcentral.com/course/coursera-python-4319",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "programming",
-   "search": "python for everybody exploring information data পাইথন ডেটা",
-   "meta": "💻 প্রোগ্রামিং",
-   "free": "ফ্রি",
-   "title": "Python for Everybody — Exploring Information",
-   "org": "🏛️ University of Michigan",
-   "desc": "Python-এর বেসিকের পরের ধাপ — ফাইল, রেগুলার এক্সপ্রেশন, ওয়েব সার্ভিস আর ডেটাবেস নিয়ে হাতে-কলমে কাজ শেখা যায়।",
-   "url": "https://www.classcentral.com/course/independent-python-for-everybody-exploring-information-7363",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "ai",
-   "search": "elements of ai helsinki artificial intelligence এআই কৃত্রিম বুদ্ধিমত্তা",
-   "meta": "🤖 AI ও ডেটা",
-   "free": "ফ্রি",
-   "title": "Elements of AI",
-   "org": "🏛️ University of Helsinki",
-   "desc": "কোডিং বা জটিল গণিত ছাড়াই AI আসলে কী, কী পারে আর কী পারে না — সহজ ভাষায় বোঝার সেরা কোর্স। শেষ করলে ফ্রি সার্টিফিকেটও মেলে।",
-   "url": "https://www.classcentral.com/course/independent-elements-of-ai-12469",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "ai",
-   "search": "machine learning stanford andrew ng coursera মেশিন লার্নিং",
-   "meta": "🤖 AI ও ডেটা",
-   "free": "ফ্রি",
-   "title": "Machine Learning",
-   "org": "🏛️ Stanford University · Coursera",
-   "desc": "Andrew Ng-এর কিংবদন্তি কোর্স — মেশিন লার্নিং, ডেটা মাইনিং আর স্ট্যাটিস্টিক্যাল প্যাটার্ন রিকগনিশনের মজবুত ভিত্তি গড়ার জন্য।",
-   "url": "https://www.classcentral.com/course/machine-learning-835",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "ai",
-   "search": "cs50 artificial intelligence python harvard edx এআই পাইথন",
-   "meta": "🤖 AI ও ডেটা",
-   "free": "ফ্রি",
-   "title": "CS50's Introduction to Artificial Intelligence with Python",
-   "org": "🏛️ Harvard University · edX",
-   "desc": "Python দিয়ে আধুনিক AI-এর ভিত্তি — সার্চ অ্যালগরিদম, মেশিন লার্নিং, নিউরাল নেটওয়ার্ক আর NLP, হাতে-কলমে প্রজেক্টসহ।",
-   "url": "https://www.classcentral.com/course/artificial-intelligence-harvard-university-cs50-s-18122",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "ai",
-   "search": "google data analytics coursera ডেটা অ্যানালিটিক্স গুগল",
-   "meta": "🤖 AI ও ডেটা",
-   "free": "ফ্রি",
-   "title": "Google Data Analytics",
-   "org": "🏛️ Google · Coursera",
-   "desc": "ডেটা অ্যানালিটিক্সে ক্যারিয়ার শুরুর প্রস্তুতি — স্প্রেডশিট, SQL, Python আর Tableau দিয়ে ডেটা পরিষ্কার, বিশ্লেষণ আর ভিজ্যুয়ালাইজ করা। ডিগ্রি বা অভিজ্ঞতা লাগবে না।",
-   "url": "https://www.classcentral.com/course/google-data-analytics-566899",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "english",
-   "search": "exploring english language culture british council ইংরেজি শেখা",
-   "meta": "🗣️ ইংরেজি",
-   "free": "ফ্রি",
-   "title": "Exploring English: Language and Culture",
-   "org": "🏛️ British Council · FutureLearn",
-   "desc": "ব্রিটিশ জীবন ও সংস্কৃতি জানতে জানতে ইংরেজি ভাষার দক্ষতা বাড়ানোর কোর্স — ইন্টারমিডিয়েট পর্যায়ের শিক্ষার্থীদের জন্য।",
-   "url": "https://www.classcentral.com/course/explore-english-language-culture-2135",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "english",
-   "search": "english for the workplace british council job চাকরি ইংরেজি",
-   "meta": "🗣️ ইংরেজি",
-   "free": "ফ্রি",
-   "title": "English for the Workplace",
-   "org": "🏛️ British Council · FutureLearn",
-   "desc": "চাকরি খোঁজা আর কর্মক্ষেত্রে চলার মতো ইংরেজি — চাকরির বিজ্ঞাপন বোঝা, ইন্টারভিউ আর অফিসের কথোপকথনের ভাষা শেখা যায়।",
-   "url": "https://www.classcentral.com/course/workplace-english-6911",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "english",
-   "search": "english skills for learning open university academic ইংরেজি একাডেমিক",
-   "meta": "🗣️ ইংরেজি",
-   "free": "ফ্রি",
-   "title": "English: Skills for Learning",
-   "org": "🏛️ The Open University · OpenLearn",
-   "desc": "বিশ্ববিদ্যালয় পর্যায়ের পড়াশোনার জন্য ইংরেজি পড়া ও লেখার দক্ষতা — একাডেমিক রিডিং, নোট করা আর প্রবন্ধ লেখার কৌশল।",
-   "url": "https://www.classcentral.com/course/openlearn-education-development-english-skills-learning-95451",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "business",
-   "search": "fundamentals of digital marketing maryland coursera ডিজিটাল মার্কেটিং ব্যবসা",
-   "meta": "💼 ব্যবসা",
-   "free": "ফ্রি",
-   "title": "Fundamentals of Digital Marketing",
-   "org": "🏛️ University of Maryland · Coursera",
-   "desc": "ডিজিটাল অর্থনীতি কীভাবে কাজ করে আর ই-কমার্স ও সোশ্যাল মিডিয়া মার্কেটিংয়ে সফল হওয়ার মূল ধারণাগুলো — SEO, অনলাইন বিজ্ঞাপন আর অ্যানালিটিক্সসহ।",
-   "url": "https://www.classcentral.com/course/coursera-fundamentals-of-digital-marketing-smiths-copy-416500",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "business",
-   "search": "financial markets yale coursera finance অর্থ বাজার ব্যবসা",
-   "meta": "💼 ব্যবসা",
-   "free": "ফ্রি",
-   "title": "Financial Markets",
-   "org": "🏛️ Yale University · Coursera",
-   "desc": "নোবেলজয়ী অর্থনীতিবিদ Robert Shiller-এর কোর্স — শেয়ার বাজার, ব্যাংক, বীমা আর ঝুঁকি ব্যবস্থাপনা কীভাবে কাজ করে, সহজ করে বোঝানো হয়েছে।",
-   "url": "https://www.classcentral.com/course/coursera-financial-markets-global-912",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "design",
-   "search": "google ux design coursera figma ডিজাইন ইউএক্স",
-   "meta": "🎨 ডিজাইন",
-   "free": "ফ্রি",
-   "title": "Google UX Design",
-   "org": "🏛️ Google · Coursera",
-   "desc": "UX ডিজাইনে ক্যারিয়ারের প্রস্তুতি — ব্যবহারকারী বোঝা, ওয়্যারফ্রেম, আর Figma-তে হাই-ফিডেলিটি প্রোটোটাইপ বানানো; শেষে নিজের পোর্টফোলিও তৈরি হবে।",
-   "url": "https://www.classcentral.com/course/google-ux-design-567067",
-   "linkText": "কোর্স দেখো →"
-  },
-  {
-   "cat": "design",
-   "search": "responsive web design freecodecamp html css ওয়েব ডিজাইন",
-   "meta": "🎨 ডিজাইন",
-   "free": "ফ্রি",
-   "title": "Responsive Web Design",
-   "org": "🏛️ freeCodeCamp",
-   "desc": "HTML আর CSS দিয়ে ওয়েবসাইট বানানো ও সাজানো — Flexbox, Grid আর রেসপন্সিভ লেআউট প্রজেক্ট করে করে শেখা যায়। শেষ করলে ফ্রি সার্টিফিকেট মেলে।",
-   "url": "https://www.classcentral.com/course/freecodecamp-2022-responsive-web-design-293801",
-   "linkText": "কোর্স দেখো →"
-  }
- ],
- "books": [
-  {
-   "bclass": "ssc",
-   "search": "বাংলা সাহিত্য bangla sahitya literature",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "বাংলা সাহিত্য",
-   "desc": "বাংলা ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1EL_DZGQXh-w2qVVlHKo_BWOXkiPWGF3R/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "বাংলা সহপাঠ bangla sohopath",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "বাংলা সহপাঠ",
-   "desc": "বাংলা ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1uNspy7qUYc8I8WffkaEVt9caBGlS_LCG/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "ব্যাকরণ ও নির্মিতি bangla grammar byakoron nirmiti",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "ব্যাকরণ ও নির্মিতি",
-   "desc": "বাংলা ২য় পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/14pcG6SDel6AUzrPZk2qzUjJb_9HYt-sg/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "english for today ইংরেজি",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "English For Today",
-   "desc": "ইংরেজি ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1Y7ygihk1dAkbWcBbPG9oFU3F_CCZ1gGa/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "grammar and composition english ইংরেজি ব্যাকরণ",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "Grammar and Composition",
-   "desc": "ইংরেজি ২য় পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1iVqQ5X3jw3UmnHKclSKkDyD4R2m9dY9J/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "গণিত math mathematics gonit",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "গণিত",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1IuuYwHXUpTGHOpumKq-x6Th4h2xf1b9s/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "উচ্চতর গণিত higher math ucchotor gonit",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "উচ্চতর গণিত",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1U_q1wBTUS1ngtfqRr21LB-nQGjxXrrsA/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "তথ্য ও যোগাযোগ প্রযুক্তি ict tottho jogajog projukti",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "তথ্য ও যোগাযোগ প্রযুক্তি",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/10DYq8yuMb3tgWgTZ7fXx_KThABOUJR6k/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "বিজ্ঞান science biggan",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "বিজ্ঞান",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/12dYZXPKDogQyp5QJUslpUB8QMJmXxLts/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "পদার্থবিজ্ঞান physics podartho biggan",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "পদার্থবিজ্ঞান",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/121GCSD2909n-ETowJfdtzqOoVcdAe9Fx/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "রসায়ন chemistry rosayon",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "রসায়ন",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1m2QJVWBp1da99iU6GH-u0IldYflZuCFR/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "জীববিজ্ঞান biology jib biggan",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "জীববিজ্ঞান",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1cbxXBB1uU4c7Q2rA54fpbmxVFSUKtZDA/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "হিসাববিজ্ঞান accounting hisab biggan",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "হিসাববিজ্ঞান",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1cY77zp-vqOB2pPuVfyrFc2c8UHpt11Qk/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "ফিন্যান্স ও ব্যাংকিং finance banking",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "ফিন্যান্স ও ব্যাংকিং",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1hUOZbxt7PhoCl_GIOFpBAGtUNMHRgfg_/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "অর্থনীতি economics orthoniti",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "অর্থনীতি",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1aJVfyY6oBBqmbgcdIqD4LLggt4ULZLWe/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "পৌরনীতি ও নাগরিকতা civics pouroniti nagorikota",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "পৌরনীতি ও নাগরিকতা",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/12pHjW5lhDAuOjsfziQbFTX5wpPJwt7Tm/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "ভূগোল ও পরিবেশ geography bhugol poribesh",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "ভূগোল ও পরিবেশ",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/1Z0mkg4diaC-7Xaab3dEeCeHrqrx_flx_/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  },
-  {
-   "bclass": "ssc",
-   "search": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা history bangladesh itihas",
-   "meta": "নবম-দশম শ্রেণি · SSC",
-   "title": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
-   "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ",
-   "url": "https://drive.google.com/file/d/14zEZ5cHXoJMAVeaGmlD0fpEYVnqYIkW0/view?usp=drive_link",
-   "linkText": "⬇ ডাউনলোড"
-  }
- ]
-}
-</script>
+<script type="application/json" id="site-data">{"last_verified": "2026-12-08", "jobs": [{"deadline": "2026-12-13T23:59:59+06:00", "portalTag": null, "org": "bKash Limited · বেসরকারি চাকরি", "title": "Senior Engineer / Assistant Lead Engineer / Lead Engineer, Cyber Defense Operations", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "১৩ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।", "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>১৩ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://jobs.bdjobs.com/jobdetails/?id=1562207&fcatId=0&ln=1", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "bkash-cyber", "title": "bKash — Cyber Defense Operations (Engineer পদ)", "meta": "চাকরি · ডেডলাইন ১৩ ডিসেম্বর ২০২৬", "url": "https://jobs.bdjobs.com/jobdetails/?id=1562207&fcatId=0&ln=1"}, "source": "সূত্র: bdjobs.com — bKash Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-15T23:59:59+06:00", "portalTag": null, "org": "bKash Limited · বেসরকারি চাকরি", "title": "Officer, BTL Media (Event Management)", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "১৫ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।", "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>১৫ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://jobs.bdjobs.com/jobdetails/?id=1561864&fcatId=0&ln=1", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "bkash-btl", "title": "bKash — Officer, BTL Media (Event Management)", "meta": "চাকরি · ডেডলাইন ১৫ ডিসেম্বর ২০২৬", "url": "https://jobs.bdjobs.com/jobdetails/?id=1561864&fcatId=0&ln=1"}, "source": "সূত্র: bdjobs.com — bKash Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-13T23:59:59+06:00", "portalTag": null, "org": "Eastern Bank PLC · বেসরকারি ব্যাংক", "title": "Customer Service Officer (Teller)", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "১৩ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "সারা দেশের শাখায়"}, {"k": "বেতন", "v": "৩৬,০০০ টাকা/মাস"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে Eastern Bank-এর ক্যারিয়ার পেজ <b>ebl.bdjobs.com</b>-এ যাও।", "<b>Current Openings</b> থেকে Customer Service Officer (Teller) পোস্টটি খুঁজে খোলো।", "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।", "নির্দেশনা অনুযায়ী আবেদন সম্পন্ন করো — ডেডলাইন <b>১৩ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://ebl.bdjobs.com/", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "ebl-teller", "title": "Eastern Bank PLC — Customer Service Officer (Teller)", "meta": "চাকরি · ডেডলাইন ১৩ ডিসেম্বর ২০২৬", "url": "https://ebl.bdjobs.com/"}, "source": "সূত্র: bdjobs.com — Eastern Bank PLC-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-08T23:59:59+06:00", "portalTag": null, "org": "Nagad Limited · বেসরকারি চাকরি", "title": "Head of Remittance", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "৮ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।", "তারপর <b>bdjobs.com</b>-এ গিয়ে <b>“Head of Remittance Nagad”</b> লিখে খুঁজে পোস্টটি খোলো।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>৮ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://bdjobslive.com/bdjobs-details/head-of-remittance-1djlB", "text": "পুরো বিজ্ঞপ্তি দেখো →"}], "bookmark": {"id": "nagad-remittance", "title": "Nagad — Head of Remittance", "meta": "চাকরি · ডেডলাইন ৮ ডিসেম্বর ২০২৬", "url": "https://bdjobslive.com/bdjobs-details/head-of-remittance-1djlB"}, "source": "সূত্র: bdjobs.com — Nagad Limited-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-15T23:59:59+06:00", "portalTag": null, "org": "Huawei Technologies (Bangladesh) Limited · বেসরকারি চাকরি", "title": "৪০টি পদ, ৪ ক্যাটাগরি — ডাকযোগে আবেদন", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন (আবেদন পৌঁছানোর শেষ তারিখ)", "v": "১৫ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা (ফিল্ড-ভিত্তিক)"}, {"k": "মোট পদ", "v": "৪০টি পদ, ৪ ক্যাটাগরি"}, {"k": "আবেদনের মাধ্যম", "v": "ডাকযোগে — অনলাইন নয়"}, {"k": "আবেদন পাঠানোর ঠিকানা", "v": "Head of HR, Human Resource Dept, Huawei Technologies (Bangladesh) Limited, Simpletree GSR, Plot No-01, Block-CEN(H), Holding No-130, Road-109, Gulshan Avenue, Dhaka-1212"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।", "এই বিজ্ঞপ্তিতে আবেদন <b>অনলাইনে নয় — ডাকযোগে</b> পাঠাতে হবে। বিজ্ঞপ্তির নির্দেশনা অনুযায়ী আবেদনপত্র তৈরি করো।", "আবেদনপত্র পাঠাও এই ঠিকানায়: <b>Head of HR, Human Resource Dept, Huawei Technologies (Bangladesh) Limited, Simpletree GSR, Plot No-01, Block-CEN(H), Holding No-130, Road-109, Gulshan Avenue, Dhaka-1212</b>।", "আবেদন যেন <b>১৫ ডিসেম্বর ২০২৬-এর আগেই</b> পৌঁছায় — ডাকের সময় হাতে রেখে আগেভাগে পাঠিয়ে দাও।"], "links": [{"cls": "apply-btn", "href": "https://students.bd/en/job/huawei-technologies-bangladesh-limited-job-circular-2026", "text": "পুরো বিজ্ঞপ্তি দেখো →"}], "bookmark": {"id": "huawei-40", "title": "Huawei Technologies (Bangladesh) — ৪০টি পদ, ৪ ক্যাটাগরি", "meta": "চাকরি · ডেডলাইন ১৫ ডিসেম্বর ২০২৬ · ডাকযোগে আবেদন", "url": "https://students.bd/en/job/huawei-technologies-bangladesh-limited-job-circular-2026"}, "source": "সূত্র: Huawei Technologies (Bangladesh) Limited-এর বিজ্ঞপ্তি — আবেদন ডাকযোগে, উপরের ঠিকানায়।"}, {"deadline": "2026-12-31T23:59:59+06:00", "portalTag": null, "org": "North South University · বেসরকারি বিশ্ববিদ্যালয়", "title": "৫টি পদ — Assistant Engineer (৪টি বিভাগ) + ১টি প্রশাসনিক পদ", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "৩১ ডিসেম্বর ২০২৬"}, {"k": "পদসমূহ", "v": "Assistant Electro-mechanical Engineer, Assistant Civil Engineer, Assistant Electronic Control Systems Engineer, Assistant Electrical Engineer + ১টি প্রশাসনিক পদ"}, {"k": "আবেদনের মাধ্যম", "v": "শুধু অফিসিয়াল career portal — jobs.northsouth.edu"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে NSU-এর অফিসিয়াল career portal <b>jobs.northsouth.edu</b>-তে যাও।", "নিজের যোগ্যতা অনুযায়ী পোস্টটি বেছে নিয়ে <b>View Details</b>-এ ক্লিক করে পুরো বিজ্ঞপ্তি পড়ো।", "পোর্টালে <b>রেজিস্টার</b> করে অনলাইনে আবেদন সম্পন্ন করো।", "সবকিছু <b>৩১ ডিসেম্বর ২০২৬-এর আগেই</b> শেষ করো।"], "links": [{"cls": "apply-btn", "href": "https://jobs.northsouth.edu", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "nsu-5", "title": "North South University — ৫টি পদ", "meta": "চাকরি · ডেডলাইন ৩১ ডিসেম্বর ২০২৬", "url": "https://jobs.northsouth.edu"}, "source": "সূত্র: North South University-এর অফিসিয়াল career portal — jobs.northsouth.edu।"}, {"deadline": "2026-12-14T23:59:59+06:00", "portalTag": null, "org": "The Premier Bank PLC · বেসরকারি ব্যাংক", "title": "CFO, CHRO, Head of Audit, Head of Branches — ৪টি সিনিয়র পদ", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "১৪ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা"}, {"k": "আবেদনের মাধ্যম", "v": "ব্যাংকের recruitment portal-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে ব্যাংকের recruitment portal <b>recruitment.thepremierbankplc.com</b>-এ যাও।", "৪টি সিনিয়র পদের (CFO, CHRO, Head of Audit, Head of Branches) মধ্যে নিজের পছন্দের পদটা বেছে নিয়ে পুরো বিজ্ঞপ্তি পড়ো।", "পোর্টালে <b>রেজিস্টার</b> করে অনলাইনে আবেদন সম্পন্ন করো।", "সবকিছু <b>১৪ ডিসেম্বর ২০২৬-এর আগেই</b> শেষ করো।"], "links": [{"cls": "apply-btn", "href": "https://recruitment.thepremierbankplc.com", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "premier-bank", "title": "The Premier Bank PLC — CFO, CHRO, Head of Audit, Head of Branches", "meta": "চাকরি · ডেডলাইন ১৪ ডিসেম্বর ২০২৬", "url": "https://recruitment.thepremierbankplc.com"}, "source": "সূত্র: The Premier Bank PLC-এর অফিসিয়াল recruitment portal — recruitment.thepremierbankplc.com।"}, {"deadline": "2026-12-09T23:59:59+06:00", "portalTag": null, "org": "Shahjalal Islami Bank PLC · বেসরকারি ব্যাংক", "title": "Investment Officers (EO-FAVP)", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "৯ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা / চট্টগ্রাম / নারায়ণগঞ্জ বা দেশের যেকোনো জায়গা"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।", "তারপর <b>bdjobs.com</b>-এ গিয়ে <b>“Investment Officers EO-FAVP”</b> লিখে খুঁজে পোস্টটি খোলো।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>৯ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://jobs.niyog.co/jobs/investment-officers-eo-favp-eaefdcb7", "text": "পুরো বিজ্ঞপ্তি দেখো →"}], "bookmark": {"id": "sjibl-io", "title": "Shahjalal Islami Bank PLC — Investment Officers (EO-FAVP)", "meta": "চাকরি · ডেডলাইন ৯ ডিসেম্বর ২০২৬", "url": "https://jobs.niyog.co/jobs/investment-officers-eo-favp-eaefdcb7"}, "source": "সূত্র: bdjobs.com — Shahjalal Islami Bank PLC-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-26T23:59:59+06:00", "portalTag": null, "org": "Epyllion Group · বেসরকারি চাকরি", "title": "Assistant Manager, Finance & Accounts (Corporate Office)", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "২৬ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা (তেজগাঁও)"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।", "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>২৬ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://www.bdjobs.com.bd/com_job_detail/263372", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "epyllion-am", "title": "Epyllion Group — Assistant Manager, Finance & Accounts", "meta": "চাকরি · ডেডলাইন ২৬ ডিসেম্বর ২০২৬", "url": "https://www.bdjobs.com.bd/com_job_detail/263372"}, "source": "সূত্র: bdjobs.com — Epyllion Group-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-24T23:59:59+06:00", "portalTag": null, "org": "Ajinomoto Bangladesh Ltd. · বেসরকারি চাকরি", "title": "Executive, Finance & Accounts", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "২৪ ডিসেম্বর ২০২৬"}, {"k": "কর্মস্থল", "v": "ঢাকা (বারিধারা)"}, {"k": "আবেদনের মাধ্যম", "v": "bdjobs.com-এ অনলাইন"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে সরাসরি এই পদের <b>পুরো আবেদনের পেজে</b> যাও।", "<b>My Bdjobs</b> অ্যাকাউন্টে লগইন করো (অ্যাকাউন্ট না থাকলে আগে তৈরি করে নাও)।", "পুরো বিজ্ঞপ্তি ভালো করে পড়ে <b>Apply Now</b> বাটনে ক্লিক করো।", "নিজের CV দিয়ে আবেদন সম্পন্ন করো — ডেডলাইন <b>২৪ ডিসেম্বর ২০২৬</b>।"], "links": [{"cls": "apply-btn", "href": "https://www.bdjobs.com.bd/com_job_detail/263344", "text": "আবেদনের পেজে যাও →"}], "bookmark": {"id": "ajinomoto-exec", "title": "Ajinomoto Bangladesh Ltd. — Executive, Finance & Accounts", "meta": "চাকরি · ডেডলাইন ২৪ ডিসেম্বর ২০২৬", "url": "https://www.bdjobs.com.bd/com_job_detail/263344"}, "source": "সূত্র: bdjobs.com — Ajinomoto Bangladesh Ltd.-এর অফিসিয়াল বিজ্ঞপ্তি; আবেদনও bdjobs.com-এই।"}, {"deadline": "2026-12-27T23:59:59+06:00", "portalTag": null, "org": "বাংলাদেশ ব্যাংক · বিজ্ঞপ্তি নং ৯০/২০২৬ (প্রকাশ: ২৬ নভেম্বর ২০২৬)", "title": "সহকারী পরিচালক (Assistant Director) — ১৫০ পদ", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "২৭ ডিসেম্বর ২০২৬"}, {"k": "আবেদনের সময়", "v": "৩০ নভেম্বর — ২৭ ডিসেম্বর ২০২৬"}, {"k": "পদ ও বেতন স্কেল", "v": "৯ম গ্রেড · ৳৪৪,০০০–১,০৫,৯০০ · ১৫০টি শূন্য পদ (বাড়তে/কমতে পারে)"}, {"k": "আবেদন ফি", "v": "৳২০০ (অফেরতযোগ্য), Bangla QR দিয়ে · পেমেন্ট যাচাই শেষ: ৩০ ডিসেম্বর ২০২৬, রাত ১১:৫৯"}, {"k": "যোগ্যতা", "v": "মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতক — ফলাফল ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে হবে"}], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের “এখনই আবেদন করো” বাটনে চাপ দিয়ে <b>erecruitment.bb.org.bd</b>-তে যাও।", "সেখানে <b>CV তৈরি</b> করে বিজ্ঞপ্তি নং <b>৯০/২০২৬</b> (সহকারী পরিচালক) বেছে নিয়ে <b>Online Application Form</b> পূরণ করো — মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতকের ফলাফল ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত থাকতে হবে।", "আবেদন ফি <b>৳২০০</b> (অফেরতযোগ্য) <b>Bangla QR</b> দিয়ে পরিশোধ করো।", "<b>২৭ ডিসেম্বর ২০২৬-এর আগেই</b> আবেদন শেষ করো, আর <b>৩০ ডিসেম্বর ২০২৬-এর মধ্যে পেমেন্ট ভেরিফিকেশন</b> সম্পন্ন করো।", "আবেদনের কপি আর পেমেন্টের প্রমাণ নিজের কাছে সংরক্ষণ করে রাখো।"], "links": [{"cls": "apply-btn", "href": "https://erecruitment.bb.org.bd", "text": "এখনই আবেদন করো →"}, {"cls": "ghost-btn", "href": "https://www.bb.org.bd", "text": "বাংলাদেশ ব্যাংক ওয়েবসাইট"}], "bookmark": {"id": "bb-ad", "title": "বাংলাদেশ ব্যাংক — Assistant Director, ১৫০ পদ", "meta": "চাকরি · ডেডলাইন ২৭ ডিসেম্বর ২০২৬", "url": "https://erecruitment.bb.org.bd"}, "source": "সূত্র: অফিসিয়াল বিজ্ঞপ্তি নং ৯০/২০২৬ — students.bd, morejobsbd.com, ezjobsbangla.com, kamla.bd, voiceofstartup.bd ও ziggasa.com-এ একই তথ্য দিয়ে যাচাই করা (৫ ডিসেম্বর ২০২৬)।"}, {"deadline": "2026-12-13T23:59:59+06:00", "portalTag": null, "org": "বাংলাদেশ ব্যাংক · SICIP প্রকল্প (অর্থ বিভাগ)", "title": "অফিসার, SICIP প্রকল্প — চুক্তিভিত্তিক, ১ পদ", "unverified": "⚠ অযাচাইকৃত — একটিমাত্র সূত্রে পাওয়া", "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "আবেদন পৌঁছানোর শেষ তারিখ", "v": "১৩ ডিসেম্বর ২০২৬"}, {"k": "চাকরির ধরন", "v": "চুক্তিভিত্তিক — প্রাথমিকভাবে ৩১ মার্চ ২০২৮ পর্যন্ত"}, {"k": "প্রকল্প", "v": "Skills for Industry Competitiveness and Innovation Programme (SICIP)"}, {"k": "আবেদন পাঠানোর ঠিকানা", "v": "Additional Director and Programme Director, PIU-SICIP, SME and Special Programmes Department, 24th Floor (2nd Annex Building), Bangladesh Bank Head Office, Motijheel, Dhaka"}], "note": {"cls": "note warn-note", "html": "⚠️ এই তথ্যটি একটি মাত্র সূত্রে (banking.gurukul.edu.bd-এর সংবাদ প্রতিবেদন) পাওয়া গেছে — আবেদনের আগে বাংলাদেশ ব্যাংকের ক্যারিয়ার পেজে অফিসিয়াল নোটিশটা নিজে যাচাই করে নিও।"}, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে <b>পুরো বিজ্ঞপ্তিটা</b> ভালো করে পড়ো।", "বিজ্ঞপ্তির নির্দেশনা অনুযায়ী আবেদনপত্র তৈরি করো — এটি অনলাইন আবেদন নয়, আবেদন <b>ডাকযোগে/হাতে</b> পৌঁছাতে হবে।", "আবেদন পাঠাও এই ঠিকানায়: <b>Additional Director and Programme Director, PIU-SICIP, SME and Special Programmes Department, 24th floor (2nd Annex Building), Bangladesh Bank, Head Office, Motijheel, Dhaka</b>।", "আবেদন যেন <b>১৩ ডিসেম্বর ২০২৬-এর আগেই</b> পৌঁছায় — শেষ দিনের অপেক্ষা না করে আগেভাগে পাঠিয়ে দাও।"], "links": [{"cls": "apply-btn", "href": "https://ezjobsbangla.com/job-circular/sicip-job-circular", "text": "পুরো বিজ্ঞপ্তি দেখো →"}], "bookmark": {"id": "sicip", "title": "অফিসার, SICIP প্রকল্প — বাংলাদেশ ব্যাংক", "meta": "চাকরি · আবেদন পৌঁছানোর শেষ তারিখ ১৩ ডিসেম্বর ২০২৬", "url": "https://ezjobsbangla.com/job-circular/sicip-job-circular"}, "source": "সূত্র: banking.gurukul.edu.bd-এ প্রকাশিত অফিসিয়াল নোটিশের প্রতিবেদন (৫ ডিসেম্বর ২০২৬)।"}, {"deadline": null, "portalTag": "বেসরকারি চাকরি · পোর্টাল কার্ড", "org": "Bdjobs ও LinkedIn Jobs — বেসরকারি খাতের চলমান বিজ্ঞপ্তি", "title": "এই মাসের বেসরকারি চাকরি — IT, ব্যাংক, NGO, গার্মেন্টস, সেলস ও আরও", "unverified": null, "badge": null, "desc": {"style": "color:var(--jmuted);margin:10px 0 0", "html": "এটি নির্দিষ্ট একটি বিজ্ঞপ্তি নয় — বেসরকারি কোম্পানির নতুন বিজ্ঞপ্তি প্রতিদিনই যোগ হয়, তাই এই মাসের চলমান বেসরকারি বিজ্ঞপ্তিগুলো সরাসরি এই দুই পোর্টালে গিয়ে দেখতে হয়। পছন্দের ক্যাটাগরি আর এলাকা দিয়ে ফিল্টার করে নাও।"}, "facts": [], "note": null, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের বাটনে চাপ দিয়ে <b>Bdjobs</b> বা <b>LinkedIn Jobs</b>-এ যাও।", "নিজের ক্যাটাগরি (যেমন IT, Accounts, Marketing) আর পছন্দের এলাকা দিয়ে খুঁজে এই মাসের চলমান বিজ্ঞপ্তিগুলো বের করো।", "বিজ্ঞপ্তিটা ভালো করে পড়ো — যোগ্যতা, অভিজ্ঞতা আর <b>আবেদনের শেষ তারিখ</b> মিলিয়ে দেখো।", "সাইটে অ্যাকাউন্ট খুলে (বা লগইন করে) নিজের CV আপলোড করে ওই পদের “Apply” বাটনে আবেদন করো। CV না থাকলে এই সাইটের <b>CV Maker</b> দিয়ে আগে বানিয়ে নাও।", "ডেডলাইন পেরোনো বিজ্ঞপ্তিতে আবেদন করা যায় না — প্রতিটা বিজ্ঞপ্তির শেষ তারিখটা অবশ্যই দেখে নাও।"], "links": [{"cls": "apply-btn", "href": "https://www.bdjobs.com", "text": "Bdjobs-এ বেসরকারি চাকরি দেখো →"}, {"cls": "ghost-btn", "href": "https://www.linkedin.com/jobs", "text": "LinkedIn Jobs"}], "bookmark": null, "source": "পোর্টাল: bdjobs.com ও linkedin.com/jobs — বেসরকারি বিজ্ঞপ্তি এই পোর্টালগুলোতেই প্রতিদিন হালনাগাদ হয়।"}], "remoteDeshi": [{"deadline": null, "portalTag": null, "org": "Stellar Service Management · দেশি রিমোট", "title": "Vendor Coordinator (Night Shift – Remote)", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (প্রকাশ: ১ ডিসেম্বর ২০২৬)"}, {"k": "ধরন", "v": "Full-time · Remote — Night Shift (US Eastern time)"}, {"k": "বেতন", "v": "সর্বোচ্চ ২৫,০০০ টাকা"}, {"k": "অভিজ্ঞতা", "v": "০–৪ বছর — strong English জানা fresher-রাও encouraged"}], "note": {"cls": "note", "html": "US কোম্পানি বাংলাদেশে রিমোট টিম নিচ্ছে — কাজের সময় রাতের শিফট (US Eastern time অনুযায়ী)।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK", "text": "Apply করো →"}], "bookmark": {"id": "remote-vendor", "title": "Vendor Coordinator (Night Shift – Remote) — Stellar Service Management", "meta": "দেশি রিমোট জব · ডেডলাইন নেই", "url": "https://www.bdjobslive.com/bdjobs-details/vendor-coordinator-night-shift-remote-1m0EK"}, "source": "সূত্র: bdjobslive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "Projukti Team · দেশি রিমোট", "title": "Trainee Sales Advisor (Remote)", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই"}, {"k": "ধরন", "v": "Full-time · Remote (UK hours)"}, {"k": "বেতন", "v": "২৫,০০০ – ৩৫,০০০ টাকা / মাস"}, {"k": "অভিজ্ঞতা", "v": "Fresh graduate-রা explicitly welcome"}], "note": {"cls": "note", "html": "UK EdTech কোম্পানি বাংলাদেশ থেকে নিয়োগ দিচ্ছে — কাজ হবে UK সময় অনুযায়ী।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57", "text": "Apply করো →"}], "bookmark": {"id": "remote-trainee-sales", "title": "Trainee Sales Advisor (Remote) — Projukti Team", "meta": "দেশি রিমোট জব · ডেডলাইন নেই", "url": "https://niyog.co/jobs/trainee-sales-advisor-remote-371eae57"}, "source": "সূত্র: niyog.co — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": "2026-12-15T23:59:59+06:00", "portalTag": null, "org": "DataHost BD · দেশি রিমোট", "title": "Sales Executive (Remote) — ৫টি পদ", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "১৫ ডিসেম্বর ২০২৬"}, {"k": "ধরন", "v": "Full-time · Remote · ৫টি পদ"}, {"k": "বেতন", "v": "Negotiable + প্রতিটি sale-এ commission"}, {"k": "যোগ্যতা", "v": "কমপক্ষে HSC — strong communication skill থাকলে fresher-রাও আবেদন করতে পারবে"}], "note": {"cls": "note", "html": "DataHost BD বাংলাদেশি hosting ও domain কোম্পানি — সম্পূর্ণ বাংলাদেশি কোম্পানিতে রিমোট কাজ।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://datahostbd.com/careers/sales-executive-remote", "text": "Apply করো →"}], "bookmark": {"id": "remote-datahost", "title": "Sales Executive (Remote) — DataHost BD", "meta": "দেশি রিমোট জব · ডেডলাইন ১৫ ডিসেম্বর ২০২৬", "url": "https://datahostbd.com/careers/sales-executive-remote"}, "source": "সূত্র: datahostbd.com (কোম্পানির নিজের careers পেজ) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": "2026-12-23T23:59:59+06:00", "portalTag": null, "org": "Noora Health Bangladesh · দেশি রিমোট", "title": "Tele Supporter", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "২৩ ডিসেম্বর ২০২৬"}, {"k": "ধরন", "v": "Contractual (full-time hours, সপ্তাহে ৬ দিন)"}, {"k": "বেতন", "v": "Negotiable"}, {"k": "অভিজ্ঞতা", "v": "০–২ বছর (fresher-রাও পারবে)"}], "note": {"cls": "note warn-note", "html": "🎓 শুধু graduate-দের জন্য: সংশ্লিষ্ট বিষয়ে Bachelor's/Master's degree লাগবে (Public Health, Social Sciences, Development Studies, Psychology, Nutrition বা Nursing) — SSC/HSC পাসে এই পদে আবেদন করা যাবে না।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://www.bdjobs.com.bd/com_job_detail/263384", "text": "Apply করো →"}], "bookmark": {"id": "remote-noora", "title": "Tele Supporter — Noora Health Bangladesh (Remote)", "meta": "দেশি রিমোট জব · ডেডলাইন ২৩ ডিসেম্বর ২০২৬ · শুধু graduate", "url": "https://www.bdjobs.com.bd/com_job_detail/263384"}, "source": "সূত্র: bdjobs.com.bd — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "S99 Corp · দেশি রিমোট", "title": "Short-Form Video Editor", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (প্রকাশ: ২ নভেম্বর ২০২৬)"}, {"k": "ধরন", "v": "শুরুতে per-edit, পরে full-time · Remote"}, {"k": "বেতন", "v": "৪০,০০০ – ৫৫,০০০ টাকা / মাস"}, {"k": "দক্ষতা", "v": "TikTok/Reels edit-এর portfolio + CapCut skill"}], "note": {"cls": "note", "html": "বেতনের অঙ্কটা Remotive-এর Bangladesh তালিকা পেজে দেখানো হয়েছে — মূল job page-এ বেতন লেখা নেই। এই listing শুধু Bangladesh-এর জন্য।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://remotive.com/remote/jobs/design/short-form-video-editor-6459115", "text": "Apply করো →"}], "bookmark": {"id": "remote-s99", "title": "Short-Form Video Editor — S99 Corp (Remote)", "meta": "দেশি রিমোট জব · ডেডলাইন নেই", "url": "https://remotive.com/remote/jobs/design/short-form-video-editor-6459115"}, "source": "সূত্র: remotive.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}], "remoteBideshi": [{"deadline": null, "portalTag": null, "org": "SME Careers (SuperAnnotate) · বিদেশি রিমোট", "title": "Bengali Language Expert", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"}, {"k": "ধরন", "v": "Hourly contract (part-time) · Remote"}, {"k": "বেতন", "v": "সর্বোচ্চ $15/hour"}, {"k": "যোগ্যতা", "v": "Bangladesh eligible country হিসেবে স্পষ্টভাবে তালিকাভুক্ত"}], "note": {"cls": "note", "html": "আবেদন করতে হবে অফিসিয়াল SME Careers পেজে — নিচের OpenJob পেজ থেকে সেই লিংক পাওয়া যাবে। Interview হবে English-এ।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/", "text": "Apply করো →"}], "bookmark": {"id": "remote-sme-bengali", "title": "Bengali Language Expert — SME Careers (SuperAnnotate)", "meta": "বিদেশি রিমোট জব · সর্বোচ্চ $15/hour", "url": "https://openjob.tech/jobs/sme-bengali-language-expert-bengali-26-160/"}, "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "micro1 · বিদেশি রিমোট", "title": "Bengali Transcription Expert", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"}, {"k": "ধরন", "v": "Contract · Remote"}, {"k": "বেতন", "v": "$10–$22/hour"}, {"k": "কাজ", "v": "Bengali audio শুনে transcription"}], "note": {"cls": "note", "html": "Listing-এ eligible country-র নাম আলাদা করে বলা হয়নি; OpenJob-এর Bangladesh catalogue-এ এটা Bangladesh-এর বাসিন্দাদের জন্য খোলা role হিসেবে তালিকাভুক্ত আছে।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/", "text": "Apply করো →"}], "bookmark": {"id": "remote-micro1-transcription", "title": "Bengali Transcription Expert — micro1", "meta": "বিদেশি রিমোট জব · $10–$22/hour", "url": "https://openjob.tech/jobs/micro1-bengali-transcription-expert-86d9/"}, "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "Mercor · বিদেশি রিমোট", "title": "Bengali Transcription Expert – AI Trainer", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (প্রকাশ: ১৬ অক্টোবর ২০২৬, এখনো খোলা)"}, {"k": "ধরন", "v": "Contract · Remote"}, {"k": "বেতন", "v": "$10–$11/hour"}, {"k": "যোগ্যতা", "v": "Native Bengali — annotation/transcription অভিজ্ঞতা থাকলে অগ্রাধিকার"}], "note": {"cls": "note", "html": "Jobgether নিশ্চিত করেছে — এই role Bangladesh থেকে করা যাবে (\"available from: Bangladesh\")।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer", "text": "Apply করো →"}], "bookmark": {"id": "remote-mercor", "title": "Bengali Transcription Expert – AI Trainer — Mercor", "meta": "বিদেশি রিমোট জব · $10–$11/hour", "url": "https://jobgether.com/offer/6ad1eee949c73d7b9987af14-bengali-transcription-expert---ai-trainer"}, "source": "সূত্র: jobgether.com (Mercor-এর listing) — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "micro1 · বিদেশি রিমোট", "title": "Food Delivery AI Response Evaluator", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (৬ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"}, {"k": "ধরন", "v": "Contract · Remote"}, {"k": "বেতন", "v": "$10–$30/hour"}, {"k": "অভিজ্ঞতা", "v": "আগের AI অভিজ্ঞতা লাগবে না"}], "note": {"cls": "note", "html": "তবে listing-এ food delivery, hospitality বা customer service-এ কাজের প্রমাণিত অভিজ্ঞতা চাওয়া হয়েছে।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/", "text": "Apply করো →"}], "bookmark": {"id": "remote-micro1-food", "title": "Food Delivery AI Response Evaluator — micro1", "meta": "বিদেশি রিমোট জব · $10–$30/hour", "url": "https://openjob.tech/jobs/micro1-food-delivery-ai-response-evaluator-a7fe/"}, "source": "সূত্র: openjob.tech — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "AfterQuery · বিদেশি রিমোট", "title": "Voice Recording in English with a Bengali Accent", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (২ ডিসেম্বর ২০২৬ খোলা যাচাই করা)"}, {"k": "ধরন", "v": "Per-task gig — একবারের কাজ (~১৫ মিনিট)"}, {"k": "পেমেন্ট", "v": "প্রতি recording $50"}, {"k": "যোগ্যতা", "v": "স্বাভাবিক Bengali accent-এ English বলতে পারা + ফোনের mic"}], "note": {"cls": "note warn-note", "html": "এটা বেতনের চাকরি না — একবারের paid recording task। প্রতি accent-এ মাত্র ৩–৫ জন speaker নেওয়া হয়, তাই জায়গা দ্রুত ভরে যায়। Listing-এ কোনো country restriction বলা হয়নি।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/", "text": "Apply করো →"}], "bookmark": {"id": "remote-afterquery", "title": "Voice Recording (Bengali Accent) — AfterQuery", "meta": "বিদেশি রিমোট জব · প্রতি recording $50", "url": "https://openjob.tech/jobs/afterquery-bengali-accent-english-voice-recording-756624/"}, "source": "সূত্র: openjob.tech — ২ ডিসেম্বর ২০২৬ যাচাই করা।"}, {"deadline": null, "portalTag": null, "org": "Geiger · বিদেশি রিমোট", "title": "Customer Advocate (Remote)", "unverified": null, "badge": {"type": "open", "d": "চলমান", "t": "ডেডলাইন নেই"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "ডেডলাইন নেই (প্রকাশ: ২ ডিসেম্বর ২০২৬)"}, {"k": "ধরন", "v": "Full-time · Remote"}, {"k": "বেতন", "v": "Listing-এ বেতন দেওয়া নেই"}, {"k": "কাজের সময়", "v": "11:30am–8:00pm ET (US সময়)"}], "note": {"cls": "note warn-note", "html": "⚠️ যোগ্যতা অনিশ্চিত: US কোম্পানির job — listing-এ Bangladesh থেকে আবেদন করা যাবে কিনা বলা হয়নি, এটা US-only হতে পারে। আবেদনের আগে listing-টা ভালো করে পড়ে নাও।"}, "stepsTitle": null, "steps": null, "links": [{"cls": "apply-btn", "href": "https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et", "text": "Apply করো →"}], "bookmark": {"id": "remote-geiger", "title": "Customer Advocate (Remote) — Geiger", "meta": "বিদেশি রিমোট জব · যোগ্যতা অনিশ্চিত (US-only হতে পারে)", "url": "https://weworkremotely.com/remote-jobs/geiger-customer-advocate-remote-hours-11-30am-8-00pm-et"}, "source": "সূত্র: weworkremotely.com — ৬ ডিসেম্বর ২০২৬ যাচাই করা।"}], "scholarships": [{"deadline": "2026-12-08T23:59:59+06:00", "portalTag": null, "org": "Prime Minister's Education Assistance Trust (PMEAT) — প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট", "title": "ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬", "unverified": null, "badge": {"type": "countdown"}, "desc": null, "facts": [{"k": "ডেডলাইন", "v": "৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯"}, {"k": "আবেদনের সময়", "v": "২ ডিসেম্বর সকাল ৯টা — ৮ ডিসেম্বর রাত ১১:৫৯"}, {"k": "কারা আবেদন করতে পারবে", "v": "জাতীয় বিশ্ববিদ্যালয় ও ইসলামী আরবি বিশ্ববিদ্যালয়ভুক্ত প্রতিষ্ঠানের ডিগ্রি (পাস) ও ফাজিল শিক্ষার্থী — ২০২৪–২৫ সেশন (১ম বর্ষ), ২০২৩–২৪ (২য় বর্ষ), ২০২২–২৩ (৩য় বর্ষ)"}, {"k": "মেয়েদের জন্য", "v": "১০০% সার্বজনীন উপবৃত্তি — সব ছাত্রী আবেদনকারীকে সুপারিশ/ফরোয়ার্ড করা হবে; ছেলেদের ক্ষেত্রে বিদ্যমান পদ্ধতি"}, {"k": "আবেদনের ধরন", "v": "সম্পূর্ণ অনলাইন — কোনো হার্ড কপি লাগবে না"}, {"k": "প্রতিষ্ঠানের সুপারিশ", "v": "৯ ডিসেম্বর সকাল ৯টা — ১২ ডিসেম্বর রাত ১১:৫৯ (প্রতিষ্ঠান প্রধান করবে)"}], "note": {"cls": "note", "html": "📞 হেল্পলাইন (সকাল ৯টা–বিকেল ৫টা): 02-55000428, 01778958356, 01778964156 · ইমেইল: ad.stipend@pmeat.gov.bd"}, "stepsTitle": "📝 কীভাবে আবেদন করবে — ধাপে ধাপে", "steps": ["নিচের “এখনই আবেদন করো” বাটনে চাপ দিয়ে <b>estipend.pmeat.gov.bd</b>-তে যাও — আবেদন সম্পূর্ণ অনলাইনে, কোনো হার্ড কপি লাগবে না।", "তোমার শিক্ষা প্রতিষ্ঠান, সেশন (২০২৪–২৫ / ২০২৩–২৪ / ২০২২–২৩) আর ব্যক্তিগত তথ্য ঠিকমতো মিলিয়ে ফর্মটা পূরণ করো।", "সব তথ্য আরেকবার যাচাই করে <b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯-এর আগেই</b> সাবমিট করো।", "সাবমিটের পর কনফার্মেশন/আবেদনের কপিটা নিজের কাছে রেখে দাও — পরে প্রতিষ্ঠান প্রধানের সুপারিশের সময় (৯–১২ ডিসেম্বর) লাগতে পারে।", "কোনো সমস্যা হলে উপরের হেল্পলাইন নম্বরে (সকাল ৯টা–বিকেল ৫টা) ফোন করো।"], "links": [{"cls": "apply-btn", "href": "https://estipend.pmeat.gov.bd", "text": "এখনই আবেদন করো →"}, {"cls": "ghost-btn", "href": "https://www.pmeat.gov.bd", "text": "PMEAT ওয়েবসাইট"}], "bookmark": {"id": "pmeat", "title": "PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬", "meta": "স্কলারশিপ · ডেডলাইন ৮ ডিসেম্বর ২০২৬", "url": "https://estipend.pmeat.gov.bd"}, "source": "সূত্র: অফিসিয়াল নোটিশ — dainikshiksha.com, shikshasangbad.com, dailyazad.com ও dailyresultbd.com-এ একই তারিখ ও লিংক দিয়ে যাচাই করা (৫ ডিসেম্বর ২০২৬)।"}], "foreignScholarships": [{"name": "Chevening", "place": "যুক্তরাজ্য (UK)", "go": "অফিসিয়াল সাইট →", "url": "https://www.chevening.org", "bookmark": {"id": "chevening", "title": "Chevening Scholarship", "meta": "বিদেশি স্কলারশিপ · যুক্তরাজ্য (UK)", "url": "https://www.chevening.org"}}, {"name": "Commonwealth Scholarship", "place": "যুক্তরাজ্য (UK)", "go": "অফিসিয়াল সাইট →", "url": "https://cscuk.fcdo.gov.uk", "bookmark": {"id": "commonwealth", "title": "Commonwealth Scholarship", "meta": "বিদেশি স্কলারশিপ · যুক্তরাজ্য (UK)", "url": "https://cscuk.fcdo.gov.uk"}}, {"name": "MEXT", "place": "জাপান", "go": "অফিসিয়াল সাইট →", "url": "https://www.studyinjapan.go.jp", "bookmark": {"id": "mext", "title": "MEXT Scholarship", "meta": "বিদেশি স্কলারশিপ · জাপান", "url": "https://www.studyinjapan.go.jp"}}, {"name": "DAAD", "place": "জার্মানি", "go": "অফিসিয়াল সাইট →", "url": "https://www.daad.de", "bookmark": {"id": "daad", "title": "DAAD Scholarship", "meta": "বিদেশি স্কলারশিপ · জার্মানি", "url": "https://www.daad.de"}}, {"name": "Erasmus Mundus", "place": "ইউরোপ", "go": "অফিসিয়াল সাইট →", "url": "https://erasmus-plus.ec.europa.eu", "bookmark": {"id": "erasmus", "title": "Erasmus Mundus", "meta": "বিদেশি স্কলারশিপ · ইউরোপ", "url": "https://erasmus-plus.ec.europa.eu"}}, {"name": "Australia Awards", "place": "অস্ট্রেলিয়া", "go": "অফিসিয়াল সাইট →", "url": "https://www.australiaawards.gov.au", "bookmark": {"id": "ausawards", "title": "Australia Awards", "meta": "বিদেশি স্কলারশিপ · অস্ট্রেলিয়া", "url": "https://www.australiaawards.gov.au"}}, {"name": "Türkiye Burslari", "place": "তুরস্ক", "go": "অফিসিয়াল সাইট →", "url": "https://www.turkiyeburslari.gov.tr", "bookmark": {"id": "turkiye", "title": "Türkiye Burslari", "meta": "বিদেশি স্কলারশিপ · তুরস্ক", "url": "https://www.turkiyeburslari.gov.tr"}}, {"name": "CSC (Chinese Government Scholarship)", "place": "চীন", "go": "অফিসিয়াল সাইট →", "url": "https://www.campuschina.org", "bookmark": {"id": "csc", "title": "CSC — Chinese Government Scholarship", "meta": "বিদেশি স্কলারশিপ · চীন", "url": "https://www.campuschina.org"}}], "admission": [{"cat": "gen", "name": "ঢাকা বিশ্ববিদ্যালয় dhaka university du ঢাবি", "dates": "2026-12-05,2026-12-12,2026-12-19,2026-12-22,2026-12-26", "end": "2026-12-26", "time": "11:00", "hname": "ঢাকা বিশ্ববিদ্যালয়", "hdate": "১২ ডিসেম্বর ২০২৬", "url": "https://admission.eis.du.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৬ দিন বাকি", "title": "ঢাকা বিশ্ববিদ্যালয়", "en": "Dhaka University · DU", "dateHtml": "১২ ডিসেম্বর ২০২৬", "detail": "বিজ্ঞান ইউনিট — ১২ ডিসেম্বর · কলা, আইন ও সামাজিক বিজ্ঞান — ১৯ ডিসেম্বর · চারুকলা — ২২ ডিসেম্বর · ব্যবসায় শিক্ষা — ২৬ ডিসেম্বর · IBA — ৫ ডিসেম্বর (শেষ)", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.eis.du.ac.bd"}, {"cat": "med", "name": "মেডিকেল medical mbbs bds ডেন্টাল dgme", "dates": "2026-12-18", "end": "2026-12-18", "time": "10:00", "hname": "মেডিকেল ভর্তি — MBBS / BDS", "hdate": "১৮ ডিসেম্বর ২০২৬", "url": "https://dgme.teletalk.com.bd", "catLabel": "🩺 মেডিকেল", "daysLabel": "আর ১২ দিন বাকি", "title": "মেডিকেল ভর্তি — MBBS / BDS", "en": "Medical Admission · MBBS & BDS", "dateHtml": "১৮ ডিসেম্বর ২০২৬", "detail": "পরীক্ষার সময়: সকাল ১০:০০ – ১১:১৫", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://dgme.teletalk.com.bd"}, {"cat": "gen", "name": "জগন্নাথ বিশ্ববিদ্যালয় jagannath university jnu জবি", "dates": "2027-01-01,2027-01-08,2027-01-15,2027-01-22", "end": "2027-01-23", "time": "11:00", "hname": "জগন্নাথ বিশ্ববিদ্যালয়", "hdate": "১ জানুয়ারি ২০২৭", "url": "https://admission.jnu.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ২৬ দিন বাকি", "title": "জগন্নাথ বিশ্ববিদ্যালয়", "en": "Jagannath University · JnU", "dateHtml": "১ জানুয়ারি ২০২৭", "detail": "A ইউনিট — ১ জানুয়ারি · E ইউনিট — ৮ জানুয়ারি · B ইউনিট — ১৫ জানুয়ারি · C ও D ইউনিট — ২২–২৩ জানুয়ারি ২০২৭", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.jnu.ac.bd"}, {"cat": "gen", "name": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস bangladesh university of professionals bup বিইউপি", "dates": "2027-01-01,2027-01-02,2027-01-08,2027-01-09", "end": "2027-01-09", "time": "11:00", "hname": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস", "hdate": "১ জানুয়ারি ২০২৭", "url": "https://bup.edu.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ২৬ দিন বাকি", "title": "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস", "en": "Bangladesh University of Professionals · BUP", "dateHtml": "১ জানুয়ারি ২০২৭", "detail": "পরীক্ষা: ১, ২, ৮ ও ৯ জানুয়ারি ২০২৭ (ইউনিটভিত্তিক)", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://bup.edu.bd"}, {"cat": "cluster", "name": "কৃষি গুচ্ছ agriculture cluster agri কৃষি বিশ্ববিদ্যালয়", "dates": "2027-01-02", "end": "2027-01-02", "time": "11:00", "hname": "কৃষি গুচ্ছ ভর্তি", "hdate": "২ জানুয়ারি ২০২৭", "url": "https://admission-agri.org", "catLabel": "🧩 গুচ্ছ", "daysLabel": "আর ২৭ দিন বাকি", "title": "কৃষি গুচ্ছ ভর্তি", "en": "Agriculture Cluster Admission", "dateHtml": "২ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>", "detail": "কৃষি বিশ্ববিদ্যালয়গুলোর গুচ্ছ ভর্তি পরীক্ষা", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission-agri.org"}, {"cat": "eng", "name": "খুলনা প্রকৌশল khulna university of engineering kuet কুয়েট", "dates": "2027-01-08", "end": "2027-01-08", "time": "10:00", "hname": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "hdate": "৮ জানুয়ারি ২০২৭", "url": "https://admission.kuet.ac.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৩৩ দিন বাকি", "title": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "en": "Khulna University of Engineering & Technology · KUET", "dateHtml": "৮ জানুয়ারি ২০২৭", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.kuet.ac.bd"}, {"cat": "gen", "name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় jahangirnagar university ju জাবি", "dates": "2027-01-10", "end": "2027-01-21", "time": "11:00", "hname": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", "hdate": "১০ – ২১ জানুয়ারি ২০২৭", "url": "https://admission.juniv.edu", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৩৫ দিন বাকি", "title": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", "en": "Jahangirnagar University · JU", "dateHtml": "১০ – ২১ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>", "detail": "ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে জানানো হবে", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.juniv.edu"}, {"cat": "eng", "name": "চট্টগ্রাম প্রকৌশল chittagong university of engineering cuet চুয়েট", "dates": "2027-01-23", "end": "2027-01-23", "time": "10:00", "hname": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "hdate": "২৩ জানুয়ারি ২০২৭", "url": "https://www.cuet.ac.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৪৮ দিন বাকি", "title": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "en": "Chittagong University of Engineering & Technology · CUET", "dateHtml": "২৩ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.cuet.ac.bd"}, {"cat": "gen", "name": "শাহজালাল বিজ্ঞান ও প্রযুক্তি shahjalal university sust সাস্ট", "dates": "2027-01-26", "end": "2027-01-27", "time": "11:00", "hname": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়", "hdate": "২৬ – ২৭ জানুয়ারি ২০২৭", "url": "https://www.sust.edu", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৫১ দিন বাকি", "title": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়", "en": "Shahjalal University of Science and Technology · SUST", "dateHtml": "২৬ – ২৭ জানুয়ারি ২০২৭<span class=\"adm-tent\">সম্ভাব্য</span>", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.sust.edu"}, {"cat": "eng", "name": "রাজশাহী প্রকৌশল rajshahi university of engineering ruet রুয়েট", "dates": "2027-01-28", "end": "2027-01-28", "time": "10:00", "hname": "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "hdate": "২৮ জানুয়ারি ২০২৭", "url": "https://www.ruet.ac.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৫৩ দিন বাকি", "title": "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", "en": "Rajshahi University of Engineering & Technology · RUET", "dateHtml": "২৮ জানুয়ারি ২০২৭", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.ruet.ac.bd"}, {"cat": "eng", "name": "বাংলাদেশ টেক্সটাইল bangladesh university of textiles butex বুটেক্স", "dates": "2027-01-29", "end": "2027-01-29", "time": "10:00", "hname": "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়", "hdate": "২৯ জানুয়ারি ২০২৭", "url": "https://www.butex.edu.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৫৪ দিন বাকি", "title": "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়", "en": "Bangladesh University of Textiles · BUTEX", "dateHtml": "২৯ জানুয়ারি ২০২৭", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.butex.edu.bd"}, {"cat": "gen", "name": "চট্টগ্রাম বিশ্ববিদ্যালয় university of chittagong cu চবি", "dates": "2027-01-29,2027-01-30,2027-02-03,2027-02-04,2027-02-05,2027-02-06,2027-02-08", "end": "2027-02-08", "time": "11:00", "hname": "চট্টগ্রাম বিশ্ববিদ্যালয়", "hdate": "২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭", "url": "https://admission.cu.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৫৪ দিন বাকি", "title": "চট্টগ্রাম বিশ্ববিদ্যালয়", "en": "University of Chittagong · CU", "dateHtml": "২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭", "detail": "C — ২৯ জানুয়ারি · A — ৩০ জানুয়ারি · B1 — ৩ ফেব্রুয়ারি · B2 — ৪ ফেব্রুয়ারি · B — ৫ ফেব্রুয়ারি · D — ৬ ফেব্রুয়ারি · D1 — ৮ ফেব্রুয়ারি", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.cu.ac.bd"}, {"cat": "eng", "name": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় bangladesh university of engineering buet বুয়েট", "dates": "2027-02-01", "end": "2027-02-01", "time": "10:00", "hname": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়", "hdate": "১ ফেব্রুয়ারি ২০২৭", "url": "https://www.buet.ac.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৫৭ দিন বাকি", "title": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়", "en": "Bangladesh University of Engineering and Technology · BUET", "dateHtml": "১ ফেব্রুয়ারি ২০২৭", "detail": "আগের ১৬ জানুয়ারির তারিখ সার্কুলারে বদলে ১ ফেব্রুয়ারি হয়েছে", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.buet.ac.bd"}, {"cat": "gen", "name": "খুলনা বিশ্ববিদ্যালয় khulna university ku খুবি", "dates": "2027-02-04", "end": "2027-02-05", "time": "11:00", "hname": "খুলনা বিশ্ববিদ্যালয়", "hdate": "৪ – ৫ ফেব্রুয়ারি ২০২৭", "url": "https://ku.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৬০ দিন বাকি", "title": "খুলনা বিশ্ববিদ্যালয়", "en": "Khulna University · KU", "dateHtml": "৪ – ৫ ফেব্রুয়ারি ২০২৭", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://ku.ac.bd"}, {"cat": "gen", "name": "কুমিল্লা বিশ্ববিদ্যালয় comilla university cou কুবি", "dates": "2027-02-05,2027-02-06,2027-02-07", "end": "2027-02-07", "time": "11:00", "hname": "কুমিল্লা বিশ্ববিদ্যালয়", "hdate": "৫ ফেব্রুয়ারি ২০২৭", "url": "https://cou.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৬১ দিন বাকি", "title": "কুমিল্লা বিশ্ববিদ্যালয়", "en": "Comilla University · CoU", "dateHtml": "৫ ফেব্রুয়ারি ২০২৭", "detail": "A ইউনিট — ৫ ফেব্রুয়ারি · B ইউনিট — ৬ ফেব্রুয়ারি · C ইউনিট — ৭ ফেব্রুয়ারি ২০২৭", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://cou.ac.bd"}, {"cat": "eng", "name": "মিলিটারি ইনস্টিটিউট military institute of science mist এমআইএসটি", "dates": "2027-02-05,2027-02-06", "end": "2027-02-06", "time": "10:00", "hname": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি", "hdate": "৫ ফেব্রুয়ারি ২০২৭", "url": "https://mist.ac.bd", "catLabel": "⚙️ ইঞ্জিনিয়ারিং", "daysLabel": "আর ৬১ দিন বাকি", "title": "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি", "en": "Military Institute of Science and Technology · MIST", "dateHtml": "৫ ফেব্রুয়ারি ২০২৭", "detail": "C ইউনিট — ৫ ফেব্রুয়ারি · A ও B ইউনিট — ৬ ফেব্রুয়ারি ২০২৭", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://mist.ac.bd"}, {"cat": "gen", "name": "রাজশাহী বিশ্ববিদ্যালয় university of rajshahi ru রাবি", "dates": "2027-02-12", "end": "2027-02-20", "time": "11:00", "hname": "রাজশাহী বিশ্ববিদ্যালয়", "hdate": "১২ – ২০ ফেব্রুয়ারি ২০২৭", "url": "https://admission.ru.ac.bd", "catLabel": "🎓 সাধারণ", "daysLabel": "আর ৬৮ দিন বাকি", "title": "রাজশাহী বিশ্ববিদ্যালয়", "en": "University of Rajshahi · RU", "dateHtml": "১২ – ২০ ফেব্রুয়ারি ২০২৭", "detail": null, "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://admission.ru.ac.bd"}, {"cat": "cluster", "name": "gst গুচ্ছ cluster জিএসটি", "dates": "2027-03-19,2027-03-20,2027-03-21,2027-03-27", "end": "2027-03-27", "time": "11:00", "hname": "GST গুচ্ছ ভর্তি", "hdate": "১৯ মার্চ ২০২৭", "url": "https://gstadmission.ac.bd", "catLabel": "🧩 গুচ্ছ", "daysLabel": "আর ১০৩ দিন বাকি", "title": "GST গুচ্ছ ভর্তি", "en": "GST Cluster Admission · ২০+ বিশ্ববিদ্যালয়", "dateHtml": "১৯ মার্চ ২০২৭", "detail": "C ইউনিট — ১৯ মার্চ · B ইউনিট — ২০ মার্চ · A ইউনিট — ২১ মার্চ · আর্কিটেকচার ড্রয়িং — ২৭ মার্চ ২০২৭ (৫ ডিসেম্বরের অফিসিয়াল নোটিশ অনুযায়ী)", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://gstadmission.ac.bd"}, {"cat": "gen", "name": "জাতীয় বিশ্ববিদ্যালয় national university nu অনার্স", "dates": null, "end": null, "time": null, "hname": null, "hdate": null, "url": "https://www.nu.ac.bd/admissions", "catLabel": "🎓 সাধারণ", "daysLabel": "মেধা তালিকায় ভর্তি", "title": "জাতীয় বিশ্ববিদ্যালয়", "en": "National University · NU", "dateHtml": "ভর্তি পরীক্ষা হয় না", "detail": "SSC ও HSC-র ফলাফলের ভিত্তিতে মেধা তালিকায় ভর্তি", "visitText": "University visit করতে এখানে ক্লিক করো →", "visitUrl": "https://www.nu.ac.bd/admissions"}], "courses": [{"cat": "programming", "search": "cs50 harvard computer science programming কোডিং প্রোগ্রামিং", "meta": "💻 প্রোগ্রামিং", "free": "ফ্রি", "title": "CS50x 2026: CS50's Introduction to Computer Science", "org": "🏛️ Harvard University", "desc": "বিশ্বের সবচেয়ে জনপ্রিয় কম্পিউটার সায়েন্স কোর্স — Scratch, C, Python, SQL আর ওয়েব ডেভেলপমেন্টের ভিত্তি একসাথে। Harvard-এর নিজের সাইটে ফ্রি সার্টিফিকেটও পাওয়া যায়।", "url": "https://www.classcentral.com/course/independent-cs50x-2026-cs50-s-introduction-to-computer-science-535608", "linkText": "কোর্স দেখো →"}, {"cat": "programming", "search": "python programming for everybody michigan coursera পাইথন প্রোগ্রামিং", "meta": "💻 প্রোগ্রামিং", "free": "ফ্রি", "title": "Programming for Everybody (Getting Started with Python)", "org": "🏛️ University of Michigan · Coursera", "desc": "একদম শূন্য থেকে Python শেখার সবচেয়ে সহজ শুরু — আগে কোনো কোডিং জানা না থাকলেও চলবে। Dr. Chuck-এর বিখ্যাত বিগিনার-বান্ধব কোর্স।", "url": "https://www.classcentral.com/course/coursera-python-4319", "linkText": "কোর্স দেখো →"}, {"cat": "programming", "search": "python for everybody exploring information data পাইথন ডেটা", "meta": "💻 প্রোগ্রামিং", "free": "ফ্রি", "title": "Python for Everybody — Exploring Information", "org": "🏛️ University of Michigan", "desc": "Python-এর বেসিকের পরের ধাপ — ফাইল, রেগুলার এক্সপ্রেশন, ওয়েব সার্ভিস আর ডেটাবেস নিয়ে হাতে-কলমে কাজ শেখা যায়।", "url": "https://www.classcentral.com/course/independent-python-for-everybody-exploring-information-7363", "linkText": "কোর্স দেখো →"}, {"cat": "ai", "search": "elements of ai helsinki artificial intelligence এআই কৃত্রিম বুদ্ধিমত্তা", "meta": "🤖 AI ও ডেটা", "free": "ফ্রি", "title": "Elements of AI", "org": "🏛️ University of Helsinki", "desc": "কোডিং বা জটিল গণিত ছাড়াই AI আসলে কী, কী পারে আর কী পারে না — সহজ ভাষায় বোঝার সেরা কোর্স। শেষ করলে ফ্রি সার্টিফিকেটও মেলে।", "url": "https://www.classcentral.com/course/independent-elements-of-ai-12469", "linkText": "কোর্স দেখো →"}, {"cat": "ai", "search": "machine learning stanford andrew ng coursera মেশিন লার্নিং", "meta": "🤖 AI ও ডেটা", "free": "ফ্রি", "title": "Machine Learning", "org": "🏛️ Stanford University · Coursera", "desc": "Andrew Ng-এর কিংবদন্তি কোর্স — মেশিন লার্নিং, ডেটা মাইনিং আর স্ট্যাটিস্টিক্যাল প্যাটার্ন রিকগনিশনের মজবুত ভিত্তি গড়ার জন্য।", "url": "https://www.classcentral.com/course/machine-learning-835", "linkText": "কোর্স দেখো →"}, {"cat": "ai", "search": "cs50 artificial intelligence python harvard edx এআই পাইথন", "meta": "🤖 AI ও ডেটা", "free": "ফ্রি", "title": "CS50's Introduction to Artificial Intelligence with Python", "org": "🏛️ Harvard University · edX", "desc": "Python দিয়ে আধুনিক AI-এর ভিত্তি — সার্চ অ্যালগরিদম, মেশিন লার্নিং, নিউরাল নেটওয়ার্ক আর NLP, হাতে-কলমে প্রজেক্টসহ।", "url": "https://www.classcentral.com/course/artificial-intelligence-harvard-university-cs50-s-18122", "linkText": "কোর্স দেখো →"}, {"cat": "ai", "search": "google data analytics coursera ডেটা অ্যানালিটিক্স গুগল", "meta": "🤖 AI ও ডেটা", "free": "ফ্রি", "title": "Google Data Analytics", "org": "🏛️ Google · Coursera", "desc": "ডেটা অ্যানালিটিক্সে ক্যারিয়ার শুরুর প্রস্তুতি — স্প্রেডশিট, SQL, Python আর Tableau দিয়ে ডেটা পরিষ্কার, বিশ্লেষণ আর ভিজ্যুয়ালাইজ করা। ডিগ্রি বা অভিজ্ঞতা লাগবে না।", "url": "https://www.classcentral.com/course/google-data-analytics-566899", "linkText": "কোর্স দেখো →"}, {"cat": "english", "search": "exploring english language culture british council ইংরেজি শেখা", "meta": "🗣️ ইংরেজি", "free": "ফ্রি", "title": "Exploring English: Language and Culture", "org": "🏛️ British Council · FutureLearn", "desc": "ব্রিটিশ জীবন ও সংস্কৃতি জানতে জানতে ইংরেজি ভাষার দক্ষতা বাড়ানোর কোর্স — ইন্টারমিডিয়েট পর্যায়ের শিক্ষার্থীদের জন্য।", "url": "https://www.classcentral.com/course/explore-english-language-culture-2135", "linkText": "কোর্স দেখো →"}, {"cat": "english", "search": "english for the workplace british council job চাকরি ইংরেজি", "meta": "🗣️ ইংরেজি", "free": "ফ্রি", "title": "English for the Workplace", "org": "🏛️ British Council · FutureLearn", "desc": "চাকরি খোঁজা আর কর্মক্ষেত্রে চলার মতো ইংরেজি — চাকরির বিজ্ঞাপন বোঝা, ইন্টারভিউ আর অফিসের কথোপকথনের ভাষা শেখা যায়।", "url": "https://www.classcentral.com/course/workplace-english-6911", "linkText": "কোর্স দেখো →"}, {"cat": "english", "search": "english skills for learning open university academic ইংরেজি একাডেমিক", "meta": "🗣️ ইংরেজি", "free": "ফ্রি", "title": "English: Skills for Learning", "org": "🏛️ The Open University · OpenLearn", "desc": "বিশ্ববিদ্যালয় পর্যায়ের পড়াশোনার জন্য ইংরেজি পড়া ও লেখার দক্ষতা — একাডেমিক রিডিং, নোট করা আর প্রবন্ধ লেখার কৌশল।", "url": "https://www.classcentral.com/course/openlearn-education-development-english-skills-learning-95451", "linkText": "কোর্স দেখো →"}, {"cat": "business", "search": "fundamentals of digital marketing maryland coursera ডিজিটাল মার্কেটিং ব্যবসা", "meta": "💼 ব্যবসা", "free": "ফ্রি", "title": "Fundamentals of Digital Marketing", "org": "🏛️ University of Maryland · Coursera", "desc": "ডিজিটাল অর্থনীতি কীভাবে কাজ করে আর ই-কমার্স ও সোশ্যাল মিডিয়া মার্কেটিংয়ে সফল হওয়ার মূল ধারণাগুলো — SEO, অনলাইন বিজ্ঞাপন আর অ্যানালিটিক্সসহ।", "url": "https://www.classcentral.com/course/coursera-fundamentals-of-digital-marketing-smiths-copy-416500", "linkText": "কোর্স দেখো →"}, {"cat": "business", "search": "financial markets yale coursera finance অর্থ বাজার ব্যবসা", "meta": "💼 ব্যবসা", "free": "ফ্রি", "title": "Financial Markets", "org": "🏛️ Yale University · Coursera", "desc": "নোবেলজয়ী অর্থনীতিবিদ Robert Shiller-এর কোর্স — শেয়ার বাজার, ব্যাংক, বীমা আর ঝুঁকি ব্যবস্থাপনা কীভাবে কাজ করে, সহজ করে বোঝানো হয়েছে।", "url": "https://www.classcentral.com/course/coursera-financial-markets-global-912", "linkText": "কোর্স দেখো →"}, {"cat": "design", "search": "google ux design coursera figma ডিজাইন ইউএক্স", "meta": "🎨 ডিজাইন", "free": "ফ্রি", "title": "Google UX Design", "org": "🏛️ Google · Coursera", "desc": "UX ডিজাইনে ক্যারিয়ারের প্রস্তুতি — ব্যবহারকারী বোঝা, ওয়্যারফ্রেম, আর Figma-তে হাই-ফিডেলিটি প্রোটোটাইপ বানানো; শেষে নিজের পোর্টফোলিও তৈরি হবে।", "url": "https://www.classcentral.com/course/google-ux-design-567067", "linkText": "কোর্স দেখো →"}, {"cat": "design", "search": "responsive web design freecodecamp html css ওয়েব ডিজাইন", "meta": "🎨 ডিজাইন", "free": "ফ্রি", "title": "Responsive Web Design", "org": "🏛️ freeCodeCamp", "desc": "HTML আর CSS দিয়ে ওয়েবসাইট বানানো ও সাজানো — Flexbox, Grid আর রেসপন্সিভ লেআউট প্রজেক্ট করে করে শেখা যায়। শেষ করলে ফ্রি সার্টিফিকেট মেলে।", "url": "https://www.classcentral.com/course/freecodecamp-2022-responsive-web-design-293801", "linkText": "কোর্স দেখো →"}], "books": [{"bclass": "ssc", "search": "বাংলা সাহিত্য bangla sahitya literature", "meta": "নবম-দশম শ্রেণি · SSC", "title": "বাংলা সাহিত্য", "desc": "বাংলা ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1EL_DZGQXh-w2qVVlHKo_BWOXkiPWGF3R/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "বাংলা সহপাঠ bangla sohopath", "meta": "নবম-দশম শ্রেণি · SSC", "title": "বাংলা সহপাঠ", "desc": "বাংলা ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1uNspy7qUYc8I8WffkaEVt9caBGlS_LCG/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "ব্যাকরণ ও নির্মিতি bangla grammar byakoron nirmiti", "meta": "নবম-দশম শ্রেণি · SSC", "title": "ব্যাকরণ ও নির্মিতি", "desc": "বাংলা ২য় পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/14pcG6SDel6AUzrPZk2qzUjJb_9HYt-sg/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "english for today ইংরেজি", "meta": "নবম-দশম শ্রেণি · SSC", "title": "English For Today", "desc": "ইংরেজি ১ম পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1Y7ygihk1dAkbWcBbPG9oFU3F_CCZ1gGa/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "grammar and composition english ইংরেজি ব্যাকরণ", "meta": "নবম-দশম শ্রেণি · SSC", "title": "Grammar and Composition", "desc": "ইংরেজি ২য় পত্র · বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1iVqQ5X3jw3UmnHKclSKkDyD4R2m9dY9J/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "গণিত math mathematics gonit", "meta": "নবম-দশম শ্রেণি · SSC", "title": "গণিত", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1IuuYwHXUpTGHOpumKq-x6Th4h2xf1b9s/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "উচ্চতর গণিত higher math ucchotor gonit", "meta": "নবম-দশম শ্রেণি · SSC", "title": "উচ্চতর গণিত", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1U_q1wBTUS1ngtfqRr21LB-nQGjxXrrsA/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "তথ্য ও যোগাযোগ প্রযুক্তি ict tottho jogajog projukti", "meta": "নবম-দশম শ্রেণি · SSC", "title": "তথ্য ও যোগাযোগ প্রযুক্তি", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/10DYq8yuMb3tgWgTZ7fXx_KThABOUJR6k/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "বিজ্ঞান science biggan", "meta": "নবম-দশম শ্রেণি · SSC", "title": "বিজ্ঞান", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/12dYZXPKDogQyp5QJUslpUB8QMJmXxLts/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "পদার্থবিজ্ঞান physics podartho biggan", "meta": "নবম-দশম শ্রেণি · SSC", "title": "পদার্থবিজ্ঞান", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/121GCSD2909n-ETowJfdtzqOoVcdAe9Fx/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "রসায়ন chemistry rosayon", "meta": "নবম-দশম শ্রেণি · SSC", "title": "রসায়ন", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1m2QJVWBp1da99iU6GH-u0IldYflZuCFR/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "জীববিজ্ঞান biology jib biggan", "meta": "নবম-দশম শ্রেণি · SSC", "title": "জীববিজ্ঞান", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1cbxXBB1uU4c7Q2rA54fpbmxVFSUKtZDA/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "হিসাববিজ্ঞান accounting hisab biggan", "meta": "নবম-দশম শ্রেণি · SSC", "title": "হিসাববিজ্ঞান", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1cY77zp-vqOB2pPuVfyrFc2c8UHpt11Qk/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "ফিন্যান্স ও ব্যাংকিং finance banking", "meta": "নবম-দশম শ্রেণি · SSC", "title": "ফিন্যান্স ও ব্যাংকিং", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1hUOZbxt7PhoCl_GIOFpBAGtUNMHRgfg_/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "অর্থনীতি economics orthoniti", "meta": "নবম-দশম শ্রেণি · SSC", "title": "অর্থনীতি", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1aJVfyY6oBBqmbgcdIqD4LLggt4ULZLWe/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "পৌরনীতি ও নাগরিকতা civics pouroniti nagorikota", "meta": "নবম-দশম শ্রেণি · SSC", "title": "পৌরনীতি ও নাগরিকতা", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/12pHjW5lhDAuOjsfziQbFTX5wpPJwt7Tm/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "ভূগোল ও পরিবেশ geography bhugol poribesh", "meta": "নবম-দশম শ্রেণি · SSC", "title": "ভূগোল ও পরিবেশ", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/1Z0mkg4diaC-7Xaab3dEeCeHrqrx_flx_/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "ssc", "search": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা history bangladesh itihas", "meta": "নবম-দশম শ্রেণি · SSC", "title": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা", "desc": "বাংলা ভার্সন · ২০২৬ সংস্করণ", "url": "https://drive.google.com/file/d/14zEZ5cHXoJMAVeaGmlD0fpEYVnqYIkW0/view?usp=drive_link", "linkText": "⬇ ডাউনলোড"}, {"bclass": "hsc", "search": "সাহিত্যপাঠ sahityapath bangla literature", "meta": "একাদশ-দ্বাদশ শ্রেণি · HSC", "title": "সাহিত্যপাঠ", "desc": "বাংলা ১ম পত্র · NCTB", "url": "https://drive.egovcloud.gov.bd/index.php/s/U7e30Ou8ftha0MQ/download", "linkText": "⬇ ডাউনলোড"}, {"bclass": "hsc", "search": "সহপাঠ sahopath bangla literature", "meta": "একাদশ-দ্বাদশ শ্রেণি · HSC", "title": "সহপাঠ", "desc": "বাংলা ১ম পত্র · NCTB (সহপাঠ)", "url": "https://drive.egovcloud.gov.bd/index.php/s/6HZ1Sxjng3JbLWX/download", "linkText": "⬇ ডাউনলোড"}, {"bclass": "hsc", "search": "English for Today english textbook", "meta": "একাদশ-দ্বাদশ শ্রেণি · HSC", "title": "English for Today", "desc": "ইংরেজি ১ম পত্র · NCTB", "url": "https://drive.egovcloud.gov.bd/index.php/s/kWFtjEaSVKP8biY/download", "linkText": "⬇ ডাউনলোড"}, {"bclass": "hsc", "search": "তথ্য ও যোগাযোগ প্রযুক্তি ict computer", "meta": "একাদশ-দ্বাদশ শ্রেণি · HSC", "title": "তথ্য ও যোগাযোগ প্রযুক্তি", "desc": "তথ্য ও যোগাযোগ প্রযুক্তি · NCTB", "url": "https://drive.egovcloud.gov.bd/index.php/s/ZsvSVxyvPlKjwTS/download", "linkText": "⬇ ডাউনলোড"}, {"bclass": "hsc", "search": "ict english version computer", "meta": "একাদশ-দ্বাদশ শ্রেণি · HSC", "title": "তথ্য ও যোগাযোগ প্রযুক্তি (ইংলিশ ভার্সন)", "desc": "ICT · English Version · NCTB", "url": "https://drive.egovcloud.gov.bd/index.php/s/Wrvq9ySoMHCFz1Q/download", "linkText": "⬇ ডাউনলোড"}]}</script>
 <script>
 /* ================= SITE DATA LOADER (JSON) =================
    Every job / remote-job / scholarship / admission / course / book card
@@ -6986,6 +5033,7 @@ calcDiploma(); calcBsc();
     if(window.__remotePass) window.__remotePass();
     if(window.__dataRefresh) window.__dataRefresh();
     if(window.addReportLinks) window.addReportLinks();
+    if(window.addCardActions) window.addCardActions();
     if(window.buildJobPostings) window.buildJobPostings();
     if(window.refreshHomeStats) window.refreshHomeStats();
   }
@@ -8895,6 +6943,300 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script>
+/* ================= CARD ACTIONS: calendar (.ics) + share + deadline reminder =================
+   Green-features pass. Buttons are attached after every render
+   (refreshCards) like the report-error buttons, so re-renders keep them.
+   Calendar files are generated client-side (no server). */
+(function(){
+  "use strict";
+  var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+  function escA(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function siteUrl(hash){ return location.href.split('#')[0] + (hash || ''); }
+  var VIEW_HASH = { 'sec-job':'#jobs', 'sec-remote-deshi':'#jobs', 'sec-remote-bideshi':'#jobs', 'sec-scholarship':'#education', 'view-education':'#education', 'view-admission':'#admission', 'view-courses':'#courses', 'view-books':'#books' };
+  function viewHash(card){
+    var sec = card.closest ? card.closest('section, main') : null;
+    while(sec){
+      if(sec.id && VIEW_HASH[sec.id]) return VIEW_HASH[sec.id];
+      sec = sec.parentElement ? sec.parentElement.closest('section, main') : null;
+    }
+    if(card.classList.contains('adm-card')) return '#admission';
+    if(card.classList.contains('course-card')) return '#courses';
+    if(card.classList.contains('book-card')) return '#books';
+    return '#home';
+  }
+  function cardTitle(card){
+    var bm = card.querySelector('[data-bm-title]');
+    if(bm) return bm.getAttribute('data-bm-title');
+    if(card.getAttribute('data-hname')) return card.getAttribute('data-hname');
+    var h = card.querySelector('h3, h4');
+    return h ? h.textContent.replace(/\s+/g,' ').trim() : 'Student Tools';
+  }
+  function cardDeadline(card){
+    var dl = card.getAttribute('data-deadline');
+    if(dl) return { iso: dl, dateOnly: false };
+    var end = card.getAttribute('data-end');
+    if(end) return { iso: end, dateOnly: true };
+    return null;
+  }
+  function cardUrl(card){
+    var a = card.querySelector('.apply-btn') || card.querySelector('.adm-visit') || card.querySelector('.actions a') || card.querySelector('a[href^="http"]');
+    if(a) return a.href;
+    if(card.getAttribute('data-url')) return card.getAttribute('data-url');
+    return '';
+  }
+  function icsText(title, dl, url){
+    var end;
+    if(dl.dateOnly){
+      var p = String(dl.iso).split('-');
+      if(p.length !== 3) return null;
+      end = new Date(Date.UTC(+p[0], +p[1]-1, +p[2], 17, 59, 0));
+    } else {
+      end = new Date(dl.iso);
+    }
+    if(isNaN(end.getTime())) return null;
+    function fmt(d){
+      function z(n){ return (n<10?'0':'')+n; }
+      return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z';
+    }
+    var start = new Date(end.getTime() - 3600000);
+    var esc = function(x){ return String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); };
+    var stamp = fmt(new Date());
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Student Tools//BN//EN','BEGIN:VEVENT','UID:'+stamp+'-'+Math.floor(Math.random()*1e9)+'@student-tools','DTSTAMP:'+stamp,'DTSTART:'+fmt(start),'DTEND:'+fmt(end),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc('ডেডলাইন: '+title+(url ? '\\nআবেদনের লিংক: '+url : '')+'\\nStudent Tools'),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  }
+  function downloadIcs(title, dl, url){
+    var text = icsText(title, dl, url);
+    if(!text) return;
+    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (title.replace(/\s+/g,'-').replace(/["'\/\\?%*:|<>]/g,'').slice(0,40) || 'deadline') + '.ics';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function addCardActions(){
+    var sel = '#view-jobs article.card, #view-remote article.card, #view-education article.card, #view-education .fcard, #view-admission .adm-card, #view-courses .course-card, #view-books .book-card';
+    document.querySelectorAll(sel).forEach(function(card){
+      if(card.querySelector('.card-actions')) return;
+      var title = cardTitle(card);
+      if(!title) return;
+      var url = siteUrl(viewHash(card));
+      var isF = card.classList.contains('fcard');
+      var row = document.createElement('div');
+      row.className = 'card-actions';
+      var waHref = 'https://wa.me/?text=' + encodeURIComponent(title + ' — ' + url);
+      var fbHref = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+      if(isF){
+        row.innerHTML = '<span class="mini-btn" role="button" tabindex="0" data-share="wa" data-href="' + escA(waHref) + '">💬 WhatsApp-এ শেয়ার</span>'
+          + '<span class="mini-btn" role="button" tabindex="0" data-share="fb" data-href="' + escA(fbHref) + '">📘 Facebook-এ শেয়ার</span>';
+      } else {
+        row.innerHTML = '<a href="' + escA(waHref) + '" target="_blank" rel="noopener">💬 WhatsApp</a>'
+          + '<a href="' + escA(fbHref) + '" target="_blank" rel="noopener">📘 Facebook</a>';
+      }
+      var dl = cardDeadline(card);
+      if(dl){
+        var apply = cardUrl(card);
+        if(isF){
+          row.innerHTML += '<span class="mini-btn" role="button" tabindex="0" data-cal="1" data-title="' + escA(title) + '" data-dl="' + escA(dl.iso) + '" data-dateonly="' + (dl.dateOnly ? '1' : '0') + '" data-url="' + escA(apply) + '">📅 ক্যালেন্ডারে যোগ করো</span>'
+            + '<span class="mini-btn" role="button" tabindex="0" data-rem="1" data-title="' + escA(title) + '" data-dl="' + escA(dl.iso) + '" data-url="' + escA(apply) + '">🔔 রিমাইন্ডার চাই</span>';
+        } else {
+          row.innerHTML += '<button type="button" data-cal="1" data-title="' + escA(title) + '" data-dl="' + escA(dl.iso) + '" data-dateonly="' + (dl.dateOnly ? '1' : '0') + '" data-url="' + escA(apply) + '">📅 ক্যালেন্ডারে যোগ করো</button>'
+            + '<button type="button" data-rem="1" data-title="' + escA(title) + '" data-dl="' + escA(dl.iso) + '" data-url="' + escA(apply) + '">🔔 রিমাইন্ডার চাই</button>';
+        }
+      }
+      card.appendChild(row);
+    });
+  }
+  var remTitle = '', remDl = '';
+  function openRemModal(title, dl){
+    remTitle = title; remDl = dl;
+    var m = document.getElementById('remModal');
+    if(!m) return;
+    var it = document.getElementById('remModalItem');
+    if(it) it.textContent = 'আইটেম: ' + title;
+    var em = document.getElementById('remEmail'); if(em) em.value = '';
+    var note = document.getElementById('remNote'); if(note) note.textContent = '';
+    m.hidden = false;
+    if(em) em.focus();
+  }
+  function closeRemModal(){ var m = document.getElementById('remModal'); if(m) m.hidden = true; }
+  function submitRem(){
+    var emEl = document.getElementById('remEmail');
+    var note = document.getElementById('remNote');
+    var email = emEl ? emEl.value.trim() : '';
+    if(!email || email.indexOf('@') === -1){ if(note) note.textContent = 'সঠিক ইমেইল ঠিকানাটা লিখো।'; return; }
+    if(window.sb){
+      try {
+        window.sb.from('deadline_subscriptions').insert({ email: email, item_id: remTitle, item_title: remTitle, deadline: remDl }, { returning: 'minimal' }).then(function(){}, function(){});
+      } catch(e){}
+    }
+    if(window.ST_track){ try { window.ST_track('deadline_reminder_signup', { item: remTitle }); } catch(e){} }
+    if(note) note.textContent = 'ধন্যবাদ! ডেডলাইনের ৩ দিন আগে ইমেইলে রিমাইন্ডার পাবে।';
+    setTimeout(closeRemModal, 1500);
+  }
+  document.addEventListener('click', function(e){
+    var cal = e.target && e.target.closest ? e.target.closest('[data-cal]') : null;
+    if(cal){
+      e.preventDefault(); e.stopPropagation();
+      downloadIcs(cal.getAttribute('data-title') || '', { iso: cal.getAttribute('data-dl') || '', dateOnly: cal.getAttribute('data-dateonly') === '1' }, cal.getAttribute('data-url') || '');
+      return;
+    }
+    var rem = e.target && e.target.closest ? e.target.closest('[data-rem]') : null;
+    if(rem){
+      e.preventDefault(); e.stopPropagation();
+      openRemModal(rem.getAttribute('data-title') || '', rem.getAttribute('data-dl') || '');
+      return;
+    }
+    var sh = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+    if(sh){
+      e.preventDefault(); e.stopPropagation();
+      window.open(sh.getAttribute('data-href') || '', '_blank', 'noopener');
+      return;
+    }
+    if(e.target && e.target.id === 'remModal') closeRemModal();
+    if(e.target && e.target.id === 'remSubmit') submitRem();
+    if(e.target && e.target.id === 'remModalClose') closeRemModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeRemModal();
+    if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mini-btn')){
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCardActions);
+  else addCardActions();
+  window.addCardActions = addCardActions;
+})();
+</script>
+<script>
+/* ================= FEEDBACK FORM (Contact section) + About-section nav ================= */
+(function(){
+  "use strict";
+  window.goAboutSec = function(id){
+    if(window.__closeMenu){ try{ window.__closeMenu(); }catch(e){} }
+    if(typeof switchView === 'function') switchView('about');
+    setTimeout(function(){ var el = document.getElementById(id); if(el) el.scrollIntoView({ behavior:'smooth' }); }, 200);
+  };
+  var f = document.getElementById('feedbackForm');
+  if(!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var msgEl = document.getElementById('fbMsg');
+    var note = document.getElementById('fbNote');
+    var msg = msgEl ? msgEl.value.trim() : '';
+    if(!msg){ if(note) note.textContent = 'মতামতটা একটু লিখো।'; return; }
+    var name = document.getElementById('fbName');
+    var email = document.getElementById('fbEmail');
+    if(window.sb){
+      try {
+        window.sb.from('feedback').insert({ name: (name && name.value.trim()) || null, email: (email && email.value.trim()) || null, message: msg }, { returning: 'minimal' }).then(function(){}, function(){});
+      } catch(e){}
+    }
+    if(window.ST_track){ try { window.ST_track('feedback_submit', {}); } catch(e){} }
+    if(note) note.textContent = 'ধন্যবাদ! তোমার মতামত পাঠানো হয়েছে।';
+    if(msgEl) msgEl.value = '';
+  });
+})();
+</script>
+<script>
+/* ================= CGPA PLANNER (Diploma target CGPA) =================
+   Reads the SAME .dip-input semester GPAs as the Diploma calculator and
+   the currently selected Probidhan weights (DIP_REGULATIONS[DIP_REG]).
+   Required average in remaining semesters = (target*100 - weighted) / remW. */
+(function(){
+  "use strict";
+  var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+  function calcPlan(){
+    var out = document.getElementById('planOut');
+    if(!out) return;
+    var tEl = document.getElementById('planTarget');
+    var target = tEl ? parseFloat(tEl.value) : NaN;
+    if(isNaN(target) || target <= 0 || target > 4){ out.textContent = 'লক্ষ্য CGPA লিখো (০ থেকে ৪.০০-এর মধ্যে)।'; return; }
+    var weights = [5,5,10,10,20,20,20,10];
+    try {
+      if(window.DIP_REGULATIONS && window.DIP_REG && window.DIP_REGULATIONS[window.DIP_REG]) weights = window.DIP_REGULATIONS[window.DIP_REG].weights;
+    } catch(e){}
+    var inputs = document.querySelectorAll('.dip-input');
+    var done = 0, remW = 0, weighted = 0;
+    inputs.forEach(function(inp, i){
+      var v = parseFloat(inp.value);
+      if(!isNaN(v) && inp.value !== ''){
+        v = Math.max(0, Math.min(4, v));
+        weighted += v * weights[i]; done++;
+      } else {
+        remW += weights[i];
+      }
+    });
+    if(done === 0){ out.textContent = 'আগে উপরে অন্তত একটা সেমিস্টারের GPA বসাও, তারপর লক্ষ্য দাও।'; return; }
+    if(remW === 0){
+      var finalCgpa = weighted / 100;
+      out.textContent = 'সব ৮ সেমিস্টার শেষ — তোমার ফাইনাল CGPA ' + toBn(finalCgpa.toFixed(2)) + '। লক্ষ্য ' + toBn(target.toFixed(2)) + (finalCgpa >= target ? ' — লক্ষ্য পূরণ হয়েছে! 🎉' : ' — লক্ষ্যে পৌঁছায়নি।');
+      return;
+    }
+    var need = (target * 100 - weighted) / remW;
+    if(need > 4){
+      out.textContent = 'লক্ষ্য ' + toBn(target.toFixed(2)) + ' পেতে বাকি সেমিস্টারে গড়ে ' + toBn(need.toFixed(2)) + ' লাগত — কিন্তু সর্বোচ্চ ৪.০০, তাই এই লক্ষ্য আর সম্ভব নয়। লক্ষ্য একটু কমিয়ে দেখো।';
+    } else if(need <= 0){
+      out.textContent = 'লক্ষ্য ' + toBn(target.toFixed(2)) + ' ইতিমধ্যেই নিশ্চিত — বাকি সেমিস্টারে শুধু পাস করলেই হবে।';
+    } else {
+      out.textContent = 'লক্ষ্য ' + toBn(target.toFixed(2)) + ' পেতে বাকি ' + toBn(8 - done) + ' সেমিস্টারে গড়ে ' + toBn(need.toFixed(2)) + ' GPA লাগবে।';
+    }
+  }
+  var btn = document.getElementById('planBtn');
+  if(btn) btn.addEventListener('click', calcPlan);
+  document.querySelectorAll('.dip-input').forEach(function(inp){ inp.addEventListener('input', function(){
+    var t = document.getElementById('planTarget');
+    if(t && t.value !== '') calcPlan();
+  }); });
+})();
+</script>
+<script>
+/* ================= ADMISSION GPA ELIGIBILITY CHECKER =================
+   Rules come from #eligibility-data (JSON) — real 2025-26 rules from the
+   official admission circulars (verified:true). Unverified entries still
+   show "তথ্য যাচাই চলছে" and get no verdict. To update rules, replace
+   the JSON block — no UI change needed. */
+(function(){
+  "use strict";
+  var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function getData(){
+    try { return JSON.parse(document.getElementById('eligibility-data').textContent); } catch(e){ return []; }
+  }
+  function checkElig(){
+    var out = document.getElementById('eligOut');
+    if(!out) return;
+    var sscEl = document.getElementById('eligSsc'), hscEl = document.getElementById('eligHsc'), grpEl = document.getElementById('eligGroup');
+    var ssc = sscEl ? parseFloat(sscEl.value) : NaN;
+    var hsc = hscEl ? parseFloat(hscEl.value) : NaN;
+    var grp = grpEl ? grpEl.value : 'science';
+    if(isNaN(ssc) || isNaN(hsc)){ out.innerHTML = '<p style="font-weight:700">SSC আর HSC — দুইটার GPA-ই লিখো।</p>'; return; }
+    var data = getData();
+    if(!data.length){ out.innerHTML = '<p style="font-weight:700">যোগ্যতার তথ্য এখনো যোগ হয়নি — শীঘ্রই আসছে।</p>'; return; }
+    var html = '';
+    data.forEach(function(u){
+      html += '<div class="elig-item"><b>' + esc(u.name) + '</b> ';
+      if(!u.verified){
+        html += '<span class="unv-badge">⚠ যাচাই চলছে</span><p style="margin:8px 0 0">তথ্য যাচাই চলছে — এই বিশ্ববিদ্যালয়ের আবেদন-যোগ্যতা এখনো নিশ্চিত করা হয়নি, তাই এখানে কোনো সিদ্ধান্ত দেখানো হচ্ছে না। অফিসিয়াল সার্কুলার দেখো।</p>';
+      } else {
+        var okGroup = !u.group || u.group === 'all' || u.group === grp;
+        var ok = okGroup && ssc >= (u.minSsc||0) && hsc >= (u.minHsc||0) && (u.minTotal==null || (ssc+hsc) >= u.minTotal);
+        if(ok) html += '<span class="ver-badge">✓ আবেদন করা যাবে</span><p style="margin:8px 0 0">তোমার GPA (SSC ' + toBn(ssc.toFixed(2)) + ', HSC ' + toBn(hsc.toFixed(2)) + ') এই বিশ্ববিদ্যালয়ের ন্যূনতম যোগ্যতা পূরণ করে।</p>';
+        else html += '<span class="unv-badge">✗ যোগ্যতা মিলছে না</span><p style="margin:8px 0 0">দরকার: SSC ' + toBn((u.minSsc||0).toFixed(2)) + ' + HSC ' + toBn((u.minHsc||0).toFixed(2)) + (u.group && u.group !== 'all' ? ' (' + esc(u.group) + ' গ্রুপ)' : '') + '। তোমার: SSC ' + toBn(ssc.toFixed(2)) + ', HSC ' + toBn(hsc.toFixed(2)) + '।</p>';
+      }
+      if(u.note) html += '<p style="margin:6px 0 0;font-size:13px;color:var(--muted)">' + esc(u.note) + '</p>';
+      html += '</div>';
+    });
+    out.innerHTML = html;
+  }
+  var btn = document.getElementById('eligBtn');
+  if(btn) btn.addEventListener('click', checkElig);
+})();
+</script>
+<script>
 /* JobPosting structured data — built from the job cards actually on the page
    (runs after the deadline scripts, so expired cards are already removed).
    Only fields a card really shows are included — no invented salary/deadline. */
@@ -8996,6 +7338,19 @@ window.buildJobPostings = buildJobPostings;
     <input id="errFix" type="text" placeholder="সঠিক তথ্যটা লিখো (ঐচ্ছিক)">
     <button type="button" class="btn" id="errSubmit">পাঠাও</button>
     <p class="err-modal-note" id="errNote"></p>
+  </div>
+</div>
+
+<div id="remModal" class="err-modal" hidden>
+  <div class="err-modal-card" role="dialog" aria-modal="true" aria-labelledby="remModalTitle">
+    <button type="button" class="err-modal-close" id="remModalClose" aria-label="বন্ধ করো">✕</button>
+    <h3 id="remModalTitle">🔔 ডেডলাইন রিমাইন্ডার</h3>
+    <p class="err-modal-item" id="remModalItem"></p>
+    <p style="font-size:13px;color:#5b6577">ডেডলাইনের <b>৩ দিন আগে</b> তোমার ইমেইলে রিমাইন্ডার পাঠানো হবে।</p>
+    <label for="remEmail">ইমেইল ঠিকানা</label>
+    <input id="remEmail" type="email" placeholder="you@example.com" />
+    <button type="button" class="btn" id="remSubmit">রিমাইন্ডার চাই</button>
+    <p class="err-modal-note" id="remNote"></p>
   </div>
 </div>
 
