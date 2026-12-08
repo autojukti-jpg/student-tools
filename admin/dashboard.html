@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ডাটাবেস ড্যাশবোর্ড | Student Tools</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; background: #eef1f6; color: #17233f; min-height: 100vh; }
+  a { color: #4f46e5; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
+  .top { background: #fff; border-radius: 16px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; box-shadow: 0 1px 6px rgba(20,30,60,.08); }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: #4f46e5; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex: none; }
+  .top h1 { margin: 0; font-size: 22px; }
+  .top p { margin: 3px 0 0; color: #6b7a90; font-size: 14px; }
+  .top .spacer { flex: 1; }
+  .btn { display: inline-block; padding: 9px 14px; border-radius: 10px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn.ghost { background: #eef1f6; color: #17233f; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 6px rgba(20,30,60,.08); }
+  .stat .lbl { font-size: 14px; color: #6b7a90; }
+  .stat .num { font-size: 34px; font-weight: 800; margin: 4px 0 2px; }
+  .stat .sub { font-size: 13px; color: #16a34a; font-weight: 700; }
+  .stat .sub.gray { color: #6b7a90; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .card .hint { font-size: 13px; color: #6b7a90; margin: 0 0 12px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+  .tab { padding: 7px 14px; border-radius: 20px; border: 1.5px solid #dbe2ee; background: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; color: #17233f; }
+  .tab.on { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .rowline { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eef1f6; }
+  .rowline:last-child { border-bottom: none; }
+  .pic { width: 40px; height: 40px; border-radius: 50%; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; flex: none; }
+  .pic.gold { background: #fef3c7; color: #92400e; }
+  .pic.green { background: #dcfce7; color: #166534; }
+  .rowline .t { flex: 1; min-width: 0; }
+  .rowline .t b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rowline .t span { font-size: 13px; color: #6b7a90; }
+  .rowline .r { font-size: 13px; color: #6b7a90; white-space: nowrap; }
+  .hbar { margin: 10px 0; }
+  .hbar .lr { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+  .hbar .lr b { font-weight: 700; }
+  .track { height: 10px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; background: #4f46e5; border-radius: 6px; }
+  .fill.gold { background: #f2b705; }
+  .fill.green { background: #16a34a; }
+  .chip { display: inline-block; background: #eef1f6; border-radius: 20px; padding: 6px 12px; font-size: 14px; margin: 0 6px 8px 0; }
+  .chip b { color: #4f46e5; }
+  .empty { text-align: center; color: #6b7a90; padding: 26px 0; }
+  .err { color: #dc2626; font-size: 13px; }
+  .status { background: #fff; border-radius: 16px; padding: 30px 20px; text-align: center; box-shadow: 0 1px 6px rgba(20,30,60,.08); margin-top: 14px; }
+  .legend { font-size: 13px; color: #6b7a90; }
+  .legend i { display: inline-block; width: 12px; height: 4px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .foot { text-align: center; color: #6b7a90; font-size: 13px; margin-top: 18px; }
+  @media (max-width: 720px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } .stat .num { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="avatar">ST</div>
+    <div>
+      <h1>📊 ডাটাবেস ড্যাশবোর্ড</h1>
+      <p>Student Tools &nbsp;·&nbsp; <span id="who"></span> &nbsp;·&nbsp; <span id="updated"></span></p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn ghost" onclick="load(true)">↻ রিফ্রেশ</button>
+    <a class="btn ghost" href="./">Pending বিজ্ঞপ্তি</a>
+    <a class="btn ghost" href="../">← মূল সাইট</a>
+  </div>
+  <div id="box"><div class="status">লোড হচ্ছে…</div></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+var SUPABASE_URL = 'https://lpmulscoglychlyyhyal.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS';
+var OWNER = 'autojukti@gmail.com';
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var box = document.getElementById('box');
+var allActivity = [];
+
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function dhakaDay(d){ return new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
+function dayStartISO(dayKey){ return new Date(dayKey + 'T00:00:00+06:00').toISOString(); }
+function timeAgo(iso){
+  var s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return 'এইমাত্র';
+  var m = Math.floor(s / 60); if (m < 60) return bn(m) + ' মিনিট আগে';
+  var h = Math.floor(m / 60); if (h < 24) return bn(h) + ' ঘণ্টা আগে';
+  var d = Math.floor(h / 24); return bn(d) + ' দিন আগে';
+}
+var ACTION_BN = { login: 'লগইন', logout: 'লগআউট', cv_submit: 'CV জমা', bookmark_add: 'বুকমার্ক যোগ', bookmark_remove: 'বুকমার্ক সরানো', exam_start: 'পরীক্ষা শুরু', exam_submit: 'পরীক্ষা জমা', result_check: 'রেজাল্ট চেক', deadline_reminder_signup: 'রিমাইন্ডার সাইনআপ', download: 'ডাউনলোড' };
+function actionLabel(a, detail){
+  if (ACTION_BN[a]) {
+    if (a === 'download' && detail && detail.type) return 'ডাউনলোড: ' + detail.type;
+    if (a === 'result_check' && detail && detail.type) return 'রেজাল্ট চেক (' + detail.type + ')';
+    return ACTION_BN[a];
+  }
+  if (a && a.indexOf('download') === 0) return 'ডাউনলোড';
+  return a || '—';
+}
+function initial(email){ var e = (email || '?').trim(); return e ? e[0].toUpperCase() : '?'; }
+
+function barChart(days, values){
+  var max = Math.max.apply(null, values.concat([1]));
+  var W = 560, H = 210, base = 180, bw = 44, gap = (W - 20 - days.length * bw) / (days.length + 1);
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">';
+  for (var g = 0; g <= 4; g++) {
+    var y = base - (base - 30) * g / 4;
+    s += '<line x1="10" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#eef1f6"/>';
+  }
+  days.forEach(function(d, i){
+    var h = Math.round((base - 30) * values[i] / max);
+    var x = 10 + gap + i * (bw + gap);
+    s += '<rect x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="#4f46e5"/>';
+    s += '<text x="' + (x + bw / 2) + '" y="' + (base - h - 6) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#17233f">' + bn(values[i]) + '</text>';
+    s += '<text x="' + (x + bw / 2) + '" y="' + (base + 18) + '" text-anchor="middle" font-size="12" fill="#6b7a90">' + d.label + '</text>';
+  });
+  return s + '</svg>';
+}
+function lineChart(days, s1, s2){
+  var max = Math.max.apply(null, s1.concat(s2).concat([1]));
+  var W = 560, H = 210, base = 180, top = 30;
+  function pts(vals){ return vals.map(function(v, i){ var x = 30 + i * (W - 60) / (days.length - 1); var y = base - (base - top) * v / max; return [x, y]; }); }
+  var p1 = pts(s1), p2 = pts(s2);
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">';
+  for (var g = 0; g <= 4; g++) { var y = base - (base - top) * g / 4; s += '<line x1="20" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#eef1f6"/>'; }
+  function poly(p, color){ return '<polyline points="' + p.map(function(q){ return q[0] + ',' + q[1]; }).join(' ') + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + p.map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="' + color + '"/>'; }).join(''); }
+  s += poly(p1, '#4f46e5') + poly(p2, '#f2b705');
+  days.forEach(function(d, i){ var x = 30 + i * (W - 60) / (days.length - 1); s += '<text x="' + x + '" y="' + (base + 18) + '" text-anchor="middle" font-size="12" fill="#6b7a90">' + d.label + '</text>'; });
+  return s + '</svg>';
+}
+function hbars(items, colorCls){
+  if (!items.length) return '<div class="empty">এখনো তথ্য নেই</div>';
+  var max = items[0][1] || 1;
+  return items.map(function(it){
+    return '<div class="hbar"><div class="lr"><span>' + esc(it[0]) + '</span><b>' + bn(it[1]) + '</b></div>'
+      + '<div class="track"><div class="fill ' + (colorCls || '') + '" style="width:' + Math.round(it[1] / max * 100) + '%"></div></div></div>';
+  }).join('');
+}
+function statCard(lbl, num, sub, subGray){
+  return '<div class="card stat"><div class="lbl">' + lbl + '</div><div class="num">' + bn(num) + '</div><div class="sub' + (subGray ? ' gray' : '') + '">' + sub + '</div></div>';
+}
+function showLogin(){
+  box.innerHTML = '<div class="status"><h2 style="margin-top:0">এই পেজ শুধু Emon-এর জন্য</h2>'
+    + '<p>ডাটাবেস দেখতে autojukti@gmail.com দিয়ে Google লগইন করো।</p>'
+    + '<button class="btn" onclick="loginGoogle()">Google দিয়ে লগইন করো</button></div>';
+}
+function loginGoogle(){
+  sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0].split('?')[0] } });
+}
+
+function activityRows(list){
+  if (!list.length) return '<div class="empty">এখনো কোনো অ্যাক্টিভিটি নেই</div>';
+  return list.map(function(r){
+    var picCls = r.action === 'login' ? 'green' : (r.action === 'cv_submit' ? 'gold' : '');
+    return '<div class="rowline"><div class="pic ' + picCls + '">' + esc(initial(r.email)) + '</div>'
+      + '<div class="t"><b>' + esc(r.email || 'অজানা ইউজার') + '</b><span>' + esc(actionLabel(r.action, r.detail)) + '</span></div>'
+      + '<div class="r">' + timeAgo(r.created_at) + '</div></div>';
+  }).join('');
+}
+function filterActivity(tab){
+  document.querySelectorAll('#actTabs .tab').forEach(function(t){ t.classList.toggle('on', t.dataset.tab === tab); });
+  var list = allActivity.filter(function(r){
+    if (tab === 'login') return r.action === 'login' || r.action === 'logout';
+    if (tab === 'cv') return r.action === 'cv_submit';
+    if (tab === 'dl') return (r.action || '').indexOf('download') === 0;
+    return true;
+  }).slice(0, 12);
+  document.getElementById('actList').innerHTML = activityRows(list);
+}
+
+async function load(isRefresh){
+  if (!isRefresh) box.innerHTML = '<div class="status">লোড হচ্ছে…</div>';
+  var todayKey = dhakaDay(new Date());
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dk = dhakaDay(new Date(Date.now() - i * 86400000));
+    var parts = dk.split('-');
+    days.push({ key: dk, label: bn(+parts[2]) + '/' + bn(+parts[1]) });
+  }
+  var weekAgoISO = dayStartISO(days[0].key);
+  var todayISO = dayStartISO(todayKey);
+
+  function cnt(table, extra){
+    var q = sb.from(table).select('*', { count: 'exact', head: true });
+    if (extra) q = extra(q);
+    return q.then(function(r){ return r.error ? { n: null, err: r.error.message } : { n: r.count || 0 }; });
+  }
+  var res = await Promise.all([
+    cnt('profiles'), cnt('logins'), cnt('cv_submissions'), cnt('user_activity'),
+    cnt('deadline_subscriptions'), cnt('feedback'),
+    cnt('error_reports', function(q){ return q.eq('status', 'new'); }),
+    cnt('pending_content', function(q){ return q.eq('status', 'pending'); }),
+    cnt('logins', function(q){ return q.gte('created_at', todayISO); }),
+    cnt('cv_submissions', function(q){ return q.gte('created_at', todayISO); }),
+    cnt('user_activity', function(q){ return q.gte('created_at', todayISO); }),
+    sb.from('user_activity').select('created_at').gte('created_at', weekAgoISO).limit(1000),
+    sb.from('logins').select('created_at').gte('created_at', weekAgoISO).limit(1000),
+    sb.from('cv_submissions').select('created_at').gte('created_at', weekAgoISO).limit(1000),
+    sb.from('user_activity').select('action').limit(1000),
+    sb.from('cv_submissions').select('category').limit(500),
+    sb.from('user_activity').select('email,action,detail,created_at').order('created_at', { ascending: false }).limit(30),
+    sb.from('cv_submissions').select('name,email,category,created_at').order('created_at', { ascending: false }).limit(8),
+    sb.from('feedback').select('name,email,message,created_at').order('created_at', { ascending: false }).limit(5),
+    sb.from('error_reports').select('target_type,target_id,message,status,created_at').order('created_at', { ascending: false }).limit(5),
+    sb.from('content_items').select('category').limit(1000),
+    sb.from('site_meta').select('value').eq('key', 'last_verified').maybeSingle()
+  ]);
+  var users = res[0], logins = res[1], cvs = res[2], acts = res[3], rems = res[4], fb = res[5],
+      errs = res[6], pend = res[7], loginsToday = res[8], cvsToday = res[9], actsToday = res[10];
+  function num(v){ return v.n == null ? '—' : bn(v.n); }
+  function dayCounts(rows){
+    var m = {}; days.forEach(function(d){ m[d.key] = 0; });
+    (rows || []).forEach(function(r){ var k = dhakaDay(r.created_at); if (m[k] !== undefined) m[k]++; });
+    return days.map(function(d){ return m[d.key]; });
+  }
+  var actWeek = res[11].error ? days.map(function(){ return 0; }) : dayCounts(res[11].data);
+  var logWeek = res[12].error ? days.map(function(){ return 0; }) : dayCounts(res[12].data);
+  var cvWeek = res[13].error ? days.map(function(){ return 0; }) : dayCounts(res[13].data);
+  function groupCount(rows, key){
+    var m = {};
+    (rows || []).forEach(function(r){ var k = r[key] || 'অন্যান্য'; m[k] = (m[k] || 0) + 1; });
+    return Object.keys(m).map(function(k){ return [k, m[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 8);
+  }
+  var actByType = res[14].error ? [] : groupCount(res[14].data, 'action').map(function(it){ return [actionLabel(it[0], null), it[1]]; });
+  var cvByCat = res[15].error ? [] : groupCount(res[15].data, 'category');
+  allActivity = res[16].error ? [] : (res[16].data || []);
+  var recentCv = res[17].error ? [] : (res[17].data || []);
+  var recentFb = res[18].error ? [] : (res[18].data || []);
+  var recentErr = res[19].error ? [] : (res[19].data || []);
+  var contentByCat = res[20].error ? [] : groupCount(res[20].data, 'category');
+  var lastVerified = (!res[21].error && res[21].data) ? res[21].data.value : '';
+
+  var h = '';
+  h += '<div class="grid4">'
+    + statCard('👥 মোট ইউজার', num(users), 'আজ নতুন: ' + (loginsToday.n == null ? '—' : bn(loginsToday.n)) + ' জন লগইন')
+    + statCard('🔑 মোট লগইন', num(logins), 'আজ: ' + (loginsToday.n == null ? '—' : bn(loginsToday.n)) + ' বার')
+    + statCard('📄 CV জমা', num(cvs), 'আজ: ' + (cvsToday.n == null ? '—' : bn(cvsToday.n)) + ' টি')
+    + statCard('⚡ মোট অ্যাক্টিভিটি', num(acts), 'আজ: ' + (actsToday.n == null ? '—' : bn(actsToday.n)) + ' টি')
+    + '</div>';
+  h += '<div class="grid4">'
+    + statCard('🔔 রিমাইন্ডার সাইনআপ', num(rems), 'ডেডলাইন মনে করিয়ে দেবে', true)
+    + statCard('⚠️ নতুন ভুল রিপোর্ট', num(errs), 'দেখা হয়নি এমন', true)
+    + statCard('💬 ফিডব্যাক', num(fb), 'মোট মেসেজ', true)
+    + statCard('⏳ Pending বিজ্ঞপ্তি', num(pend), 'Approve-এর অপেক্ষায়', true)
+    + '</div>';
+  h += '<div class="grid2">'
+    + '<div class="card"><h2>📊 গত ৭ দিনের অ্যাক্টিভিটি</h2><p class="hint">প্রতিদিন ইউজাররা কত কাজ করেছে</p>' + barChart(days, actWeek) + '</div>'
+    + '<div class="card"><h2>📈 গত ৭ দিনের লগইন ও CV</h2><p class="hint"><span class="legend"><i style="background:#4f46e5"></i>লগইন<i style="background:#f2b705"></i>CV জমা</span></p>' + lineChart(days, logWeek, cvWeek) + '</div>'
+    + '</div>';
+  h += '<div class="grid2">'
+    + '<div class="card"><h2>🧩 অ্যাক্টিভিটি ধরন অনুযায়ী</h2><p class="hint">কোন কাজ সবচেয়ে বেশি হচ্ছে</p>' + hbars(actByType, '') + '</div>'
+    + '<div class="card"><h2>📄 CV কোন ক্যাটাগরিতে</h2><p class="hint">জব খোঁজার ধরন</p>' + hbars(cvByCat, 'gold') + '</div>'
+    + '</div>';
+  h += '<div class="card" style="margin-top:14px"><h2>🕒 সাম্প্রতিক অ্যাক্টিভিটি</h2><p class="hint">ইউজাররা শেষ কী কী করলো</p>'
+    + '<div class="tabs" id="actTabs">'
+    + '<button class="tab on" data-tab="all" onclick="filterActivity(\'all\')">সব</button>'
+    + '<button class="tab" data-tab="login" onclick="filterActivity(\'login\')">লগইন</button>'
+    + '<button class="tab" data-tab="cv" onclick="filterActivity(\'cv\')">CV জমা</button>'
+    + '<button class="tab" data-tab="dl" onclick="filterActivity(\'dl\')">ডাউনলোড</button>'
+    + '</div><div id="actList">' + activityRows(allActivity.slice(0, 12)) + '</div></div>';
+  h += '<div class="grid2">'
+    + '<div class="card"><h2>📄 সাম্প্রতিক CV জমা</h2><p class="hint">সর্বশেষ ৮টি</p>'
+    + (recentCv.length ? recentCv.map(function(r){
+        return '<div class="rowline"><div class="pic gold">' + esc(initial(r.name || r.email)) + '</div>'
+          + '<div class="t"><b>' + esc(r.name || 'নাম নেই') + '</b><span>' + esc(r.email || '') + ' · ' + esc(r.category || '') + '</span></div>'
+          + '<div class="r">' + timeAgo(r.created_at) + '</div></div>';
+      }).join('') : '<div class="empty">এখনো কোনো CV জমা হয়নি</div>') + '</div>'
+    + '<div class="card"><h2>💬 ফিডব্যাক ও ভুল রিপোর্ট</h2><p class="hint">সর্বশেষ মেসেজ ও রিপোর্ট</p>'
+    + ((recentFb.length || recentErr.length) ? ''
+      + recentFb.map(function(r){
+          return '<div class="rowline"><div class="pic green">💬</div><div class="t"><b>' + esc(r.name || r.email || 'ফিডব্যাক') + '</b><span>' + esc((r.message || '').slice(0, 80)) + '</span></div><div class="r">' + timeAgo(r.created_at) + '</div></div>';
+        }).join('')
+      + recentErr.map(function(r){
+          return '<div class="rowline"><div class="pic">⚠️</div><div class="t"><b>ভুল রিপোর্ট: ' + esc(r.target_id || '') + '</b><span>' + esc((r.message || '').slice(0, 80)) + ' · ' + esc(r.status || '') + '</span></div><div class="r">' + timeAgo(r.created_at) + '</div></div>';
+        }).join('') : '<div class="empty">এখনো কোনো ফিডব্যাক বা রিপোর্ট নেই</div>') + '</div>'
+    + '</div>';
+  if (contentByCat.length) {
+    h += '<div class="card" style="margin-top:14px"><h2>📚 সাইটের কনটেন্ট</h2><p class="hint">ক্যাটাগরি অনুযায়ী মোট আইটেম</p>'
+      + contentByCat.map(function(it){ return '<span class="chip">' + esc(it[0]) + ': <b>' + bn(it[1]) + '</b></span>'; }).join('') + '</div>';
+  }
+  box.innerHTML = h;
+  document.getElementById('updated').textContent = 'আপডেট: ' + new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('foot').textContent = (lastVerified ? 'শেষ যাচাই: ' + lastVerified + '  ·  ' : '') + 'তথ্য: Supabase ডাটাবেস থেকে সরাসরি · শুধু Emon দেখতে পারে';
+}
+
+sb.auth.getSession().then(function(res){
+  var user = res.data && res.data.session && res.data.session.user;
+  if (!user) { showLogin(); return; }
+  document.getElementById('who').textContent = user.email || '';
+  if ((user.email || '').toLowerCase() !== OWNER) {
+    box.innerHTML = '<div class="status"><h2 style="margin-top:0">এই পেজ শুধু Emon-এর জন্য</h2><p>তুমি ' + esc(user.email || '') + ' দিয়ে লগইন করেছো। autojukti@gmail.com দিয়ে লগইন করো।</p><button class="btn ghost" onclick="sb.auth.signOut().then(function(){ location.reload(); })">লগআউট</button></div>';
+    return;
+  }
+  load(false);
+});
+</script>
+</body>
+</html>
