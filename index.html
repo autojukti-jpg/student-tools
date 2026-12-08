@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"CGPA ক্যালকুলেটর কীভাবে কাজ করে?","acceptedAnswer":{"@type":"Answer","text":"উপরের ট্যাব থেকে Diploma, BSc, SSC বা HSC বেছে নিয়ে নম্বর বা গ্রেড বসালেই সাথে সাথে CGPA/GPA, গ্রেড আর বিস্তারিত হিসাব দেখায় — কোনো বাটন চাপতে হয় না। Diploma-তে Probidhan 2016 ও Regulation 2022 দুই নিয়মেই হিসাব হয়।"}},
-{"@type":"Question","name":"CV বানিয়ে কীভাবে জব খুঁজব?","acceptedAnswer":{"@type":"Answer","text":"CV Maker-এ ফর্মে তথ্য বসালেই পাশে লাইভ প্রিভিউতে CV তৈরি হয়। ডাউনলোড করার পর “এই CV দিয়ে জব খুঁজো” বাটনে ক্লিক করলেই তোমার CV দেখে বিভিন্ন কোম্পানির জব সাজেস্ট করা হয়।"}},
+{"@type":"Question","name":"CV বানিয়ে কীভাবে জব খুঁজব?","acceptedAnswer":{"@type":"Answer","text":"CV Maker-এ ফর্মে তথ্য বসালেই পাশে লাইভ প্রিভিউতে CV তৈরি হয়। ডাউনলোড করার পর “এই CV দিয়ে জব খোঁজো” বাটনে ক্লিক করলেই তোমার CV দেখে বিভিন্ন কোম্পানির জব সাজেস্ট করা হয়।"}},
 {"@type":"Question","name":"স্কলারশিপের ডেডলাইন কোথায় দেখা যাবে?","acceptedAnswer":{"@type":"Answer","text":"Education পেজে — প্রতিটা স্কলারশিপ কার্ডে ডেডলাইন আর অফিসিয়াল লিংক দেওয়া আছে। ডেডলাইন পেরিয়ে গেলে কার্ডটা অটো সরে যায়, তাই পেজে শুধু চলমান স্কলারশিপই থাকে।"}},
 {"@type":"Question","name":"রেজাল্ট চেকার দিয়ে কোন কোন পরীক্ষার ফলাফল দেখা যায়?","acceptedAnswer":{"@type":"Answer","text":"Diploma (BTEB), SSC, HSC আর BSc (জাতীয় বিশ্ববিদ্যালয়) — চারটা পরীক্ষার রেজাল্ট এক জায়গায়। ট্যাব থেকে পরীক্ষা বেছে ফর্ম পূরণ করলেই রেজাল্ট দেখা যায়, সাথে PDF ডাউনলোডও করা যায়।"}},
 {"@type":"Question","name":"চাকরির বিজ্ঞপ্তিগুলো কতদিন পরপর হালনাগাদ হয়?","acceptedAnswer":{"@type":"Answer","text":"Job পেজ প্রতি মাসে একবার হালনাগাদ হয় — নতুন মাসের সব বিজ্ঞপ্তি তখন যোগ হয়। ডেডলাইন শেষ হয়ে যাওয়া বিজ্ঞপ্তি অটো সরে যায়, তাই পেজে সবসময় চলমান বিজ্ঞপ্তিই দেখা যায়।"}}
@@ -112,8 +112,25 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
 @media(max-width:640px){.pagenav-in{padding:7px 8px;gap:5px}.pagenav .navbtn{font-size:12.5px;padding:8px 2px;border-radius:10px}.pagenav .navbtn small{font-size:11.5px}}
 .other-note{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15.5px;margin-bottom:6px}
 .unv-badge{display:inline-block;background:var(--warn-bg,#FFF3D6);color:var(--warn,#8A5A00);border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.ver-badge{display:inline-block;background:#E6F4EA;color:#137333;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .report-err{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;background:transparent}
 .report-err:hover{color:var(--ink);border-color:var(--muted)}
+.report-err{font-family:inherit;cursor:pointer}
+/* ---- cookie consent bar + error-report modal (items 7, 12) ---- */
+.cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:12px;align-items:center;max-width:720px;margin:0 auto}
+.cookie-bar p{margin:0;font-size:13.5px;line-height:1.5}
+.cookie-bar button{flex:none;background:var(--green);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;font-family:inherit}
+.err-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,31,68,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.err-modal[hidden]{display:none}
+.err-modal-card{background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;max-width:460px;width:100%;position:relative}
+.err-modal-card h3{margin:0 0 4px}
+.err-modal-item{color:var(--muted);font-size:13px;margin:0 0 12px}
+.err-modal-card label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+.err-modal-card textarea,.err-modal-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card2)}
+.err-modal-card .btn{margin-top:14px;background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:inherit}
+.err-modal-close{position:absolute;top:10px;right:12px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.err-modal-note{margin:10px 0 0;color:var(--green);font-size:13px;min-height:16px}
+@media (max-width:560px){.cookie-bar{flex-direction:column;align-items:stretch}.cookie-bar button{width:100%}}
 .view.active{display:block;animation:vfade .25s ease}
 @keyframes vfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
@@ -1529,23 +1546,23 @@ body>.sitefoot{margin-top:56px}
 <div class="ticker" role="region" aria-label="সর্বশেষ খবর">
   <div class="ticker-track">
     <div class="ticker-set">
-      <button type="button" class="tick-item" onclick="switchView('education')">⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি — ডেডলাইন ৮ ডিসেম্বর ২০২৬, আবেদন চলছে</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" onclick="switchView('jobs')">💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ, ডেডলাইন ২৭ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" onclick="switchView('jobs')">📌 SICIP Officer, বাংলাদেশ ব্যাংক — আবেদনের শেষ তারিখ ১৩ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" data-tick-deadline="2026-12-08T23:59:59+06:00" data-tick-base="⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি" onclick="switchView('education')">⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি — ডেডলাইন ৮ ডিসেম্বর ২০২৬, আবেদন চলছে</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" data-tick-deadline="2026-12-27T23:59:59+06:00" data-tick-base="💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ" onclick="switchView('jobs')">💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ, ডেডলাইন ২৭ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" data-tick-deadline="2026-12-13T23:59:59+06:00" data-tick-base="📌 SICIP Officer, বাংলাদেশ ব্যাংক ⚠ অযাচাইকৃত" onclick="switchView('jobs')">📌 SICIP Officer, বাংলাদেশ ব্যাংক — আবেদনের শেষ তারিখ ১৩ ডিসেম্বর ২০২৬ ⚠ অযাচাইকৃত</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" onclick="switchView('education')">🌍 বিদেশি স্কলারশিপ — Chevening, MEXT, DAAD, Erasmus-এর অফিসিয়াল লিংক Education পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" onclick="switchView('calc')">🧮 Diploma CGPA — Regulation 2022 ও Probidhan 2016, দুই নিয়মেই হিসাব</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" onclick="switchView('cv')">📄 CV বানিয়ে এক ক্লিকে “এই CV দিয়ে জব খুঁজো”</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" onclick="switchView('cv')">📄 CV বানিয়ে এক ক্লিকে “এই CV দিয়ে জব খোঁজো”</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" onclick="switchView('admission')">🏛️ Admission তথ্য আর পরীক্ষার কাউন্টডাউন — Admission পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" onclick="switchView('routine')">🗓️ ক্লাস রুটিন বানিয়ে PDF ডাউনলোড — Routine পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" onclick="switchView('courses')">🎓 Harvard, Stanford, Google-এর ফ্রি অনলাইন কোর্স — ফ্রি কোর্স পেজে</button><span class="tick-sep">✦</span>
     </div>
     <div class="ticker-set" aria-hidden="true">
-      <button type="button" class="tick-item" tabindex="-1" onclick="switchView('education')">⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি — ডেডলাইন ৮ ডিসেম্বর ২০২৬, আবেদন চলছে</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" tabindex="-1" onclick="switchView('jobs')">💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ, ডেডলাইন ২৭ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" tabindex="-1" onclick="switchView('jobs')">📌 SICIP Officer, বাংলাদেশ ব্যাংক — আবেদনের শেষ তারিখ ১৩ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" tabindex="-1" data-tick-deadline="2026-12-08T23:59:59+06:00" data-tick-base="⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি" onclick="switchView('education')">⏰ PMEAT ডিগ্রি/ফাজিল উপবৃত্তি — ডেডলাইন ৮ ডিসেম্বর ২০২৬, আবেদন চলছে</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" tabindex="-1" data-tick-deadline="2026-12-27T23:59:59+06:00" data-tick-base="💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ" onclick="switchView('jobs')">💼 বাংলাদেশ ব্যাংক Assistant Director — ১৫০ পদ, ডেডলাইন ২৭ ডিসেম্বর ২০২৬</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" tabindex="-1" data-tick-deadline="2026-12-13T23:59:59+06:00" data-tick-base="📌 SICIP Officer, বাংলাদেশ ব্যাংক ⚠ অযাচাইকৃত" onclick="switchView('jobs')">📌 SICIP Officer, বাংলাদেশ ব্যাংক — আবেদনের শেষ তারিখ ১৩ ডিসেম্বর ২০২৬ ⚠ অযাচাইকৃত</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" tabindex="-1" onclick="switchView('education')">🌍 বিদেশি স্কলারশিপ — Chevening, MEXT, DAAD, Erasmus-এর অফিসিয়াল লিংক Education পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" tabindex="-1" onclick="switchView('calc')">🧮 Diploma CGPA — Regulation 2022 ও Probidhan 2016, দুই নিয়মেই হিসাব</button><span class="tick-sep">✦</span>
-      <button type="button" class="tick-item" tabindex="-1" onclick="switchView('cv')">📄 CV বানিয়ে এক ক্লিকে “এই CV দিয়ে জব খুঁজো”</button><span class="tick-sep">✦</span>
+      <button type="button" class="tick-item" tabindex="-1" onclick="switchView('cv')">📄 CV বানিয়ে এক ক্লিকে “এই CV দিয়ে জব খোঁজো”</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" tabindex="-1" onclick="switchView('admission')">🏛️ Admission তথ্য আর পরীক্ষার কাউন্টডাউন — Admission পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" tabindex="-1" onclick="switchView('routine')">🗓️ ক্লাস রুটিন বানিয়ে PDF ডাউনলোড — Routine পেজে</button><span class="tick-sep">✦</span>
       <button type="button" class="tick-item" tabindex="-1" onclick="switchView('courses')">🎓 Harvard, Stanford, Google-এর ফ্রি অনলাইন কোর্স — ফ্রি কোর্স পেজে</button><span class="tick-sep">✦</span>
@@ -1628,7 +1645,7 @@ body>.sitefoot{margin-top:56px}
   <form class="searchpill" id="siteSearch" role="search">
     <span class="sp-ic" aria-hidden="true">🔍</span>
     <input id="siteSearchInput" type="search" placeholder="কী খুঁজছো? যেমন: CV তৈরি, জব সার্কুলার, স্কলারশিপ…" aria-label="সাইটে খোঁজো" />
-    <button type="submit" class="sp-btn">খুঁজো</button>
+    <button type="submit" class="sp-btn">খোঁজো</button>
   </form>
   <div class="search-chips">
     <span>জনপ্রিয়:</span>
@@ -1696,7 +1713,7 @@ body>.sitefoot{margin-top:56px}
       <ul>
         <li>Classic, Modern ও Minimal টেমপ্লেট</li>
         <li>ছবি, অভিজ্ঞতা, শিক্ষা ও স্কিল</li>
-        <li>ডাউনলোডের পর “এই CV দিয়ে জব খুঁজো”</li>
+        <li>ডাউনলোডের পর “এই CV দিয়ে জব খোঁজো”</li>
       </ul>
       <button class="open-btn" onclick="switchView('cv')">CV বানাও →</button>
     </div>
@@ -1823,9 +1840,9 @@ body>.sitefoot{margin-top:56px}
 
   <div class="stats-bar" id="statsBar">
     <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span><b><span class="count-num" data-count="4">৪</span>টি</b><span>রেজাল্ট চেকার — Diploma, SSC, HSC, BSc</span></div>
-    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><b><span class="count-num" data-count="19">১৯</span>টি</b><span>বিশ্ববিদ্যালয়ের ভর্তি তথ্য ও তারিখ</span></div>
-    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><b><span class="count-num" data-count="18">১৮</span>টি</b><span>SSC NCTB পাঠ্যবইয়ের PDF</span></div>
-    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><b><span class="count-num" data-count="12">১২</span>টি</b><span>চলতি চাকরির বিজ্ঞপ্তি এই মুহূর্তে</span></div>
+    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><b><span class="count-num" id="homeStatAdm" data-count="19">১৯</span>টি</b><span>বিশ্ববিদ্যালয়ের ভর্তি তথ্য ও তারিখ</span></div>
+    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><b><span class="count-num" id="homeStatBooks" data-count="18">১৮</span>টি</b><span>SSC NCTB পাঠ্যবইয়ের PDF</span></div>
+    <div class="st"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><b><span class="count-num" id="homeStatJobs" data-count="12">১২</span>টি</b><span>চলতি চাকরির বিজ্ঞপ্তি এই মুহূর্তে</span></div>
   </div>
 
   <div class="home-how">
@@ -1837,7 +1854,7 @@ body>.sitefoot{margin-top:56px}
   <div class="faq">
     <h3>সাধারণ জিজ্ঞাসা</h3>
     <details><summary>CGPA ক্যালকুলেটর কীভাবে কাজ করে?</summary><p>উপরের ট্যাব থেকে Diploma, BSc, SSC বা HSC বেছে নিয়ে নম্বর বা গ্রেড বসালেই সাথে সাথে CGPA/GPA, গ্রেড আর বিস্তারিত হিসাব দেখায় — কোনো বাটন চাপতে হয় না। Diploma-তে Probidhan 2016 ও Regulation 2022 দুই নিয়মেই হিসাব হয়।</p></details>
-    <details><summary>CV বানিয়ে কীভাবে জব খুঁজব?</summary><p>CV Maker-এ ফর্মে তথ্য বসালেই পাশে লাইভ প্রিভিউতে CV তৈরি হয়। ডাউনলোড করার পর “এই CV দিয়ে জব খুঁজো” বাটনে ক্লিক করলেই তোমার CV দেখে বিভিন্ন কোম্পানির জব সাজেস্ট করা হয়।</p></details>
+    <details><summary>CV বানিয়ে কীভাবে জব খুঁজব?</summary><p>CV Maker-এ ফর্মে তথ্য বসালেই পাশে লাইভ প্রিভিউতে CV তৈরি হয়। ডাউনলোড করার পর “এই CV দিয়ে জব খোঁজো” বাটনে ক্লিক করলেই তোমার CV দেখে বিভিন্ন কোম্পানির জব সাজেস্ট করা হয়।</p></details>
     <details><summary>স্কলারশিপের ডেডলাইন কোথায় দেখা যাবে?</summary><p>Education পেজে — প্রতিটা স্কলারশিপ কার্ডে ডেডলাইন আর অফিসিয়াল লিংক দেওয়া আছে। ডেডলাইন পেরিয়ে গেলে কার্ডটা অটো সরে যায়, তাই পেজে শুধু চলমান স্কলারশিপই থাকে।</p></details>
     <details><summary>রেজাল্ট চেকার দিয়ে কোন কোন পরীক্ষার ফলাফল দেখা যায়?</summary><p>Diploma (BTEB), SSC, HSC আর BSc (জাতীয় বিশ্ববিদ্যালয়) — চারটা পরীক্ষার রেজাল্ট এক জায়গায়। ট্যাব থেকে পরীক্ষা বেছে ফর্ম পূরণ করলেই রেজাল্ট দেখা যায়, সাথে PDF ডাউনলোডও করা যায়।</p></details>
     <details><summary>চাকরির বিজ্ঞপ্তিগুলো কতদিন পরপর হালনাগাদ হয়?</summary><p>Job পেজ প্রতি মাসে একবার হালনাগাদ হয় — নতুন মাসের সব বিজ্ঞপ্তি তখন যোগ হয়। ডেডলাইন শেষ হয়ে যাওয়া বিজ্ঞপ্তি অটো সরে যায়, তাই পেজে সবসময় চলমান বিজ্ঞপ্তিই দেখা যায়।</p></details>
@@ -1885,7 +1902,7 @@ body>.sitefoot{margin-top:56px}
           <h3>সেমিস্টার ওয়েটেজ — <span id="dipWeightRegName">Regulation 2022</span></h3>
           <p class="lead" style="margin-bottom:10px">উপরে যে Probidhan সিলেক্ট করেছো, তার ওজনগুলো এখানে দেওয়া হলো — নিজের গ্রেড কার্ড / রেজাল্ট শিটের সাথে মিলিয়ে দেখে নাও।</p>
           <div id="dipWeightTable"></div>
-          <p class="lead" style="margin-top:12px"><span class="unv-badge" style="margin-left:0">অযাচাইকৃত</span> এই ওয়েটেজের অফিসিয়াল গেজেটের সরাসরি লিংক এখানে দেওয়া হয়নি — <a href="https://www.bteb.gov.bd" target="_blank" rel="noopener">BTEB-এর অফিসিয়াল ওয়েবসাইট (bteb.gov.bd)</a>-এ গিয়ে Probidhan 2016 / Regulation 2022-এর গেজেটের সাথে মিলিয়ে দেখো, আর ওয়েটেজ নিজের প্রতিষ্ঠান / রেজিস্ট্রেশন কার্ডেও যাচাই করে নাও।</p>
+          <p class="lead" style="margin-top:12px"><span class="ver-badge" style="margin-left:0">✓ যাচাইকৃত</span> এই ওয়েটেজ BTEB-এর অফিসিয়াল Probidhan 2022 (ধারা ১.৬.৩) ও Probidhan 2016 (ধারা ১.৮.৩) ডকুমেন্ট থেকে যাচাই করা — <a href="https://bteb.gov.bd/pages/static-pages/691997b7933eb65569dde613" target="_blank" rel="noopener">BTEB-এর অফিসিয়াল পেজে দেখো</a>। তবু ওয়েটেজ নিজের প্রতিষ্ঠান / রেজিস্ট্রেশন কার্ডেও মিলিয়ে নাও।</p>
         </div>
 
         <div class="card">
@@ -2217,11 +2234,11 @@ body>.sitefoot{margin-top:56px}
 <main id="view-cv" class="view" hidden>
   <div class="cv-topbar">
     <h2>CV Maker</h2>
-    <p>প্রথমে ফর্মে তোমার সব তথ্য বসাও — টাইপ করার সাথে সাথে পাশে (মোবাইলে নিচে) CV-টা লাইভ প্রিভিউতে দেখতে পাবে। তারপর ডাউনলোড বাটনে ক্লিক করো — CV টা ডাউনলোড হয়ে তুমি নতুন পেজে যাবে। সেখানে “এই CV দিয়ে জব খুঁজো” বাটনে ক্লিক করলেই আমাদের সিস্টেম তোমার CV দেখে Bdjobs-এর মতো বিভিন্ন কোম্পানির জব সাজেস্ট করবে।</p>
+    <p>প্রথমে ফর্মে তোমার সব তথ্য বসাও — টাইপ করার সাথে সাথে পাশে (মোবাইলে নিচে) CV-টা লাইভ প্রিভিউতে দেখতে পাবে। তারপর ডাউনলোড বাটনে ক্লিক করো — CV টা ডাউনলোড হয়ে তুমি নতুন পেজে যাবে। সেখানে “এই CV দিয়ে জব খোঁজো” বাটনে ক্লিক করলেই আমাদের সিস্টেম তোমার CV দেখে Bdjobs-এর মতো বিভিন্ন কোম্পানির জব সাজেস্ট করবে।</p>
     <div class="steps">
       <span class="step"><b>1</b> সব তথ্য পূরণ করো</span>
       <span class="step"><b>2</b> ডাউনলোড করো</span>
-      <span class="step"><b>3</b> এই CV দিয়ে জব খুঁজো</span>
+      <span class="step"><b>3</b> এই CV দিয়ে জব খোঁজো</span>
       <span class="step"><b>4</b> কোম্পানির জব দেখো</span>
     </div>
   </div>
@@ -2361,7 +2378,7 @@ body>.sitefoot{margin-top:56px}
       </div>
       <button type="button" class="btn btn-primary btn-big" id="downloadCvBtn">CV ডাউনলোড করো ↓</button>
       <button type="button" class="btn btn-ghost btn-big" id="downloadPdfBtn">📕 PDF ডাউনলোড করো</button>
-      <p class="finish-note">সব তথ্য বসানো শেষ হলে এই বাটনে ক্লিক করো — CV টা ডাউনলোড হয়ে যাবে আর তুমি <b>নতুন পেজে</b> চলে যাবে। সেখানে <b>“এই CV দিয়ে জব খুঁজো”</b> বাটনে ক্লিক করলেই আমাদের সিস্টেম তোমার CV দেখে কোম্পানির জব খুঁজে দেবে। সরাসরি <b>PDF</b> লাগলে “PDF ডাউনলোড করো” বাটনটা চাপো — আসল PDF ফাইলই নামবে।</p>
+      <p class="finish-note">সব তথ্য বসানো শেষ হলে এই বাটনে ক্লিক করো — CV টা ডাউনলোড হয়ে যাবে আর তুমি <b>নতুন পেজে</b> চলে যাবে। সেখানে <b>“এই CV দিয়ে জব খোঁজো”</b> বাটনে ক্লিক করলেই আমাদের সিস্টেম তোমার CV দেখে কোম্পানির জব খুঁজে দেবে। সরাসরি <b>PDF</b> লাগলে “PDF ডাউনলোড করো” বাটনটা চাপো — আসল PDF ফাইলই নামবে।</p>
     </div>
   </div>
   <div class="preview-col live-preview-col">
@@ -2411,7 +2428,7 @@ body>.sitefoot{margin-top:56px}
     <section class="card panel" id="n8nPanel" style="margin-top:22px">
       <input id="webhookUrl" type="hidden" value="https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/cv-submit" />
       <input id="cvWebsite" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-      <button type="button" class="btn btn-primary btn-big" id="sendWebhook" style="width:100%">এই CV দিয়ে জব খুঁজো</button>
+      <button type="button" class="btn btn-primary btn-big" id="sendWebhook" style="width:100%">এই CV দিয়ে জব খোঁজো</button>
       <div class="status" id="webhookStatus" role="status" aria-live="polite"></div>
     </section>
     </div>
@@ -2419,7 +2436,7 @@ body>.sitefoot{margin-top:56px}
   </div>
 
   <p class="cv-foot">
-    টিপস: ধাপগুলো এমন — ১) ফর্মে সব তথ্য বসাও, ২) “CV ডাউনলোড করো” চাপো (CV ফাইলটা নেমে আসবে, ফাইলটা খুলে প্রিন্ট বা PDF করা যাবে, আর তুমি নতুন পেজে যাবে), ৩) নতুন পেজে “এই CV দিয়ে জব খুঁজো” চাপো। তোমার তথ্য শুধু তখনই পাঠানো হবে, যখন তুমি নিজে ওই বাটনটা চাপবে।
+    টিপস: ধাপগুলো এমন — ১) ফর্মে সব তথ্য বসাও, ২) “CV ডাউনলোড করো” চাপো (CV ফাইলটা নেমে আসবে, ফাইলটা খুলে প্রিন্ট বা PDF করা যাবে, আর তুমি নতুন পেজে যাবে), ৩) নতুন পেজে “এই CV দিয়ে জব খোঁজো” চাপো। তোমার তথ্য শুধু তখনই পাঠানো হবে, যখন তুমি নিজে ওই বাটনটা চাপবে।
   </p>
 </main>
 
@@ -2485,10 +2502,10 @@ body>.sitefoot{margin-top:56px}
   <section class="about-sec">
     <h3>কী তথ্য জমা হয়</h3>
     <div class="about-card">
-      <p>লগইন বা রেজিস্টার করলেই শুধু এই তথ্যগুলো জমা হয়:</p>
+      <p>অ্যাকাউন্ট খুললে বা লগইন করলে এই তথ্যগুলো জমা হয়:</p>
       <p>• তোমার <b>নাম</b><br />• তোমার <b>ইমেইল ঠিকানা</b><br />• Google দিয়ে লগইন করলে তোমার <b>Google প্রোফাইলের ছবি</b> (যদি থাকে)</p>
-      <p>পাসওয়ার্ড আমরা নিজেরা রাখিই না — লগইন সিস্টেম <b>Supabase Auth</b> দিয়ে চলে, পাসওয়ার্ড সার্ভারে নিরাপদ হ্যাশ (bcrypt) হয়ে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না। লগইনের সময় নিরাপত্তা লগের জন্য লগইনের <b>সময় ও IP ঠিকানা</b> রাখা হয়।</p>
-      <p>এছাড়া সাইটে তুমি <b>কী কী করো</b> তার একটা <b>ব্যবহারের লগ</b> রাখা হয় — লগইন ও লগআউট, বুকমার্ক সেভ বা সরানো, ফাইল ডাউনলোড (রেজাল্ট PDF, CV, রুটিন), CV পাঠানো, আর রেজাল্ট চেক। লগইন করা থাকলে লগে তোমার <b>ইমেইল</b> থাকে; লগইন ছাড়া ব্যবহার করলে <b>নাম বা ইমেইল থাকে না</b> — শুধু কাজটা, তার বিবরণ (যেমন রেজাল্ট চেকের <b>রোল নম্বর</b> বা ডাউনলোড করা ফাইলের নাম) আর তোমার <b>ব্রাউজারের তথ্য</b> (user agent) থাকে।</p>
+      <p>পাসওয়ার্ড আমরা নিজেরা রাখিই না — লগইন সিস্টেম <b>Supabase Auth</b> দিয়ে চলে, পাসওয়ার্ড সার্ভারে নিরাপদ হ্যাশ (bcrypt) হয়ে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না। লগইনের সময় নিরাপত্তা লগের জন্য লগইনের <b>সময়</b> রাখা হয়, আর তোমার IP ঠিকানাটা <b>SHA-256 হ্যাশ</b> করে রাখা হয় — আসল IP কোথাও জমা থাকে না।</p>
+      <p>এছাড়া সাইটে তুমি <b>কী কী করো</b> তার একটা <b>ব্যবহারের লগ</b> রাখা হয় — লগইন ও লগআউট, বুকমার্ক সেভ বা সরানো, ফাইল ডাউনলোড (রেজাল্ট PDF, CV, রুটিন), CV পাঠানো, পরীক্ষা দেওয়া আর রেজাল্ট চেক। লগইন করা থাকলে লগে তোমার <b>ইমেইল</b> থাকে; লগইন ছাড়া ব্যবহার করলে <b>নাম বা ইমেইল থাকে না</b> — শুধু কাজটা, তার বিবরণ (যেমন ডাউনলোড করা ফাইলের নাম) আর তোমার <b>ব্রাউজারের তথ্য</b> (user agent) থাকে। <b>রোল নম্বর কখনো লগে রাখা হয় না।</b> ব্যবহারের লগ <b>৯০ দিন</b> রাখা হয়, তারপর মুছে ফেলা হয়।</p>
     </div>
   </section>
 
@@ -2502,8 +2519,8 @@ body>.sitefoot{margin-top:56px}
   <section class="about-sec">
     <h3>তথ্য কী কাজে লাগে</h3>
     <div class="about-card">
-      <p>তোমার তথ্য <b>শুধু লগইনের জন্য</b> ব্যবহার হয় — লগইনের সময় তোমার ইমেইল আর পাসওয়ার্ড মিলিয়ে দেখা, আর লগইনের পর তোমার নাম (ও ছবি থাকলে ছবি) দেখানো।</p>
-      <p>ব্যবহারের লগ শুধু এই কাজেই লাগে — <b>কোন টুল কতটা ব্যবহার হচ্ছে</b> বুঝে সাইটটা আরও ভালো করা।</p>
+      <p>তোমার তথ্য আলাদা আলাদা কাজে লাগে — প্রতিটা ব্যবহার নিচে লেখা আছে:</p>
+      <p>• <b>লগইন / অ্যাকাউন্ট:</b> ইমেইল আর পাসওয়ার্ড মিলিয়ে দেখা, লগইনের পর তোমার নাম (ও ছবি থাকলে ছবি) দেখানো, আর লগইন ইতিহাস রাখা।<br />• <b>CV ম্যাচিং:</b> তোমার CV দেখে মিলে এমন জব খুঁজে দেওয়া।<br />• <b>অ্যানালিটিক্স / ব্যবহারের লগ:</b> কোন টুল কতটা ব্যবহার হচ্ছে বুঝে সাইটটা আরও ভালো করা।<br />• <b>ডাউনলোড:</b> কোন ফাইল (রেজাল্ট PDF, CV, রুটিন) ডাউনলোড হলো তার হিসাব রাখা।<br />• <b>রেজাল্ট চেক:</b> রেজাল্ট চেকার ব্যবহারের হিসাব রাখা — রোল নম্বর ছাড়া।<br />• <b>বুকমার্ক:</b> তোমার সেভ করা আইটেমের তালিকা রাখা।<br />• <b>পরীক্ষা:</b> MCQ পরীক্ষা শুরু ও জমা দেওয়ার হিসাব রাখা।</p>
       <p>এর বাইরে <b>আর কোনো কাজে ব্যবহার করা হয় না</b> — কোনো বিজ্ঞাপন, মার্কেটিং বা অন্য কোনো উদ্দেশ্যে না। আর তোমার তথ্য <b>কারো সাথে শেয়ার করা হয় না</b>।</p>
     </div>
   </section>
@@ -2512,8 +2529,8 @@ body>.sitefoot{margin-top:56px}
     <h3>CV Maker-এর তথ্য</h3>
     <div class="about-card">
       <p>CV Maker-এর ফর্মে তুমি যা লিখো — <b>নাম, ফোন নম্বর, ঠিকানা, ইমেইল, শিক্ষা, স্কিল আর অভিজ্ঞতা</b> — সেগুলো শুধু তোমার ব্রাউজারেই থাকে। <b>ফর্ম ভরার সময় কিছুই পাঠানো হয় না।</b></p>
-      <p>শুধু তুমি নিজে যখন <b>“এই CV দিয়ে জব খুঁজো”</b> বাটনে ক্লিক করো, তখনই তোমার CV-টা পাঠানো হয়:</p>
-      <p>• AutoJukti-র নিজের <b>সিস্টেমে</b> — যেটা তোমার CV দেখে মিলে এমন জব খুঁজে দেয়<br />• জব মেলানোর জন্য <b>“CV Answers - AutoJukti”</b> নামের Google Sheet-এ জমা হয়<br />• আমাদের নিজের <b>সুরক্ষিত ডাটাবেসেও</b> একটা কপি জমা হয় (নাম, ফোন, ইমেইল, শিক্ষা, স্কিল আর ক্যাটাগরি)</p>
+      <p>শুধু তুমি নিজে যখন <b>“এই CV দিয়ে জব খোঁজো”</b> বাটনে ক্লিক করো, তখনই তোমার CV-টা পাঠানো হয়:</p>
+      <p>• AutoJukti-র নিজের <b>সিস্টেমে</b> — যেটা তোমার CV দেখে মিলে এমন জব খুঁজে দেয়<br />• আমাদের নিজের <b>সুরক্ষিত ডাটাবেসেও</b> একটা কপি জমা হয় (নাম, ফোন, ইমেইল, শিক্ষা, স্কিল আর ক্যাটাগরি)</p>
       <p>এই তথ্য <b>শুধু তোমার জন্য জব খুঁজে দিতেই</b> ব্যবহার হয় — <b>বিক্রি করা হয় না, আর কারো সাথে শেয়ারও করা হয় না।</b></p>
       <p>CV-র তথ্য আমাদের সিস্টেমে <b>ততদিনই থাকে, যতদিন তুমি মুছে ফেলতে না বলো</b>। মুছে ফেলতে চাইলে নিচের ইমেইলে জানালেই মুছে দেওয়া হবে। ব্যবহারের লগও একইভাবে মুছে ফেলতে চাইলে একই ইমেইলে জানালেই হবে।</p>
     </div>
@@ -2539,7 +2556,7 @@ body>.sitefoot{margin-top:56px}
     <div class="jtitle">চাকরি<br><span class="en">Jobs</span></div>
     <p class="lede">জব সম্পর্কে সবকিছু এই পেজে — এই মাসের যাচাই করা সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি, শুধু অফিসিয়াল নোটিশ থেকে নেওয়া। আর এই পেজের নিচেই আছে দেশি ও বিদেশি রিমোট জব; প্রতিটা কার্ডের নিচে ধাপে ধাপে লেখা আছে কীভাবে আবেদন করবে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এই পেজ থেকে অটো সরে যায়। স্কলারশিপ এখন Education পেজে।</p>
     <div class="meta-row">
-      <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (সকাল, ঢাকা)</span>
+      <span class="stamp">🗓️ শেষ যাচাই: <b data-last-verified>৮ ডিসেম্বর ২০২৬</b> (সকাল, ঢাকা)</span>
       <span class="stamp">🔄 এই পেজ <b>প্রতি মাসে একবার</b> হালনাগাদ হয় — নতুন মাসের সব বিজ্ঞপ্তি এখানে যোগ হয়</span>
       <span class="stamp">⏳ ডেডলাইন শেষ হলে কার্ড <b>অটো মুছে যায়</b></span>
     </div>
@@ -2643,7 +2660,7 @@ body>.sitefoot{margin-top:56px}
 
   <div class="jfoot">
     <div class="honest">✅ সব তথ্য অফিসিয়াল নোটিশ থেকে নেওয়া — নিজের থেকে কিছু বানানো হয়নি। আবেদনের আগে অফিসিয়াল লিংকে গিয়ে নোটিশটা আরেকবার মিলিয়ে নিও।</div>
-    <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (সকাল, Asia/Dhaka) · এই পেজ প্রতি মাসে একবার হালনাগাদ হয় · ডেডলাইন পেরিয়ে যাওয়া বিজ্ঞপ্তি পেজ খোলার সময় অটো সরে যায়।</p>
+    <p>শেষ যাচাই: <span data-last-verified>৮ ডিসেম্বর ২০২৬</span> (সকাল, Asia/Dhaka) · এই পেজ প্রতি মাসে একবার হালনাগাদ হয় · ডেডলাইন পেরিয়ে যাওয়া বিজ্ঞপ্তি পেজ খোলার সময় অটো সরে যায়।</p>
   </div>
 
   <!-- ============ REMOTE JOBS (Jobs-এর ভিতরে) ============ -->
@@ -2653,7 +2670,7 @@ body>.sitefoot{margin-top:56px}
     <div class="jtitle">রিমোট জব<br><span class="en">Remote Jobs</span></div>
     <p class="lede">দেশি ও বিদেশি কোম্পানির যাচাই করা রিমোট জব — সব পাসের (SSC / HSC / Honours) ছাত্র ও ফ্রেশারদের জন্য। নিচের প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ খোলা আছে কিনা মূল পেজে গিয়ে যাচাই করা হয়েছে। ডেডলাইন পেরিয়ে গেলেই কার্ডটা এখান থেকে অটো সরে যায়।</p>
     <div class="meta-row">
-      <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (ঢাকা)</span>
+      <span class="stamp">🗓️ শেষ যাচাই: <b data-last-verified>৮ ডিসেম্বর ২০২৬</b> (ঢাকা)</span>
       <span class="stamp">⏳ ডেডলাইন শেষ হলে কার্ড <b>অটো মুছে যায়</b></span>
     </div>
   </div>
@@ -2686,9 +2703,9 @@ body>.sitefoot{margin-top:56px}
       </div>
   </section>
 
-  <!-- ============ আরও REMOTE JOB খুঁজো ============ -->
+  <!-- ============ আরও REMOTE JOB খোঁজো ============ -->
   <section data-rkind="all">
-    <div class="sec-head"><h2>🔎 আরও রিমোট জব খুঁজো</h2></div>
+    <div class="sec-head"><h2>🔎 আরও রিমোট জব খোঁজো</h2></div>
     <div class="src-grid">
       <a class="src-card" href="https://remotive.com/remote-jobs/l-bangladesh" target="_blank" rel="noopener"><div class="sname">Remotive — Bangladesh Remote Jobs</div><div class="surl">remotive.com · Bangladesh-এর জন্য ২২টি job তালিকাভুক্ত</div></a>
       <a class="src-card" href="https://openjob.tech/remote-ai-jobs-bangladesh/" target="_blank" rel="noopener"><div class="sname">OpenJob — Bangladesh-এর জন্য Remote AI Jobs</div><div class="surl">openjob.tech · ২৫৯টি open role, প্রতিদিন check করা হয়</div></a>
@@ -2701,7 +2718,7 @@ body>.sitefoot{margin-top:56px}
 
   <div class="jfoot">
     <div class="honest">✅ প্রতিটা job ৬ ডিসেম্বর ২০২৬-এ মূল পেজে খুলে যাচাই করা হয়েছে — কোনো job, বেতন বা ডেডলাইন নিজে থেকে বানানো হয়নি। আবেদনের আগে মূল পেজে গিয়ে বিস্তারিত আরেকবার মিলিয়ে নিও।</div>
-    <p>শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ (Asia/Dhaka) · ডেডলাইন পেরিয়ে যাওয়া job পেজ খোলার সময় অটো সরে যায় · যেসব job-এ ডেডলাইন দেওয়া হয়নি, সেগুলোতে "ডেডলাইন নেই" লেখা আছে।</p>
+    <p>শেষ যাচাই: <span data-last-verified>৮ ডিসেম্বর ২০২৬</span> (Asia/Dhaka) · ডেডলাইন পেরিয়ে যাওয়া job পেজ খোলার সময় অটো সরে যায় · যেসব job-এ ডেডলাইন দেওয়া হয়নি, সেগুলোতে "ডেডলাইন নেই" লেখা আছে।</p>
   </div>
 </section>
 </main>
@@ -2714,7 +2731,7 @@ body>.sitefoot{margin-top:56px}
     <div class="jtitle">Education<br><span class="en">শিক্ষা সংক্রান্ত সবকিছু</span></div>
     <p class="lede">স্কলারশিপ, CGPA হিসাব, ফলাফল, ভর্তি তথ্য, পাঠ্যবই, ক্লাস রুটিন আর ফ্রি কোর্স — শিক্ষা নিয়ে যা যা লাগে, সব এখন এই এক পেজে। নিচে চলমান স্কলারশিপের বিজ্ঞপ্তি, তার নিচে বিদেশি স্কলারশিপ আর শিক্ষার সব টুল।</p>
     <div class="meta-row">
-      <span class="stamp">🗓️ শেষ যাচাই: <b>৬ ডিসেম্বর ২০২৬</b> (সকাল, ঢাকা)</span>
+      <span class="stamp">🗓️ শেষ যাচাই: <b data-last-verified>৮ ডিসেম্বর ২০২৬</b> (সকাল, ঢাকা)</span>
       <span class="stamp">⏳ ডেডলাইন শেষ হলে স্কলারশিপ কার্ড <b>অটো মুছে যায়</b></span>
     </div>
   </div>
@@ -2941,7 +2958,7 @@ body>.sitefoot{margin-top:56px}
     <div class="adm-tools">
       <div class="adm-search">
         <span aria-hidden="true">🔍</span>
-        <input id="admSearch" type="search" placeholder="বিশ্ববিদ্যালয়ের নাম লিখে খুঁজো — যেমন: বুয়েট, ঢাকা, মেডিকেল…" aria-label="বিশ্ববিদ্যালয় খুঁজো" />
+        <input id="admSearch" type="search" placeholder="বিশ্ববিদ্যালয়ের নাম লিখে খোঁজো — যেমন: বুয়েট, ঢাকা, মেডিকেল…" aria-label="বিশ্ববিদ্যালয় খোঁজো" />
       </div>
       <div class="adm-chips" role="group" aria-label="ক্যাটাগরি ফিল্টার">
         <button type="button" data-afilter="all" aria-pressed="true">সবগুলো</button>
@@ -2954,7 +2971,7 @@ body>.sitefoot{margin-top:56px}
     <div class="adm-grid" id="admGrid">
       </div>
     <div class="adm-empty" id="admEmpty" hidden>কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি — অন্য নামে খুঁজে দেখো, অথবা “সবগুলো” ফিল্টার চাপো।</div>
-    <p class="adm-note">তারিখ অফিসিয়াল সার্কুলার অনুযায়ী — পরিবর্তন হলে বিশ্ববিদ্যালয়ের নিজের সাইটই চূড়ান্ত।<br />শেষ যাচাই: ৬ ডিসেম্বর ২০২৬ · ২০২৬–২৭ শিক্ষাবর্ষ</p>
+    <p class="adm-note">তারিখ অফিসিয়াল সার্কুলার অনুযায়ী — পরিবর্তন হলে বিশ্ববিদ্যালয়ের নিজের সাইটই চূড়ান্ত।<br />শেষ যাচাই: <span data-last-verified>৮ ডিসেম্বর ২০২৬</span> · ২০২৬–২৭ শিক্ষাবর্ষ</p>
   </section>
 </main>
 
@@ -3244,7 +3261,7 @@ var HASH_ALIAS = { 'cgpa-calculator':'calc', 'cv-maker':'cv', 'scholarships':'ed
 var VIEW_SEO = {
   home:      { t:'Student Tools — CGPA Calculator, CV Maker, Jobs, Education', d:'বাংলাদেশি শিক্ষার্থীদের জন্য CGPA ক্যালকুলেটর, CV Maker, চাকরির বিজ্ঞপ্তি, স্কলারশিপ, ভর্তি তথ্য, ক্লাস রুটিন, ফ্রি কোর্স আর NCTB বই — সব এক জায়গায়।' },
   calc:      { t:'CGPA ক্যালকুলেটর — ডিপ্লোমা, SSC, HSC | Student Tools', d:'Diploma (BTEB), BSc, SSC ও HSC-র CGPA/GPA হিসাব করো — Diploma-তে Probidhan 2016 ও Regulation 2022, দুই নিয়মেই; নম্বর বা গ্রেড বসালেই সাথে সাথে রেজাল্ট।' },
-  cv:        { t:'CV Maker — ফ্রি সিভি বানাও | Student Tools', d:'ফর্মে তথ্য বসালেই লাইভ প্রিভিউসহ ফ্রি CV — ডাউনলোড করে “এই CV দিয়ে জব খুঁজো” বাটনে তোমার CV অনুযায়ী জব সাজেশনও পাবে।' },
+  cv:        { t:'CV Maker — ফ্রি সিভি বানাও | Student Tools', d:'ফর্মে তথ্য বসালেই লাইভ প্রিভিউসহ ফ্রি CV — ডাউনলোড করে “এই CV দিয়ে জব খোঁজো” বাটনে তোমার CV অনুযায়ী জব সাজেশনও পাবে।' },
   jobs:      { t:'চাকরির বিজ্ঞপ্তি ও রিমোট জব | Student Tools', d:'সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি আর দেশি-বিদেশি রিমোট জব — প্রতিটা কার্ডে ডেডলাইন, কর্মস্থল, বেতন আর ধাপে ধাপে আবেদনের নিয়ম। ডেডলাইন শেষ হলে কার্ড অটো সরে যায়।' },
   education: { t:'স্কলারশিপ — দেশি ও বিদেশি | Student Tools', d:'দেশি উপবৃত্তি ও বিদেশি স্কলারশিপের অফিসিয়াল লিংক আর ডেডলাইন — PMEAT উপবৃত্তি, Chevening, MEXT, DAAD, Erasmus Mundus-সহ।' },
   admission: { t:'ভর্তি তথ্য | Student Tools', d:'সব বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার তারিখ এক পেজে — কাছের পরীক্ষা সবার আগে, লাইভ কাউন্টডাউন আর প্রতিটা বিশ্ববিদ্যালয়ের অফিসিয়াল সাইটের লিংকসহ।' },
@@ -3552,7 +3569,7 @@ function loadBtebCurriculums(){
   }).catch(function(){ /* baked-in list stays */ });
 }
 function btebRenderResult(item, curriculumId){
-  if(window.ST_track) window.ST_track('result_check', { type: 'diploma', roll: item && item.roll != null ? String(item.roll) : '' });
+  if(window.ST_track) window.ST_track('result_check', { type: 'diploma' });
   var html = '<div class="res-out">';
   var inst = (item && item.institute && typeof item.institute==='object') ? item.institute : {};
   var instName = inst.name || '';
@@ -4036,7 +4053,7 @@ function nuIsHeaderRow(row){
   return numeric === 0;
 }
 function renderNuResult(table, roll){
-  if(window.ST_track) window.ST_track('result_check', { type: 'nu', roll: roll != null ? String(roll) : '' });
+  if(window.ST_track) window.ST_track('result_check', { type: 'nu' });
   var html = '<div class="res-out"><div class="nu-table-wrap"><table class="gen-table">';
   table.forEach(function(row, i){
     if(!Array.isArray(row)) return;
@@ -4539,7 +4556,7 @@ calcDiploma(); calcBsc();
     var matchedSkills = found._matched || [];
 
     if(!found.length){
-      list.innerHTML = '<div class="jobs-empty">এখনো কোনো সাজেশন নেই।<br />আগের পেজে ফিরে গিয়ে অন্তত ২–৩টা স্কিল যোগ করো আর পছন্দের চাকরির ক্যাটাগরি বেছে নাও, তারপর এখানে এসে “এই CV দিয়ে জব খুঁজো” বাটনে ক্লিক করো।</div>';
+      list.innerHTML = '<div class="jobs-empty">এখনো কোনো সাজেশন নেই।<br />আগের পেজে ফিরে গিয়ে অন্তত ২–৩টা স্কিল যোগ করো আর পছন্দের চাকরির ক্যাটাগরি বেছে নাও, তারপর এখানে এসে “এই CV দিয়ে জব খোঁজো” বাটনে ক্লিক করো।</div>';
       return;
     }
     var why = matchedSkills.length
@@ -4670,7 +4687,7 @@ calcDiploma(); calcBsc();
       setStatus("err", "পাঠানো যায়নি। একটু পরে আবার চেষ্টা করো।");
     }).finally(function(){
       btn.disabled = false;
-      btn.textContent = "এই CV দিয়ে জব খুঁজো";
+      btn.textContent = "এই CV দিয়ে জব খোঁজো";
     });
   });
 
@@ -4785,6 +4802,7 @@ calcDiploma(); calcBsc();
 
 <script type="application/json" id="site-data">
 {
+ "last_verified": "2026-12-08",
  "jobs": [
   {
    "deadline": "2026-12-13T23:59:59+06:00",
@@ -6831,6 +6849,44 @@ calcDiploma(); calcBsc();
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function escA(s){ return esc(s).replace(/"/g,"&quot;"); }
 
+  /* "শেষ যাচাই" — one source: site_meta.last_verified (Supabase), with
+     data.json / embedded last_verified as the fallback. Renders the ISO
+     date in Bangla (e.g. 2026-12-08 -> ৮ ডিসেম্বর ২০২৬). */
+  var BN_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var BN_DIG = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function bnNum(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_DIG[+d]; }); }
+  function bnDate(iso){
+    if(!iso) return '';
+    var p = String(iso).slice(0, 10).split('-');
+    if(p.length !== 3) return '';
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if(!y || !m || !d || m < 1 || m > 12) return '';
+    return bnNum(d) + ' ' + BN_MONTHS[m - 1] + ' ' + bnNum(y);
+  }
+  function applyLastVerified(iso){
+    var s = bnDate(iso);
+    if(!s) return;
+    document.querySelectorAll('[data-last-verified]').forEach(function(el){ el.textContent = s; });
+  }
+  function loadSiteMeta(){
+    try {
+      if(window.supabase && window.supabase.createClient){
+        var sbMeta = window.supabase.createClient('https://lpmulscoglychlyyhyal.supabase.co', 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS');
+        sbMeta.from('site_meta').select('value').eq('key', 'last_verified').maybeSingle()
+          .then(function(res){ if(res && !res.error && res.data && res.data.value) applyLastVerified(res.data.value); }, function(){});
+      }
+    } catch(e){}
+  }
+  /* Compare only the 8 content keys — last_verified is metadata, not content. */
+  function sameContent(a, b){
+    if(!a || !b) return false;
+    var keys = ['jobs','remoteDeshi','remoteBideshi','scholarships','foreignScholarships','admission','courses','books'];
+    for(var i = 0; i < keys.length; i++){
+      if(JSON.stringify(a[keys[i]] || null) !== JSON.stringify(b[keys[i]] || null)) return false;
+    }
+    return true;
+  }
+
   function bmBtn(b){
     if(!b) return "";
     return '<button type="button" class="bm-btn" data-bm-id="' + escA(b.id) + '" data-bm-title="' + escA(b.title) + '" data-bm-meta="' + escA(b.meta) + '" data-bm-url="' + escA(b.url) + '">🔖 সেভ করো</button>';
@@ -6922,6 +6978,7 @@ calcDiploma(); calcBsc();
   var embedded = null;
   try { embedded = JSON.parse(document.getElementById('site-data').textContent); } catch(e){ embedded = null; }
   if(embedded) renderAll(embedded);
+  if(embedded && embedded.last_verified) applyLastVerified(embedded.last_verified);
 
   function refreshCards(){
     if(window.__jobsPass) window.__jobsPass();
@@ -6930,6 +6987,7 @@ calcDiploma(); calcBsc();
     if(window.__dataRefresh) window.__dataRefresh();
     if(window.addReportLinks) window.addReportLinks();
     if(window.buildJobPostings) window.buildJobPostings();
+    if(window.refreshHomeStats) window.refreshHomeStats();
   }
   function loadFromDataJson(){
     if(!window.fetch) return;
@@ -6938,10 +6996,11 @@ calcDiploma(); calcBsc();
       return r.json();
     }).then(function(d){
       if(!d || typeof d !== 'object') return;
-      if(!embedded || JSON.stringify(d) !== JSON.stringify(embedded)){
+      if(!embedded || !sameContent(d, embedded)){
         renderAll(d);
         refreshCards();
       }
+      if(d.last_verified) applyLastVerified(d.last_verified);
     }).catch(function(){ /* embedded copy already rendered — page keeps working */ });
   }
   /* Content source of truth is now Supabase content_items. This loader
@@ -6965,7 +7024,7 @@ calcDiploma(); calcBsc();
             });
             if(d.jobs && d.admission && d.books){
               contentLoaded = true;
-              if(!embedded || JSON.stringify(d) !== JSON.stringify(embedded)){
+              if(!embedded || !sameContent(d, embedded)){
                 renderAll(d);
                 refreshCards();
               }
@@ -6978,6 +7037,7 @@ calcDiploma(); calcBsc();
       loadFromDataJson();
     }
   } catch(e){ loadFromDataJson(); }
+  loadSiteMeta();
 })();
 </script>
 
@@ -7171,7 +7231,7 @@ calcDiploma(); calcBsc();
       if(wrap && !wrap.querySelector('.empty-note')){
         var note = document.createElement('div');
         note.className = 'empty-note';
-        note.textContent = 'এই মুহূর্তে চলমান কোনো রিমোট job নেই — আগেরগুলোর ডেডলাইন শেষ হয়ে যাওয়ায় সেগুলো অটো সরে গেছে। নিচের "আরও রিমোট জব খুঁজো" সোর্সগুলোতে নতুন job দেখে নাও।';
+        note.textContent = 'এই মুহূর্তে চলমান কোনো রিমোট job নেই — আগেরগুলোর ডেডলাইন শেষ হয়ে যাওয়ায় সেগুলো অটো সরে গেছে। নিচের "আরও রিমোট জব খোঁজো" সোর্সগুলোতে নতুন job দেখে নাও।';
         wrap.appendChild(note);
       }
     }
@@ -7272,13 +7332,13 @@ calcDiploma(); calcBsc();
   ];
 
   function googleLink(q){
-    return '<a class="gsearch" href="https://www.google.com/search?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">🔍 Google-এ খুঁজো: ' + q + '</a>';
+    return '<a class="gsearch" href="https://www.google.com/search?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">🔍 Google-এ খোঁজো: ' + q + '</a>';
   }
   function moreBtn(key, label){
     return '<br /><button type="button" class="msg-btn" data-more="' + key + '">' + label + '</button>';
   }
   var DETAILS = {
-    cvSteps: '<p>ঠিক আছে, ধাপে ধাপে বলছি — চ্যাট ছেড়ে কোথাও যেতে হবে না, শুধু উপরের মেনুটা ব্যবহার করবে:</p><ul><li><b>ধাপ ১:</b> এই চ্যাটটা বন্ধ করে উপরের মেনু থেকে <b>CV Maker</b> চাপো।</li><li><b>ধাপ ২:</b> টেমপ্লেট (Classic / Modern / Minimal) আর রঙ বেছে নাও, তারপর নাম, ইমেইল, ফোন, ঠিকানা বসাও।</li><li><b>ধাপ ৩:</b> অভিজ্ঞতা, শিক্ষা আর স্কিল যোগ করো — স্কিল একটা করে লিখে Enter চাপো।</li><li><b>ধাপ ৪:</b> নিচের সবুজ <b>“CV ডাউনলোড করো”</b> বাটনে চাপলেই CV ফাইলটা ডাউনলোড হবে।</li><li><b>ধাপ ৫:</b> ডাউনলোডের পরের পেজে <b>“এই CV দিয়ে জব খুঁজো”</b> চাপলে তোমার স্কিল অনুযায়ী জব সাজেশন পাবে।</li></ul>',
+    cvSteps: '<p>ঠিক আছে, ধাপে ধাপে বলছি — চ্যাট ছেড়ে কোথাও যেতে হবে না, শুধু উপরের মেনুটা ব্যবহার করবে:</p><ul><li><b>ধাপ ১:</b> এই চ্যাটটা বন্ধ করে উপরের মেনু থেকে <b>CV Maker</b> চাপো।</li><li><b>ধাপ ২:</b> টেমপ্লেট (Classic / Modern / Minimal) আর রঙ বেছে নাও, তারপর নাম, ইমেইল, ফোন, ঠিকানা বসাও।</li><li><b>ধাপ ৩:</b> অভিজ্ঞতা, শিক্ষা আর স্কিল যোগ করো — স্কিল একটা করে লিখে Enter চাপো।</li><li><b>ধাপ ৪:</b> নিচের সবুজ <b>“CV ডাউনলোড করো”</b> বাটনে চাপলেই CV ফাইলটা ডাউনলোড হবে।</li><li><b>ধাপ ৫:</b> ডাউনলোডের পরের পেজে <b>“এই CV দিয়ে জব খোঁজো”</b> চাপলে তোমার স্কিল অনুযায়ী জব সাজেশন পাবে।</li></ul>',
     calcHelp: '<p>Calculator-এ মোট ৪টা হিসাব আছে (উপরের মেনু → <b>CGPA Calculator</b>):</p><ul><li><b>Diploma (BTEB, 4.00):</b> সেমিস্টার ওয়েটেজ নিয়মে — Regulation 2022 (ওজন 5/5/10/10/20/20/20/10) আর Probidhan 2016 (5/5/5/10/15/20/25/15), দুইটাই আছে।</li><li><b>BSc (UGC, 4.00):</b> কোর্সের ক্রেডিট আওয়ার দিয়ে — বেশি ক্রেডিটের কোর্সের গ্রেড বেশি গুরুত্ব পায়।</li><li><b>SSC ও HSC (বোর্ড, 5.00):</b> প্রতি সাবজেক্টের নম্বর বসালে গ্রেড পয়েন্ট অটো আসে; ঐচ্ছিক সাবজেক্টে 2.00-এর উপরের পয়েন্ট বোনাস যোগ হয়।</li></ul><p>সবগুলোতেই নম্বর বসানোর সাথে সাথে রেজাল্ট দেখায় — আলাদা করে হিসাবের বাটন চাপতে হয় না।</p>',
     jobList: '<p>এখন আবেদন চলছে এমন যাচাই করা বিজ্ঞপ্তি:</p><ul><li><b>বাংলাদেশ ব্যাংক — Assistant Director, ১৫০ পদ</b> · ডেডলাইন ২৭ ডিসেম্বর ২০২৬ · ফি ৳২০০ · <a href="https://erecruitment.bb.org.bd" target="_blank" rel="noopener">erecruitment.bb.org.bd</a></li><li><b>SICIP Officer (বাংলাদেশ ব্যাংক)</b> — চুক্তিভিত্তিক ১ পদ · আবেদন পৌঁছানোর শেষ তারিখ ১৩ ডিসেম্বর ২০২৬ · নোটিশ যাচাই: <a href="https://www.bb.org.bd" target="_blank" rel="noopener">bb.org.bd</a></li><li><b>PMEAT উপবৃত্তি</b> — ডেডলাইন ৮ ডিসেম্বর ২০২৬ · <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a></li></ul><p>BPSC-র সর্বশেষ নন-ক্যাডার বিজ্ঞপ্তি ৩০ নভেম্বর ২০২৬-এ বন্ধ হয়ে গেছে।</p>',
     scholarships: '<p>স্কলারশিপের খবর:</p><ul><li><b>দেশি:</b> PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬ — ডেডলাইন <b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯</b> · আবেদন: <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a></li><li><b>বিদেশি:</b> Chevening (UK), MEXT (জাপান), DAAD (জার্মানি), Erasmus Mundus (ইউরোপ), Australia Awards, Türkiye Burslari, CSC (চীন) — ডেডলাইন প্রতিবছর বদলায়।</li></ul><p>কোনো নির্দিষ্ট দেশেরটা চাইলে শুধু দেশের নাম লিখো — যেমন “জাপানের স্কলারশিপ”।</p>',
@@ -7308,7 +7368,7 @@ calcDiploma(); calcBsc();
       return '<p>বিদেশি স্কলারশিপের যাচাই করা তালিকা (বার্ষিক — ডেডলাইন প্রতি বছর বদলায়):</p>' + foreignList([0,1,2,3,4,5,6,7]) + '<br />' + googleLink('scholarship for Bangladeshi students 2026');
     }
     if(has('cv','সিভি','resume','রিজিউম','বায়োডাটা','biodata')){
-      return '<p>CV বানানো যাবে এই সাইটের <b>CV Maker</b> দিয়ে (উপরের মেনুতে আছে) — ফর্মে তথ্য বসালেই তিনটা টেমপ্লেটে সুন্দর CV তৈরি হয়, ডাউনলোডও করা যায়। ডাউনলোডের পর “এই CV দিয়ে জব খুঁজো” বাটনে ক্লিক করলে তোমার CV অনুযায়ী জব সাজেশনও পাবে।</p>' + moreBtn('cvSteps','ধাপে ধাপে বলো — কীভাবে CV বানাবো?');
+      return '<p>CV বানানো যাবে এই সাইটের <b>CV Maker</b> দিয়ে (উপরের মেনুতে আছে) — ফর্মে তথ্য বসালেই তিনটা টেমপ্লেটে সুন্দর CV তৈরি হয়, ডাউনলোডও করা যায়। ডাউনলোডের পর “এই CV দিয়ে জব খোঁজো” বাটনে ক্লিক করলে তোমার CV অনুযায়ী জব সাজেশনও পাবে।</p>' + moreBtn('cvSteps','ধাপে ধাপে বলো — কীভাবে CV বানাবো?');
     }
     if(has('cgpa','gpa','সিজিপিএ','জিপিএ','calculator','ক্যালকুলেটর','হিসাব','রেজাল্ট','result','grade','গ্রেড')){
       return '<p>CGPA/GPA হিসাবের জন্য <b>Calculator</b> আছে (উপরের মেনুতে) — Diploma (BTEB, Regulation 2022 ও Probidhan 2016), BSc (ক্রেডিট আওয়ার নিয়মে), SSC ও HSC (বোর্ড নিয়মে, ঐচ্ছিক বোনাসসহ)। নম্বর বসালেই সাথে সাথে রেজাল্ট।</p>' + moreBtn('calcHelp','কোনটায় কোন নিয়মে হিসাব হয় — বিস্তারিত বলো');
@@ -7327,7 +7387,7 @@ calcDiploma(); calcBsc();
         '<li><b>বাংলাদেশ ব্যাংক — Assistant Director, ১৫০ পদ</b> · ডেডলাইন ২৭ ডিসেম্বর ২০২৬ · আবেদন: erecruitment.bb.org.bd</li>' +
         '<li><b>SICIP Officer (বাংলাদেশ ব্যাংক)</b> — চুক্তিভিত্তিক ১ পদ · আবেদন পৌঁছানোর শেষ তারিখ ১৩ ডিসেম্বর ২০২৬</li>' +
         '<li>BPSC-র সর্বশেষ নন-ক্যাডার বিজ্ঞপ্তি ৩০ নভেম্বর বন্ধ হয়ে গেছে — পরেরটা এলে এখানেই পাবে।</li></ul>' +
-        '<p>আর CV বানানো থাকলে CV Maker থেকে “এই CV দিয়ে জব খুঁজো” দিলে তোমার স্কিল অনুযায়ী জব সাজেশন পাবে।</p>' + moreBtn('scholarships','স্কলারশিপের খবরও বলো') + '<br />' + googleLink('Bangladesh job circular December 2026');
+        '<p>আর CV বানানো থাকলে CV Maker থেকে “এই CV দিয়ে জব খোঁজো” দিলে তোমার স্কিল অনুযায়ী জব সাজেশন পাবে।</p>' + moreBtn('scholarships','স্কলারশিপের খবরও বলো') + '<br />' + googleLink('Bangladesh job circular December 2026');
     }
     if(has('admission','ভর্তি','ভর্তির','বিশ্ববিদ্যালয়ে ভর্তি','university admission','buet','বুয়েট','মেডিকেল ভর্তি','mbbs')){
       return '<p>ভর্তির তথ্য এই সাইটের <b>Admission</b> পেজে আছে (উপরের মেনুতে) — ১৯টি বিশ্ববিদ্যালয় ও গুচ্ছের ভর্তি পরীক্ষার তারিখ (তারিখ অনুযায়ী সাজানো, কাছেরটা আগে) আর প্রতিটার অফিসিয়াল সাইটে যাওয়ার বাটন।</p><p>মনে রেখো: GPA-র সঠিক শর্ত আর তারিখ প্রতি সার্কুলারে বদলায় — আবেদনের আগে অফিসিয়াল সার্কুলারটা মিলিয়ে নিও। একই পেজে চলমান ডেডলাইনগুলোর লাইভ কাউন্টডাউনও আছে, আর নিজের পরীক্ষার তারিখ বসিয়ে কাস্টম কাউন্টডাউনও বানানো যায়।</p>';
@@ -8055,10 +8115,16 @@ window.ST_reportActivity = function(type, detail){
    logins, logouts, bookmarks, CV submits, downloads, result checks —
    everything a visitor does. Fire-and-forget like ST_reportActivity:
    a failed write never blocks or breaks the action being tracked. */
+var __stLastSeen = {};
 window.ST_track = function(action, detail, who){
   var sb = window.sb;
   if(!sb) return;
   try {
+    /* spam throttle: ignore an identical action+detail within 5 seconds */
+    var __stKey = action + '|' + JSON.stringify(detail || {});
+    var __stNow = Date.now();
+    if(__stLastSeen[__stKey] && (__stNow - __stLastSeen[__stKey] < 5000)) return;
+    __stLastSeen[__stKey] = __stNow;
     sb.from('user_activity').insert({
       user_id: (who && who.uid) || window.ST_AUTH_UID || null,
       email: (who && who.email) || (window.ST_AUTH_USER && window.ST_AUTH_USER.email) || null,
@@ -8251,13 +8317,27 @@ window.ST_track = function(action, detail, who){
     setUser(null);
   });
 
-  /* ---- Sign-in log details: public IP + browser user-agent ----
-     After every successful sign-in, the visitor's public IP and
-     user-agent are written to the Supabase profiles / logins rows as
-     the sign-in log. The IP comes from api.ipify.org with a ~3s
-     timeout; if that lookup fails or times out, the log row is written
-     without an IP — a blocked IP service can never block a login.
-     The result is cached: one lookup per page view is enough. */
+  /* ---- Sign-in log details: public IP (hashed) + browser user-agent ----
+     After every successful sign-in, the visitor's public IP (hashed
+     with SHA-256 first — the raw IP is never stored) and user-agent
+     are written to the Supabase profiles / logins rows as the sign-in
+     log. The IP comes from api.ipify.org with a ~3s timeout; if that
+     lookup fails or times out, the log row is written without an IP —
+     a blocked IP service can never block a login. The result is
+     cached: one lookup per page view is enough. */
+  /* SHA-256 (hex) — the raw IP is hashed client-side before storage,
+     so the profiles/logins rows hold only a one-way hash. */
+  function sha256Hex(s){
+    try {
+      if(!s || !window.crypto || !crypto.subtle || !crypto.subtle.digest) return Promise.resolve('');
+      var data = new TextEncoder().encode(String(s));
+      return crypto.subtle.digest('SHA-256', data).then(function(buf){
+        var h = '', b = new Uint8Array(buf);
+        for(var i = 0; i < b.length; i++) h += ('0' + b[i].toString(16)).slice(-2);
+        return h;
+      });
+    } catch(e){ return Promise.resolve(''); }
+  }
   var clientIpPromise = null;
   function getClientIp(){
     if(clientIpPromise) return clientIpPromise;
@@ -8269,7 +8349,7 @@ window.ST_track = function(action, detail, who){
         .then(function(r){ return r.json(); })
         .then(function(d){
           clearTimeout(timer);
-          resolve(d && d.ip ? String(d.ip) : '');
+          sha256Hex(d && d.ip ? String(d.ip) : '').then(resolve, function(){ resolve(''); });
         })
         .catch(function(){ clearTimeout(timer); resolve(''); });
     });
@@ -8715,10 +8795,23 @@ if ('serviceWorker' in navigator) {
 </script>
 <div id="resultPrintArea" aria-hidden="true"></div>
 <script>
-/* "তথ্যে ভুল জানান" — every info card gets a small mailto report link naming the item */
+/* "তথ্যে ভুল জানান" — every info card gets a report button; clicking it
+   opens a small form, and the report goes to the Supabase error_reports
+   table (fire-and-forget: a failed write never blocks the user). The
+   modal + its styles live at the end of the body / in the stylesheet. */
 (function(){
+  var curType = '', curId = '', curTitle = '';
+  function secType(card){
+    var sec = card.closest ? card.closest('section') : null;
+    var id = sec ? sec.id : '';
+    if(id === 'sec-job') return 'job';
+    if(id === 'sec-remote-deshi') return 'remote-deshi';
+    if(id === 'sec-remote-bideshi') return 'remote-bideshi';
+    if(id === 'sec-scholarship') return 'scholarship';
+    return 'job';
+  }
   function addReportLinks(){
-    var sel = '#view-jobs article.card, #view-remote article.card, #view-education article.card, #view-admission .adm-card, #view-courses .course-card, #view-books .book-card';
+    var sel = '#view-jobs article.card, #view-remote article.card, #view-education article.card, #view-education .fcard, #view-admission .adm-card, #view-courses .course-card, #view-books .book-card';
     document.querySelectorAll(sel).forEach(function(card){
       if(card.querySelector('.report-err')) return;
       var title = '';
@@ -8730,13 +8823,72 @@ if ('serviceWorker' in navigator) {
         if(h) title = h.textContent.replace(/\s+/g,' ').trim();
       }
       if(!title) return;
-      var a = document.createElement('a');
-      a.className = 'report-err';
-      a.href = 'mailto:autojukti@gmail.com?subject=' + encodeURIComponent('তথ্যে ভুল: ' + title);
-      a.textContent = '✉️ তথ্যে ভুল জানান';
-      card.appendChild(a);
+      /* .fcard is an <a>, so its report control is a <span role="button">
+         (a <button> inside a link is invalid HTML); other cards get a button. */
+      var isF = card.classList.contains('fcard');
+      var el = document.createElement(isF ? 'span' : 'button');
+      el.className = 'report-err';
+      if(!isF) el.type = 'button';
+      else { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); }
+      var type = 'job';
+      if(isF) type = 'foreign-scholarship';
+      else if(card.classList.contains('adm-card')) type = 'admission';
+      else if(card.classList.contains('course-card')) type = 'course';
+      else if(card.classList.contains('book-card')) type = 'book';
+      else type = secType(card);
+      el.setAttribute('data-rt', type);
+      el.setAttribute('data-rid', (bm ? bm.getAttribute('data-bm-id') : '') || title);
+      el.setAttribute('data-rtitle', title);
+      el.textContent = '✉️ তথ্যে ভুল জানান';
+      card.appendChild(el);
     });
   }
+  function openErrModal(type, id, title){
+    curType = type; curId = id; curTitle = title;
+    var m = document.getElementById('errModal');
+    if(!m) return;
+    var it = document.getElementById('errModalItem');
+    if(it) it.textContent = 'আইটেম: ' + title;
+    var msg = document.getElementById('errMsg'); if(msg) msg.value = '';
+    var fix = document.getElementById('errFix'); if(fix) fix.value = '';
+    var note = document.getElementById('errNote'); if(note) note.textContent = '';
+    m.hidden = false;
+    if(msg) msg.focus();
+  }
+  function closeErrModal(){ var m = document.getElementById('errModal'); if(m) m.hidden = true; }
+  function submitErr(){
+    var msgEl = document.getElementById('errMsg');
+    var fixEl = document.getElementById('errFix');
+    var note = document.getElementById('errNote');
+    var msg = msgEl ? msgEl.value.trim() : '';
+    if(!msg){ if(note) note.textContent = 'কী ভুল আছে, সেটা একটু লিখো।'; return; }
+    var fix = fixEl ? fixEl.value.trim() : '';
+    if(window.sb){
+      try {
+        window.sb.from('error_reports').insert({ target_type: curType, target_id: curId, message: msg, correct_info: fix || null }, { returning: 'minimal' }).then(function(){}, function(){});
+      } catch(e){}
+    }
+    if(note) note.textContent = 'ধন্যবাদ! ভুলের তথ্যটা পাঠানো হয়েছে।';
+    setTimeout(closeErrModal, 1200);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.report-err') : null;
+    if(t){
+      e.preventDefault(); e.stopPropagation();
+      openErrModal(t.getAttribute('data-rt') || 'other', t.getAttribute('data-rid') || '', t.getAttribute('data-rtitle') || '');
+      return;
+    }
+    if(e.target && e.target.id === 'errModal') closeErrModal();
+    if(e.target && e.target.id === 'errSubmit') submitErr();
+    if(e.target && e.target.id === 'errModalClose') closeErrModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeErrModal();
+    if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('report-err') && e.target.tagName === 'SPAN'){
+      e.preventDefault();
+      openErrModal(e.target.getAttribute('data-rt') || 'other', e.target.getAttribute('data-rid') || '', e.target.getAttribute('data-rtitle') || '');
+    }
+  });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addReportLinks);
   else addReportLinks();
   window.addReportLinks = addReportLinks;
@@ -8826,5 +8978,93 @@ function buildJobPostings(){
 buildJobPostings();
 window.buildJobPostings = buildJobPostings;
 </script>
-</body>
+<!-- cookie consent (item 7) -->
+<div id="cookieBar" class="cookie-bar" hidden>
+  <p>এই সাইট কুকি ব্যবহার করে — লগইন ধরে রাখতে আর তোমার পছন্দ (যেমন সেভ করা তালিকা) মনে রাখতে। সাইটটি ব্যবহার করলে তুমি এতে সম্মত হচ্ছো।</p>
+  <button type="button" id="cookieAccept">ঠিক আছে</button>
+</div>
+
+<!-- "তথ্যে ভুল জানান" form (item 12) -->
+<div id="errModal" class="err-modal" hidden>
+  <div class="err-modal-card" role="dialog" aria-modal="true" aria-labelledby="errModalTitle">
+    <button type="button" class="err-modal-close" id="errModalClose" aria-label="বন্ধ করো">✕</button>
+    <h3 id="errModalTitle">তথ্যে ভুল জানান</h3>
+    <p class="err-modal-item" id="errModalItem"></p>
+    <label for="errMsg">কী ভুল আছে?</label>
+    <textarea id="errMsg" rows="3" placeholder="যেমন: ডেডলাইন বদলে গেছে, লিংক খুলছে না…"></textarea>
+    <label for="errFix">সঠিক তথ্য (যদি জানো)</label>
+    <input id="errFix" type="text" placeholder="সঠিক তথ্যটা লিখো (ঐচ্ছিক)">
+    <button type="button" class="btn" id="errSubmit">পাঠাও</button>
+    <p class="err-modal-note" id="errNote"></p>
+  </div>
+</div>
+
+<script>
+/* ================= TICKER DEADLINES + CONSENT + HOME STATS =================
+   Ticker (item 1): deadline items carry data-tick-deadline (ISO) +
+   data-tick-base; a live countdown is shown and expired items are
+   removed (with their separator). Consent (item 7): one small Bangla
+   banner, remembered in localStorage. Home stats (item 13): counted
+   from the live cards, not hardcoded. */
+(function(){
+  "use strict";
+  var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+  var BN_M = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  function bnDate(iso){
+    var p = String(iso).slice(0, 10).split('-');
+    if(p.length !== 3) return '';
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if(!y || !m || !d || m < 1 || m > 12) return '';
+    return toBn(d) + ' ' + BN_M[m - 1] + ' ' + toBn(y);
+  }
+  function tickTicker(){
+    var now = new Date();
+    document.querySelectorAll('[data-tick-deadline]').forEach(function(el){
+      var dl = new Date(el.getAttribute('data-tick-deadline'));
+      if(isNaN(dl.getTime())) return;
+      if(dl.getTime() <= now.getTime()){
+        var sep = el.nextElementSibling;
+        if(sep && sep.classList && sep.classList.contains('tick-sep')) sep.remove();
+        el.remove();
+        return;
+      }
+      var days = Math.ceil((dl.getTime() - now.getTime()) / 86400000);
+      var base = el.getAttribute('data-tick-base') || '';
+      el.textContent = base + ' — ডেডলাইন ' + bnDate(el.getAttribute('data-tick-deadline')) + ', আবেদন চলছে — আর ' + toBn(days) + ' দিন বাকি';
+    });
+  }
+  tickTicker();
+  setInterval(tickTicker, 60000);
+
+  /* cookie consent */
+  try {
+    if(!localStorage.getItem('st_cookie_ok')){
+      var bar = document.getElementById('cookieBar');
+      if(bar) bar.hidden = false;
+    }
+    var ok = document.getElementById('cookieAccept');
+    if(ok) ok.addEventListener('click', function(){
+      try { localStorage.setItem('st_cookie_ok', '1'); } catch(e){}
+      var bar2 = document.getElementById('cookieBar');
+      if(bar2) bar2.hidden = true;
+    });
+  } catch(e){}
+
+  /* home stats from live cards */
+  window.refreshHomeStats = function(){
+    function setNum(id, n){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.setAttribute('data-count', String(n));
+      el.textContent = toBn(n);
+    }
+    setNum('homeStatJobs', document.querySelectorAll('#sec-job .card[data-deadline]').length);
+    setNum('homeStatAdm', document.querySelectorAll('#view-admission .adm-card').length);
+    setNum('homeStatBooks', document.querySelectorAll('#booksSscSec .book-card').length);
+  };
+  window.refreshHomeStats();
+})();
+</script>
+</body></body>
 </html>
