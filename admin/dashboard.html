@@ -81,6 +81,7 @@ var OWNER = 'autojukti@gmail.com';
 var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 var box = document.getElementById('box');
 var allActivity = [];
+var currentTab = 'all';
 
 function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -206,6 +207,7 @@ function activityRows(list){
   }).join('');
 }
 function filterActivity(tab){
+  currentTab = tab;
   document.querySelectorAll('#actTabs .tab').forEach(function(t){ t.classList.toggle('on', t.dataset.tab === tab); });
   var list = allActivity.filter(function(r){
     if (tab === 'login') return r.action === 'login' || r.action === 'logout';
@@ -327,7 +329,8 @@ async function load(isRefresh){
       + contentByCat.map(function(it){ return '<span class="chip">' + esc(it[0]) + ': <b>' + bn(it[1]) + '</b></span>'; }).join('') + '</div>';
   }
   box.innerHTML = h;
-  document.getElementById('updated').textContent = 'আপডেট: ' + new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+  filterActivity(currentTab);
+  document.getElementById('updated').textContent = 'আপডেট: ' + new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) + ' · অটো আপডেট ৬০ সেকেন্ড পর পর';
   document.getElementById('foot').textContent = (lastVerified ? 'শেষ যাচাই: ' + lastVerified + '  ·  ' : '') + 'তথ্য: Supabase ডাটাবেস থেকে সরাসরি · শুধু Emon দেখতে পারে';
 }
 
@@ -341,7 +344,10 @@ sb.auth.getSession().then(function(res){
     return;
   }
   load(false);
+  window.__dashLoggedIn = true;
 });
+// ডাটা অটো আপডেট: ৬০ সেকেন্ড পর পর, শুধু ট্যাব খোলা থাকলে আর লগইন থাকলে
+setInterval(function(){ if (!document.hidden && window.__dashLoggedIn) load(true); }, 60000);
 </script>
 </body>
 </html>
