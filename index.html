@@ -3043,7 +3043,7 @@ body>.sitefoot{margin-top:56px}
           </select>
         </div>
         <div style="display:flex;align-items:flex-end">
-          <button type="button" class="feat-btn" id="eligBtn" style="width:100%">যোগ্যতা দেখো</button>
+          <button type="button" class="feat-btn" id="admEligBtn" style="width:100%">যোগ্যতা দেখো</button>
         </div>
       </div>
     </div>
@@ -7232,7 +7232,7 @@ if ('serviceWorker' in navigator) {
     });
     out.innerHTML = html;
   }
-  var btn = document.getElementById('eligBtn');
+  var btn = document.getElementById('admEligBtn');
   if(btn) btn.addEventListener('click', checkElig);
 })();
 </script>
