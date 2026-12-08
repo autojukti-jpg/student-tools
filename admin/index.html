@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাডমিন — Pending বিজ্ঞপ্তি | Student Tools</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; background: #0b1e3a; color: #1a2b4a; min-height: 100vh; }
+  header { background: #0b1e3a; color: #fff; padding: 18px 20px; border-bottom: 3px solid #d4a017; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: #c9d6ea; font-size: 14px; }
+  header a { color: #ffd75e; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  .status { background: #fff; border-radius: 12px; padding: 18px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .card .src { font-size: 13px; color: #5a6b85; margin-bottom: 10px; }
+  .card label { display: block; font-size: 13px; font-weight: 700; color: #33475f; margin: 10px 0 4px; }
+  .card input, .card select { width: 100%; padding: 10px 12px; font-size: 15px; border: 1.5px solid #c4d0e2; border-radius: 8px; font-family: inherit; }
+  .card input:focus, .card select:focus { outline: none; border-color: #238bff; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .btns { display: flex; gap: 10px; margin-top: 14px; }
+  button { flex: 1; padding: 12px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; cursor: pointer; font-family: inherit; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .approve { background: #16a34a; color: #fff; }
+  .reject { background: #fff; color: #dc2626; border: 2px solid #dc2626; }
+  .google { background: #fff; color: #1a2b4a; border: 2px solid #c4d0e2; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #16a34a; color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,.35); display: none; z-index: 10; }
+  .toast.err { background: #dc2626; }
+  .empty { text-align: center; color: #c9d6ea; padding: 40px 0; font-size: 18px; }
+  .count { color: #ffd75e; font-weight: 700; }
+  .small { font-size: 13px; color: #5a6b85; }
+</style>
+</head>
+<body>
+<header>
+  <h1>অ্যাডমিন — Pending বিজ্ঞপ্তি</h1>
+  <p>Student Tools &nbsp;·&nbsp; <span id="who"></span> &nbsp;·&nbsp; <a href="../">← মূল সাইটে ফিরে যাও</a></p>
+  <p id="countLine"></p>
+</header>
+<main>
+  <div id="box"><div class="status">লোড হচ্ছে…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var SUPABASE_URL = 'https://lpmulscoglychlyyhyal.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS';
+var WEBHOOK = 'https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/approve-pending';
+var OWNER = 'autojukti@gmail.com';
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var box = document.getElementById('box');
+var toastEl = document.getElementById('toast');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg, err){ toastEl.textContent = msg; toastEl.className = 'toast' + (err ? ' err' : ''); toastEl.style.display = 'block'; setTimeout(function(){ toastEl.style.display = 'none'; }, 3500); }
+
+function showLogin(){
+  box.innerHTML = '<div class="status"><h2 style="margin-top:0">এই পেজ শুধু Emon-এর জন্য</h2>'
+    + '<p>Pending বিজ্ঞপ্তি দেখতে autojukti@gmail.com দিয়ে Google লগইন করো।</p>'
+    + '<button class="google" onclick="loginGoogle()">Google দিয়ে লগইন করো</button></div>';
+}
+function loginGoogle(){
+  sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0].split('?')[0] } });
+}
+
+function cardHtml(it){
+  var d = it.data || {};
+  var dl = (d.deadline || '').slice(0, 10);
+  return '<div class="card" id="card-' + it.id + '">'
+    + '<div class="src">সোর্স: <b>' + esc(it.source || d.source || '') + '</b> &nbsp;·&nbsp; পাওয়া গেছে: ' + esc((it.created_at || '').slice(0, 10)) + ' &nbsp;·&nbsp; <a href="' + esc(d.url || '') + '" target="_blank" rel="noopener">মূল লিংক ↗</a></div>'
+    + '<label>শিরোনাম</label><input data-f="title" value="' + esc(d.title || '') + '">'
+    + '<div class="row"><div><label>প্রতিষ্ঠান</label><input data-f="org" value="' + esc(d.org || '') + '" placeholder="যেমন: বাংলাদেশ ব্যাংক"></div>'
+    + '<div><label>ডেডলাইন</label><input data-f="deadline" type="date" value="' + esc(dl) + '"></div></div>'
+    + '<label>আবেদনের লিংক</label><input data-f="url" value="' + esc(d.url || '') + '">'
+    + '<div class="row"><div><label>ক্যাটাগরি</label><select data-f="category">'
+    + ['jobs','scholarships','admission','courses','books'].map(function(c){ return '<option value="' + c + '"' + (it.category === c ? ' selected' : '') + '>' + c + '</option>'; }).join('')
+    + '</select></div><div><label>&nbsp;</label><div class="small">Approve করলে এটা সাইটে প্রকাশ হবে। Reject করলে আর দেখাবে না।</div></div></div>'
+    + '<div class="btns"><button class="approve" onclick="doAction(\'' + it.id + '\', \'approve\', this)">✅ Approve — সাইটে প্রকাশ করো</button>'
+    + '<button class="reject" onclick="doAction(\'' + it.id + '\', \'reject\', this)">❌ Reject</button></div>'
+    + '</div>';
+}
+
+async function loadPending(){
+  var res = await sb.from('pending_content').select('*').eq('status', 'pending').order('created_at', { ascending: true });
+  if (res.error) { box.innerHTML = '<div class="status">তথ্য আনতে সমস্যা হয়েছে: ' + esc(res.error.message) + '</div>'; return; }
+  var items = res.data || [];
+  document.getElementById('countLine').innerHTML = items.length ? '<span class="count">' + items.length + 'টি pending বিজ্ঞপ্তি আছে</span>' : '';
+  if (!items.length) { box.innerHTML = '<div class="empty">🎉 কোনো pending বিজ্ঞপ্তি নেই — সব দেখা শেষ!</div>'; return; }
+  box.innerHTML = items.map(cardHtml).join('');
+}
+
+async function doAction(id, action, btn){
+  var card = document.getElementById('card-' + id);
+  var btns = card.querySelectorAll('button');
+  btns.forEach(function(b){ b.disabled = true; });
+  var payload = { id: id, action: action };
+  if (action === 'approve') {
+    var get = function(f){ var el = card.querySelector('[data-f="' + f + '"]'); return el ? el.value.trim() : ''; };
+    var dl = get('deadline');
+    payload.category = get('category');
+    payload.data = { title: get('title'), org: get('org'), url: get('url'),
+      deadline: dl ? dl + 'T23:59:59+06:00' : null };
+  }
+  try {
+    var r = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    var j = await r.json().catch(function(){ return {}; });
+    if (!r.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + r.status));
+    card.remove();
+    var left = document.querySelectorAll('.card').length;
+    document.getElementById('countLine').innerHTML = left ? '<span class="count">' + left + 'টি pending বিজ্ঞপ্তি আছে</span>' : '';
+    if (!left) box.innerHTML = '<div class="empty">🎉 কোনো pending বিজ্ঞপ্তি নেই — সব দেখা শেষ!</div>';
+    toast(action === 'approve' ? '✅ সাইটে প্রকাশ হয়েছে!' : '❌ Reject করা হয়েছে।');
+  } catch (e) {
+    btns.forEach(function(b){ b.disabled = false; });
+    toast('সমস্যা হয়েছে: ' + e.message, true);
+  }
+}
+
+sb.auth.getSession().then(function(res){
+  var user = res.data && res.data.session && res.data.session.user;
+  if (!user) { showLogin(); return; }
+  document.getElementById('who').textContent = user.email || '';
+  if ((user.email || '').toLowerCase() !== OWNER) {
+    box.innerHTML = '<div class="status"><h2 style="margin-top:0">এই পেজ শুধু Emon-এর জন্য</h2><p>তুমি ' + esc(user.email || '') + ' দিয়ে লগইন করেছো। autojukti@gmail.com দিয়ে লগইন করো।</p><button class="google" onclick="sb.auth.signOut().then(function(){ location.reload(); })">লগআউট</button></div>';
+    return;
+  }
+  loadPending();
+});
+sb.auth.onAuthStateChange(function(){ /* session restore handled above */ });
+</script>
+</body>
+</html>
