@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>চাকরি পরীক্ষা প্রস্তুতি — MCQ পরীক্ষা | Student Tools</title>
-<meta name="description" content="চাকরি পরীক্ষার প্রস্তুতির জন্য ১০টি লেভেলে ৩০০টি MCQ — বিগত পরীক্ষার হট টপিক থেকে। লেভেল বেছে পরীক্ষা দাও, শেষে উত্তর ও স্কোর দেখো।">
+<meta name="description" content="চাকরি পরীক্ষার প্রস্তুতির জন্য ১২টি লেভেলে ৩৬০টি MCQ — বিগত পরীক্ষার হট টপিক থেকে। লেভেল বেছে পরীক্ষা দাও, শেষে উত্তর ও স্কোর দেখো।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -98,7 +98,7 @@ h2.sec { font-size: 20px; margin: 8px 0 14px; }
   <div id="view-levels">
     <div class="hero">
       <h1>📝 চাকরি পরীক্ষা প্রস্তুতি</h1>
-      <p>বিগত চাকরি পরীক্ষার বারবার আসা হট টপিক থেকে ১০টি লেভেলে মোট ৩০০টি MCQ। লেভেল ১ থেকে শুরু করো, ধাপে ধাপে ১০ পর্যন্ত যাও। প্রতি লেভেলে ৩০টি প্রশ্ন।</p>
+      <p>বিগত চাকরি পরীক্ষার বারবার আসা হট টপিক থেকে ১২টি লেভেলে মোট ৩৬০টি MCQ। লেভেল ১ থেকে শুরু করো, ধাপে ধাপে ১২ পর্যন্ত যাও। প্রতি লেভেলে ৩০টি প্রশ্ন।</p>
     </div>
     <div class="note">ℹ️ পরীক্ষা শেষ করে জমা দেওয়ার পরেই উত্তর ও স্কোর দেখতে পাবে — আগেই নয়। প্রতিটি প্রশ্নের ৪টি অপশনের মধ্যে ১টি সঠিক।</div>
     <div class="levels" id="levelGrid"></div>
@@ -170,7 +170,7 @@ function __examTrack(action, detail){
 </script>
 <script>
 var DATA = JSON.parse(document.getElementById('exam-data').textContent);
-var DIFF = {"1": "খুব সহজ", "2": "সহজ", "3": "সহজ-মাঝারি", "4": "মাঝারি", "5": "মাঝারি", "6": "মাঝারি-কঠিন", "7": "কঠিন", "8": "কঠিন", "9": "খুব কঠিন", "10": "সবচেয়ে কঠিন"};
+var DIFF = {"1": "খুব সহজ", "2": "সহজ", "3": "সহজ-মাঝারি", "4": "মাঝারি", "5": "মাঝারি", "6": "মাঝারি-কঠিন", "7": "কঠিন", "8": "কঠিন", "9": "খুব কঠিন", "10": "সবচেয়ে কঠিন", "11": "BCS মডেল টেস্ট", "12": "ব্যাংক মডেল টেস্ট"};
 var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
 function bn(n){ return String(n).split('').map(function(c){ return /\d/.test(c) ? BN[+c] : c; }).join(''); }
 var currentLevel = null, answers = {};
