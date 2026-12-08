@@ -1607,6 +1607,7 @@ body>.sitefoot{margin-top:56px}
             <button class="menu-item sub" type="button" id="menuRemoteBtn">🌐 রিমোট জব — Job Page-এর ভিতরে</button>
             <button class="menu-item navbtn" type="button" data-view="cv">📄 CV Maker</button>
             <button class="menu-item navbtn" type="button" data-view="saved">🔖 সেভ করা</button>
+    <button class="menu-item navbtn" type="button" data-view="account">👤 আমার অ্যাকাউন্ট</button>
             <button class="menu-item" type="button" onclick="goAboutSec('sec-contact')">✉️ যোগাযোগ — Contact</button>
             <button class="menu-item" type="button" onclick="goAboutSec('sec-terms')">📜 শর্তাবলি — Terms</button>
           </div>
@@ -3160,6 +3161,43 @@ body>.sitefoot{margin-top:56px}
   <div id="savedList"></div>
 </main>
 
+<style>
+  #view-account{max-width:1080px}
+  #userChip{cursor:pointer}
+  .acc-profile{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .acc-profile .uavatar{width:64px;height:64px;font-size:28px;flex:none}
+  .acc-profile h2{margin:0 0 4px;font-size:22px}
+  .acc-profile p{margin:2px 0;color:var(--muted);font-size:14px}
+  .acc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .acc-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .acc-stat .l{font-size:13px;color:var(--muted)}
+  .acc-stat .n{font-size:28px;font-weight:800;margin-top:2px}
+  .acc-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-top:14px}
+  .acc-sec h3{margin:0 0 4px;font-size:18px}
+  .acc-sec .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .acc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  .acc-tab{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)}
+  .acc-tab.on{background:var(--green);border-color:var(--green);color:#fff}
+  .acc-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+  .acc-row:last-child{border-bottom:none}
+  .acc-ic{width:38px;height:38px;border-radius:50%;background:#e0e7ff;color:#3730a3;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .acc-ic.gold{background:#fef3c7;color:#92400e}
+  .acc-ic.green{background:#dcfce7;color:#166534}
+  .acc-row .t{flex:1;min-width:0}
+  .acc-row .t b{display:block;font-size:15px}
+  .acc-row .t span{font-size:13px;color:var(--muted)}
+  .acc-row .r{font-size:12px;color:var(--muted);white-space:nowrap}
+  .acc-empty{text-align:center;color:var(--muted);padding:26px 0}
+  @media(max-width:720px){.acc-stats{grid-template-columns:1fr 1fr}.acc-profile{flex-direction:column;text-align:center}}
+</style>
+<main id="view-account" class="view" hidden>
+  <div class="tool-head">
+    <h2>👤 আমার অ্যাকাউন্ট</h2>
+    <p>তুমি এই সাইটে যা যা করেছো — CV, ডাউনলোড, সেভ করা, MCQ পরীক্ষা — সব সিরিয়ালে এখানে দেখতে পাবে। শুধু তুমিই তোমার তথ্য দেখতে পারো।</p>
+  </div>
+  <div id="accountBody"><p style="text-align:center;color:var(--muted)">লোড হচ্ছে…</p></div>
+</main>
+
 <!-- ================= OTHER PAGE ================= -->
 <main id="view-other" class="view" hidden>
   <div class="tool-head">
@@ -3376,6 +3414,7 @@ function switchView(name){
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
   applySeo(name);
+  if(name === 'account' && window.loadAccount) window.loadAccount();
   if(name === 'cv' && window.__fitCvPreview){
     setTimeout(window.__fitCvPreview, 80);
     setTimeout(window.__fitCvPreview, 400);
@@ -5564,8 +5603,143 @@ calcDiploma(); calcBsc();
   VIEW_IDS.courses = 'view-courses';
   VIEW_IDS.books = 'view-books';
   VIEW_IDS.saved = 'view-saved';
+  VIEW_IDS.account = 'view-account';
   VIEW_IDS.privacy = 'view-privacy';
   VIEW_IDS.other = 'view-other';
+
+  /* ---------- আমার অ্যাকাউন্ট পেজ: নিজের সব কাজ সিরিয়ালে ---------- */
+  function accLabel(a, d){
+    d = d || {};
+    switch(a){
+      case 'login': return { ic:'🔑', cls:'green', t:'লগইন করেছো', s:(d.provider === 'google' ? 'Google দিয়ে' : (d.provider ? d.provider : '')) };
+      case 'logout': return { ic:'🚪', cls:'', t:'লগআউট করেছো', s:'' };
+      case 'cv_submit': return { ic:'📄', cls:'gold', t:'CV জমা দিয়েছো', s:(d.category ? 'ক্যাটাগরি: ' + d.category : 'CV Maker') };
+      case 'download': {
+        var types = { result_pdf:'ফলাফল PDF', cv_pdf:'CV PDF', cv_html:'CV HTML', routine_pdf:'রুটিন PDF', routine_html:'রুটিন HTML' };
+        return { ic:'⬇️', cls:'green', t:'ডাউনলোড করেছো', s:(types[d.type] || d.type || '') + ((d.file || d.name) ? ' · ' + (d.file || d.name) : '') };
+      }
+      case 'result_check': {
+        var types2 = { diploma:'ডিপ্লোমা', ssc_hsc:'SSC / HSC', nu:'জাতীয় বিশ্ববিদ্যালয়' };
+        return { ic:'📋', cls:'', t:'ফলাফল চেক করেছো', s: types2[d.type] || d.type || '' };
+      }
+      case 'exam_start': return { ic:'📝', cls:'', t:'পরীক্ষা শুরু করেছো', s:(d.mode === 'practice' ? 'প্র্যাকটিস: ' + (d.topic || '') : 'লেভেল ' + (d.level != null ? d.level : '')) };
+      case 'exam_submit': {
+        var sub = d.mode === 'practice' ? ('প্র্যাকটিস: ' + (d.topic || '')) : ('লেভেল ' + (d.level != null ? d.level : ''));
+        if(d.score != null) sub += ' · স্কোর ' + d.score + (d.pct != null ? ' (' + d.pct + '%)' : '');
+        return { ic:'✅', cls:'green', t:'পরীক্ষা জমা দিয়েছো', s: sub };
+      }
+      case 'deadline_reminder_signup': return { ic:'⏰', cls:'gold', t:'ডেডলাইন রিমাইন্ডার চেয়েছো', s: d.title || '' };
+      case 'feedback_submit': return { ic:'💬', cls:'', t:'ফিডব্যাক পাঠিয়েছো', s:'' };
+      case 'bookmark_add': return { ic:'🔖', cls:'gold', t:'সেভ করেছো', s: d.title || '' };
+      case 'bookmark_remove': return { ic:'🔖', cls:'', t:'সেভ থেকে সরিয়েছো', s: d.title || '' };
+      default: return { ic:'•', cls:'', t: a, s:'' };
+    }
+  }
+  function accTimeAgo(ts){
+    var t = new Date(ts).getTime();
+    if(isNaN(t)) return '';
+    var s = Math.floor((Date.now() - t) / 1000);
+    if(s < 60) return 'এইমাত্র';
+    if(s < 3600) return toBn(Math.floor(s / 60)) + ' মিনিট আগে';
+    if(s < 86400) return toBn(Math.floor(s / 3600)) + ' ঘণ্টা আগে';
+    if(s < 86400 * 30) return toBn(Math.floor(s / 86400)) + ' দিন আগে';
+    return new Date(ts).toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' });
+  }
+  var __accRows = [], __accFilter = 'all';
+  function accRenderRows(){
+    var list = __accRows.filter(function(r){
+      if(__accFilter === 'all') return true;
+      if(__accFilter === 'cv') return r.action === 'cv_submit';
+      if(__accFilter === 'download') return r.action === 'download';
+      if(__accFilter === 'exam') return r.action === 'exam_start' || r.action === 'exam_submit';
+      if(__accFilter === 'save') return r.action === 'bookmark_add' || r.action === 'bookmark_remove';
+      if(__accFilter === 'login') return r.action === 'login' || r.action === 'logout';
+      return true;
+    });
+    var host = document.getElementById('accHistoryList');
+    if(!host) return;
+    if(!list.length){ host.innerHTML = '<div class="acc-empty">এই ধরনের কোনো কাজ এখনো নেই।</div>'; return; }
+    host.innerHTML = list.map(function(r){
+      var L = accLabel(r.action, r.detail || {});
+      return '<div class="acc-row"><div class="acc-ic ' + L.cls + '">' + L.ic + '</div><div class="t"><b>' + esc(L.t) + '</b>' + (L.s ? '<span>' + esc(L.s) + '</span>' : '') + '</div><div class="r">' + esc(accTimeAgo(r.created_at)) + '</div></div>';
+    }).join('');
+  }
+  window.loadAccount = function(){
+    var body = document.getElementById('accountBody');
+    if(!body) return;
+    var user = window.ST_AUTH_USER, uid = window.ST_AUTH_UID;
+    if(!user || !uid){
+      body.innerHTML = '<div class="acc-sec"><div class="acc-empty">অ্যাকাউন্ট দেখতে আগে লগইন করো।<br><br><button class="open-btn" onclick="openAuth(\'login\')">লগইন করো →</button></div></div>';
+      return;
+    }
+    body.innerHTML = '<p style="text-align:center;color:var(--muted)">লোড হচ্ছে…</p>';
+    var sb = window.sb;
+    if(!sb){ body.innerHTML = '<div class="acc-empty">ডাটাবেসের সাথে সংযোগ হয়নি — পেজ রিফ্রেশ করে আবার চেষ্টা করো।</div>'; return; }
+    Promise.all([
+      sb.from('profiles').select('*').eq('id', uid).maybeSingle(),
+      sb.from('user_activity').select('action,detail,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(120),
+      sb.from('cv_submissions').select('name,email,category,status,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(20)
+    ]).then(function(res){
+      var prof = (res[0] && res[0].data) || {};
+      var rows = (res[1] && res[1].data) || [];
+      var cvs = (res[2] && res[2].data) || [];
+      __accRows = rows;
+      __accFilter = 'all';
+      var name = prof.name || user.name || 'শিক্ষার্থী';
+      var email = prof.email || user.email || '';
+      var provider = prof.provider === 'google' ? 'Google' : (prof.provider ? prof.provider : 'ইমেইল');
+      var joined = prof.created_at ? new Date(prof.created_at).toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' }) : '—';
+      var logins = prof.login_count != null ? toBn(prof.login_count) : '—';
+      var nDl = rows.filter(function(r){ return r.action === 'download'; }).length;
+      var nExam = rows.filter(function(r){ return r.action === 'exam_submit'; }).length;
+      var avatar = '';
+      if(user.picture){ avatar = '<span class="uavatar"><img src="' + esc(user.picture) + '" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span>'; }
+      else { avatar = '<span class="uavatar">' + esc((name || '?').trim().charAt(0)) + '</span>'; }
+      var h = '';
+      h += '<div class="acc-profile">' + avatar + '<div><h2>' + esc(name) + '</h2><p>' + esc(email) + '</p><p>লগইন: ' + esc(provider) + ' · সদস্য: ' + esc(joined) + ' · মোট লগইন: ' + logins + ' বার</p></div></div>';
+      h += '<div class="acc-stats">'
+        + '<div class="acc-stat"><div class="l">মোট কাজ</div><div class="n">' + toBn(rows.length) + '</div></div>'
+        + '<div class="acc-stat"><div class="l">ডাউনলোড</div><div class="n">' + toBn(nDl) + '</div></div>'
+        + '<div class="acc-stat"><div class="l">পরীক্ষা জমা</div><div class="n">' + toBn(nExam) + '</div></div>'
+        + '<div class="acc-stat"><div class="l">CV জমা</div><div class="n">' + toBn(cvs.length) + '</div></div>'
+        + '</div>';
+      h += '<div class="acc-sec"><h3>📄 আমার CV</h3><p class="hint">CV Maker দিয়ে যেসব CV জমা দিয়েছো।</p>';
+      if(!cvs.length) h += '<div class="acc-empty">এখনো কোনো CV জমা দাওনি।</div>';
+      else h += cvs.map(function(c){
+        return '<div class="acc-row"><div class="acc-ic gold">📄</div><div class="t"><b>' + esc(c.name || 'CV') + '</b><span>' + esc(c.category || '') + (c.status ? ' · ' + esc(c.status) : '') + '</span></div><div class="r">' + esc(accTimeAgo(c.created_at)) + '</div></div>';
+      }).join('');
+      h += '</div>';
+      var sv = [];
+      try { sv = (typeof saved !== 'undefined' && saved) ? saved : []; } catch(e){}
+      h += '<div class="acc-sec"><h3>🔖 সেভ করা আইটেম (' + toBn(sv.length) + 'টি)</h3><p class="hint">যেসব চাকরি, স্কলারশিপ বা ভর্তি তথ্য 🔖 দিয়ে সেভ করেছো।</p>';
+      if(!sv.length) h += '<div class="acc-empty">এখনো কিছু সেভ করোনি।</div>';
+      else h += sv.slice(0, 20).map(function(s){
+        return '<div class="acc-row"><div class="acc-ic gold">🔖</div><div class="t"><b><a href="' + esc(s.url || '#') + '" target="_blank" rel="noopener">' + esc(s.title || s.id) + '</a></b><span>' + esc(s.meta || '') + '</span></div></div>';
+      }).join('');
+      h += '</div>';
+      h += '<div class="acc-sec"><h3>🕘 আমার কাজের ইতিহাস</h3><p class="hint">নতুন থেকে পুরনো — সিরিয়ালে সাজানো।</p>'
+        + '<div class="acc-tabs">'
+        + '<button type="button" class="acc-tab on" data-f="all">সব</button>'
+        + '<button type="button" class="acc-tab" data-f="cv">CV</button>'
+        + '<button type="button" class="acc-tab" data-f="download">ডাউনলোড</button>'
+        + '<button type="button" class="acc-tab" data-f="exam">পরীক্ষা</button>'
+        + '<button type="button" class="acc-tab" data-f="save">সেভ</button>'
+        + '<button type="button" class="acc-tab" data-f="login">লগইন</button>'
+        + '</div><div id="accHistoryList"></div></div>';
+      body.innerHTML = h;
+      accRenderRows();
+      body.querySelectorAll('.acc-tab').forEach(function(b){
+        b.addEventListener('click', function(){
+          body.querySelectorAll('.acc-tab').forEach(function(x){ x.classList.remove('on'); });
+          b.classList.add('on');
+          __accFilter = b.getAttribute('data-f');
+          accRenderRows();
+        });
+      });
+    }).catch(function(){
+      body.innerHTML = '<div class="acc-empty">তথ্য লোড করা যায়নি — একটু পরে আবার চেষ্টা করো।</div>';
+    });
+  };
   var hash = (location.hash || '').replace('#','');
   if(HASH_ALIAS[hash]) hash = HASH_ALIAS[hash];
   if(VIEW_IDS[hash] && hash !== 'home') switchView(hash);
@@ -6363,6 +6537,11 @@ window.ST_track = function(action, detail, who){
     window.ST_track('logout', {});
     if(window.sb){ try { window.sb.auth.signOut(); } catch(e){} }
     setUser(null);
+  });
+  /* নাম/ছবিতে চাপ দিলে আমার অ্যাকাউন্ট পেজ খুলবে (লগআউট বাটন বাদে) */
+  if(userChip) userChip.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#logoutBtn')) return;
+    switchView('account');
   });
 
   /* ---- Sign-in log details: public IP (hashed) + browser user-agent ----
