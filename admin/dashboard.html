@@ -49,7 +49,9 @@
   .chip b { color: #4f46e5; }
   .empty { text-align: center; color: #6b7a90; padding: 26px 0; }
   .err { color: #dc2626; font-size: 13px; }
-  .status { background: #fff; border-radius: 16px; padding: 30px 20px; text-align: center; box-shadow: 0 1px 6px rgba(20,30,60,.08); margin-top: 14px; }
+  .status input { display: block; width: 100%; max-width: 340px; margin: 8px auto; padding: 11px 12px; font-size: 15px; border: 1.5px solid #c4d0e2; border-radius: 8px; font-family: inherit; }
+  .status input:focus { outline: none; border-color: #4f46e5; }
+  .status .err { min-height: 18px; margin: 6px 0; }
   .legend { font-size: 13px; color: #6b7a90; }
   .legend i { display: inline-block; width: 12px; height: 4px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 12px; }
   .foot { text-align: center; color: #6b7a90; font-size: 13px; margin-top: 18px; }
@@ -145,8 +147,50 @@ function statCard(lbl, num, sub, subGray){
 }
 function showLogin(){
   box.innerHTML = '<div class="status"><h2 style="margin-top:0">এই পেজ শুধু Emon-এর জন্য</h2>'
-    + '<p>ডাটাবেস দেখতে autojukti@gmail.com দিয়ে Google লগইন করো।</p>'
-    + '<button class="btn" onclick="loginGoogle()">Google দিয়ে লগইন করো</button></div>';
+    + '<p>ইমেইল আর পাসওয়ার্ড দিয়ে লগইন করো, অথবা Google দিয়ে।</p>'
+    + '<input id="loginEmail" type="email" placeholder="ইমেইল (যেমন: autojukti@gmail.com)" autocomplete="email">'
+    + '<input id="loginPass" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">'
+    + '<p class="err" id="loginErr"></p>'
+    + '<button class="btn" onclick="doPassLogin()">লগইন করো</button>'
+    + '<p style="font-size:14px"><a href="#" onclick="doReset(); return false;">পাসওয়ার্ড ভুলে গেছো / নতুন পাসওয়ার্ড সেট করো</a></p>'
+    + '<p style="color:#6b7a90">অথবা</p>'
+    + '<button class="btn ghost" onclick="loginGoogle()">Google দিয়ে লগইন করো</button></div>';
+}
+function loginErr(msg){ var e = document.getElementById('loginErr'); if (e) e.textContent = msg; }
+async function doPassLogin(){
+  var email = (document.getElementById('loginEmail').value || '').trim();
+  var pass = document.getElementById('loginPass').value || '';
+  if (!email || !pass) { loginErr('ইমেইল আর পাসওয়ার্ড দুটোই দাও।'); return; }
+  loginErr('লগইন হচ্ছে…');
+  var r = await sb.auth.signInWithPassword({ email: email, password: pass });
+  if (r.error) { loginErr('ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। পাসওয়ার্ড না থাকলে নিচের লিংকে নতুন পাসওয়ার্ড সেট করো, অথবা Google দিয়ে লগইন করো।'); return; }
+  location.reload();
+}
+async function doReset(){
+  var email = (document.getElementById('loginEmail').value || '').trim();
+  if (!email) { loginErr('আগে উপরে ইমেইলটা লেখো, তারপর এই লিংকে ক্লিক করো।'); return; }
+  var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split('#')[0].split('?')[0] });
+  if (r.error) { loginErr('পাঠানো যায়নি: ' + r.error.message); return; }
+  loginErr('');
+  alert('পাসওয়ার্ড রিসেটের লিংক ' + email + '-এ পাঠানো হয়েছে। মেইল খুলে লিংকে ক্লিক করো, তারপর এখানেই নতুন পাসওয়ার্ড সেট করতে পারবে।');
+}
+function showSetPass(){
+  box.innerHTML = '<div class="status"><h2 style="margin-top:0">নতুন পাসওয়ার্ড সেট করো</h2>'
+    + '<p>রিসেট লিংক থেকে এসেছো — এখানে নতুন পাসওয়ার্ড দাও।</p>'
+    + '<input id="newPass1" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">'
+    + '<input id="newPass2" type="password" placeholder="আবার নতুন পাসওয়ার্ড" autocomplete="new-password">'
+    + '<p class="err" id="loginErr"></p>'
+    + '<button class="btn" onclick="doSetPass()">পাসওয়ার্ড সেট করো</button></div>';
+}
+async function doSetPass(){
+  var p1 = document.getElementById('newPass1').value || '';
+  var p2 = document.getElementById('newPass2').value || '';
+  if (p1.length < 6) { loginErr('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'); return; }
+  if (p1 !== p2) { loginErr('দুটো পাসওয়ার্ড মিলছে না।'); return; }
+  var r = await sb.auth.updateUser({ password: p1 });
+  if (r.error) { loginErr('সেট করা যায়নি: ' + r.error.message); return; }
+  alert('পাসওয়ার্ড সেট হয়েছে! এখন ইমেইল আর নতুন পাসওয়ার্ড দিয়ে লগইন করো।');
+  location.href = window.location.href.split('#')[0].split('?')[0];
 }
 function loginGoogle(){
   sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0].split('?')[0] } });
@@ -289,6 +333,7 @@ async function load(isRefresh){
 
 sb.auth.getSession().then(function(res){
   var user = res.data && res.data.session && res.data.session.user;
+  if ((window.location.hash || '').indexOf('type=recovery') !== -1) { showSetPass(); return; }
   if (!user) { showLogin(); return; }
   document.getElementById('who').textContent = user.email || '';
   if ((user.email || '').toLowerCase() !== OWNER) {
