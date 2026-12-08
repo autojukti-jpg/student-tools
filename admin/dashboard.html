@@ -194,9 +194,7 @@ async function load(isRefresh){
     cnt('deadline_subscriptions'), cnt('feedback'),
     cnt('error_reports', function(q){ return q.eq('status', 'new'); }),
     cnt('pending_content', function(q){ return q.eq('status', 'pending'); }),
-    cnt('logins', function(q){ return q.gte('created_at', todayISO); }),
-    cnt('cv_submissions', function(q){ return q.gte('created_at', todayISO); }),
-    cnt('user_activity', function(q){ return q.gte('created_at', todayISO); }),
+    sb.from('profiles').select('created_at').gte('created_at', weekAgoISO).limit(1000),
     sb.from('user_activity').select('created_at').gte('created_at', weekAgoISO).limit(1000),
     sb.from('logins').select('created_at').gte('created_at', weekAgoISO).limit(1000),
     sb.from('cv_submissions').select('created_at').gte('created_at', weekAgoISO).limit(1000),
@@ -210,36 +208,38 @@ async function load(isRefresh){
     sb.from('site_meta').select('value').eq('key', 'last_verified').maybeSingle()
   ]);
   var users = res[0], logins = res[1], cvs = res[2], acts = res[3], rems = res[4], fb = res[5],
-      errs = res[6], pend = res[7], loginsToday = res[8], cvsToday = res[9], actsToday = res[10];
+      errs = res[6], pend = res[7];
   function num(v){ return v.n == null ? '—' : bn(v.n); }
   function dayCounts(rows){
     var m = {}; days.forEach(function(d){ m[d.key] = 0; });
     (rows || []).forEach(function(r){ var k = dhakaDay(r.created_at); if (m[k] !== undefined) m[k]++; });
     return days.map(function(d){ return m[d.key]; });
   }
-  var actWeek = res[11].error ? days.map(function(){ return 0; }) : dayCounts(res[11].data);
-  var logWeek = res[12].error ? days.map(function(){ return 0; }) : dayCounts(res[12].data);
-  var cvWeek = res[13].error ? days.map(function(){ return 0; }) : dayCounts(res[13].data);
+  var actWeek = res[9].error ? days.map(function(){ return 0; }) : dayCounts(res[9].data);
+  var logWeek = res[10].error ? days.map(function(){ return 0; }) : dayCounts(res[10].data);
+  var cvWeek = res[11].error ? days.map(function(){ return 0; }) : dayCounts(res[11].data);
+  var todayAct = actWeek[6], todayLog = logWeek[6], todayCv = cvWeek[6];
+  var newUsersToday = res[8].error ? 0 : (res[8].data || []).filter(function(r){ return dhakaDay(r.created_at) === todayKey; }).length;
   function groupCount(rows, key){
     var m = {};
     (rows || []).forEach(function(r){ var k = r[key] || 'অন্যান্য'; m[k] = (m[k] || 0) + 1; });
     return Object.keys(m).map(function(k){ return [k, m[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 8);
   }
-  var actByType = res[14].error ? [] : groupCount(res[14].data, 'action').map(function(it){ return [actionLabel(it[0], null), it[1]]; });
-  var cvByCat = res[15].error ? [] : groupCount(res[15].data, 'category');
-  allActivity = res[16].error ? [] : (res[16].data || []);
-  var recentCv = res[17].error ? [] : (res[17].data || []);
-  var recentFb = res[18].error ? [] : (res[18].data || []);
-  var recentErr = res[19].error ? [] : (res[19].data || []);
-  var contentByCat = res[20].error ? [] : groupCount(res[20].data, 'category');
-  var lastVerified = (!res[21].error && res[21].data) ? res[21].data.value : '';
+  var actByType = res[12].error ? [] : groupCount(res[12].data, 'action').map(function(it){ return [actionLabel(it[0], null), it[1]]; });
+  var cvByCat = res[13].error ? [] : groupCount(res[13].data, 'category');
+  allActivity = res[14].error ? [] : (res[14].data || []);
+  var recentCv = res[15].error ? [] : (res[15].data || []);
+  var recentFb = res[16].error ? [] : (res[16].data || []);
+  var recentErr = res[17].error ? [] : (res[17].data || []);
+  var contentByCat = res[18].error ? [] : groupCount(res[18].data, 'category');
+  var lastVerified = (!res[19].error && res[19].data) ? res[19].data.value : '';
 
   var h = '';
   h += '<div class="grid4">'
-    + statCard('👥 মোট ইউজার', num(users), 'আজ নতুন: ' + (loginsToday.n == null ? '—' : bn(loginsToday.n)) + ' জন লগইন')
-    + statCard('🔑 মোট লগইন', num(logins), 'আজ: ' + (loginsToday.n == null ? '—' : bn(loginsToday.n)) + ' বার')
-    + statCard('📄 CV জমা', num(cvs), 'আজ: ' + (cvsToday.n == null ? '—' : bn(cvsToday.n)) + ' টি')
-    + statCard('⚡ মোট অ্যাক্টিভিটি', num(acts), 'আজ: ' + (actsToday.n == null ? '—' : bn(actsToday.n)) + ' টি')
+    + statCard('👥 মোট ইউজার', num(users), 'আজ নতুন: ' + bn(newUsersToday) + ' জন')
+    + statCard('🔑 মোট লগইন', num(logins), 'আজ: ' + bn(todayLog) + ' বার')
+    + statCard('📄 CV জমা', num(cvs), 'আজ: ' + bn(todayCv) + ' টি')
+    + statCard('⚡ মোট অ্যাক্টিভিটি', num(acts), 'আজ: ' + bn(todayAct) + ' টি')
     + '</div>';
   h += '<div class="grid4">'
     + statCard('🔔 রিমাইন্ডার সাইনআপ', num(rems), 'ডেডলাইন মনে করিয়ে দেবে', true)
