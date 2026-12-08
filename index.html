@@ -2487,14 +2487,15 @@ body>.sitefoot{margin-top:56px}
     <div class="about-card">
       <p>লগইন বা রেজিস্টার করলেই শুধু এই তথ্যগুলো জমা হয়:</p>
       <p>• তোমার <b>নাম</b><br />• তোমার <b>ইমেইল ঠিকানা</b><br />• Google দিয়ে লগইন করলে তোমার <b>Google প্রোফাইলের ছবি</b> (যদি থাকে)</p>
-      <p>পাসওয়ার্ড আমরা নিজেরা রাখিই না — লগইন সিস্টেম <b>Supabase Auth</b> দিয়ে চলে, পাসওয়ার্ড সার্ভারে নিরাপদ হ্যাশ (bcrypt) হয়ে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না। লগইনের সময় নিরাপত্তা লগের জন্য লগইনের <b>সময় ও IP ঠিকানা</b> রাখা হয়। লগইন ছাড়া সাইট ব্যবহার করলে কোনো ব্যক্তিগত তথ্য জমা হয় না।</p>
+      <p>পাসওয়ার্ড আমরা নিজেরা রাখিই না — লগইন সিস্টেম <b>Supabase Auth</b> দিয়ে চলে, পাসওয়ার্ড সার্ভারে নিরাপদ হ্যাশ (bcrypt) হয়ে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না। লগইনের সময় নিরাপত্তা লগের জন্য লগইনের <b>সময় ও IP ঠিকানা</b> রাখা হয়।</p>
+      <p>এছাড়া সাইটে তুমি <b>কী কী করো</b> তার একটা <b>ব্যবহারের লগ</b> রাখা হয় — লগইন ও লগআউট, বুকমার্ক সেভ বা সরানো, ফাইল ডাউনলোড (রেজাল্ট PDF, CV, রুটিন), CV পাঠানো, আর রেজাল্ট চেক। লগইন করা থাকলে লগে তোমার <b>ইমেইল</b> থাকে; লগইন ছাড়া ব্যবহার করলে <b>নাম বা ইমেইল থাকে না</b> — শুধু কাজটা, তার বিবরণ (যেমন রেজাল্ট চেকের <b>রোল নম্বর</b> বা ডাউনলোড করা ফাইলের নাম) আর তোমার <b>ব্রাউজারের তথ্য</b> (user agent) থাকে।</p>
     </div>
   </section>
 
   <section class="about-sec">
     <h3>তথ্য কোথায় থাকে</h3>
     <div class="about-card">
-      <p>এই তথ্য <b>Supabase</b> ডাটাবেসে থাকে, যেটা শুধুমাত্র এই সাইটের <b>লগইন সিস্টেম</b> হিসেবে ব্যবহার হয়। প্রতিটা ইউজার শুধু নিজের তথ্যই দেখতে পারে (Row Level Security)। অন্য কোথাও এই তথ্যের কপি রাখা হয় না।</p>
+      <p>অ্যাকাউন্টের তথ্য আর উপরের ব্যবহারের লগ <b>Supabase</b> ডাটাবেসে থাকে। প্রতিটা ইউজার শুধু নিজের তথ্যই দেখতে পারে (Row Level Security)। সাইটের কনটেন্টও (চাকরি, স্কলারশিপ, কোর্স, বইয়ের তালিকা) এই ডাটাবেস থেকেই আসে। CV পাঠালে তার একটা কপি Supabase-এও জমা হয় — নিচের CV Maker অংশে বিস্তারিত আছে।</p>
     </div>
   </section>
 
@@ -2502,6 +2503,7 @@ body>.sitefoot{margin-top:56px}
     <h3>তথ্য কী কাজে লাগে</h3>
     <div class="about-card">
       <p>তোমার তথ্য <b>শুধু লগইনের জন্য</b> ব্যবহার হয় — লগইনের সময় তোমার ইমেইল আর পাসওয়ার্ড মিলিয়ে দেখা, আর লগইনের পর তোমার নাম (ও ছবি থাকলে ছবি) দেখানো।</p>
+      <p>ব্যবহারের লগ শুধু এই কাজেই লাগে — <b>কোন টুল কতটা ব্যবহার হচ্ছে</b> বুঝে সাইটটা আরও ভালো করা।</p>
       <p>এর বাইরে <b>আর কোনো কাজে ব্যবহার করা হয় না</b> — কোনো বিজ্ঞাপন, মার্কেটিং বা অন্য কোনো উদ্দেশ্যে না। আর তোমার তথ্য <b>কারো সাথে শেয়ার করা হয় না</b>।</p>
     </div>
   </section>
@@ -2511,9 +2513,9 @@ body>.sitefoot{margin-top:56px}
     <div class="about-card">
       <p>CV Maker-এর ফর্মে তুমি যা লিখো — <b>নাম, ফোন নম্বর, ঠিকানা, ইমেইল, শিক্ষা, স্কিল আর অভিজ্ঞতা</b> — সেগুলো শুধু তোমার ব্রাউজারেই থাকে। <b>ফর্ম ভরার সময় কিছুই পাঠানো হয় না।</b></p>
       <p>শুধু তুমি নিজে যখন <b>“এই CV দিয়ে জব খুঁজো”</b> বাটনে ক্লিক করো, তখনই তোমার CV-টা পাঠানো হয়:</p>
-      <p>• AutoJukti-র নিজের <b>n8n ওয়ার্কফ্লোতে</b> — যেটা তোমার CV দেখে মিলে এমন জব খুঁজে দেয়<br />• জব মেলানোর জন্য <b>“CV Answers - AutoJukti”</b> নামের Google Sheet-এ জমা হয়<br />• n8n ওয়ার্কফ্লোর নিজের execution log-এও একটা কপি থাকে</p>
+      <p>• AutoJukti-র নিজের <b>n8n ওয়ার্কফ্লোতে</b> — যেটা তোমার CV দেখে মিলে এমন জব খুঁজে দেয়<br />• জব মেলানোর জন্য <b>“CV Answers - AutoJukti”</b> নামের Google Sheet-এ জমা হয়<br />• n8n ওয়ার্কফ্লোর নিজের execution log-এও একটা কপি থাকে<br />• সাইটের নিজের <b>Supabase ডাটাবেসেও</b> একটা কপি জমা হয় (নাম, ফোন, ইমেইল, শিক্ষা, স্কিল আর ক্যাটাগরি)</p>
       <p>এই তথ্য <b>শুধু তোমার জন্য জব খুঁজে দিতেই</b> ব্যবহার হয় — <b>বিক্রি করা হয় না, আর কারো সাথে শেয়ারও করা হয় না।</b></p>
-      <p>CV-র তথ্য Sheet আর n8n log-এ <b>ততদিনই থাকে, যতদিন তুমি মুছে ফেলতে না বলো</b>। মুছে ফেলতে চাইলে নিচের ইমেইলে জানালেই মুছে দেওয়া হবে।</p>
+      <p>CV-র তথ্য Sheet, n8n log আর Supabase-এ <b>ততদিনই থাকে, যতদিন তুমি মুছে ফেলতে না বলো</b>। মুছে ফেলতে চাইলে নিচের ইমেইলে জানালেই মুছে দেওয়া হবে। ব্যবহারের লগও একইভাবে মুছে ফেলতে চাইলে একই ইমেইলে জানালেই হবে।</p>
     </div>
   </section>
 
@@ -3550,6 +3552,7 @@ function loadBtebCurriculums(){
   }).catch(function(){ /* baked-in list stays */ });
 }
 function btebRenderResult(item, curriculumId){
+  if(window.ST_track) window.ST_track('result_check', { type: 'diploma', roll: item && item.roll != null ? String(item.roll) : '' });
   var html = '<div class="res-out">';
   var inst = (item && item.institute && typeof item.institute==='object') ? item.institute : {};
   var instName = inst.name || '';
@@ -3722,6 +3725,7 @@ function downloadResultPdf(sheetEl, fileName, btn, container){
       }
     }
     pdf.save(fileName);
+    if(window.ST_track) window.ST_track('download', { type: 'result_pdf', file: fileName });
   }).catch(function(){
     showResultPrintFallback(container, sheetEl);
   }).finally(function(){
@@ -3840,7 +3844,7 @@ function switchResTab(name){
   if((name === 'ssc' || name === 'hsc') && !ebrCaptchaLoaded[name]) loadEbrCaptcha(name);
 }
 
-/* ---------- SSC / HSC Result (education board via https://transcendent-cocada-d4f0a4.netlify.app/api/ebr-result) ---------- */
+/* ---------- SSC / HSC Result (education board via /api/ebr-result) ---------- */
 var EBR_API = 'https://transcendent-cocada-d4f0a4.netlify.app/api/ebr-result';
 var EBR_NET_ERR = 'সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না — ইন্টারনেট সংযোগ ঠিক আছে কিনা দেখে একটু পরে আবার চেষ্টা করো, অথবা নিচের অফিসিয়াল সাইট থেকে সরাসরি রেজাল্ট দেখে নাও।';
 function loadEbrCaptcha(exam){
@@ -3894,6 +3898,7 @@ function ebrTableHtml(title, rows){
 /* Renders whatever shape the board API returns: scalar fields as key-value,
    the first array-of-objects as the main subject table, GPA pulled out big. */
 function renderBoardResult(data){
+  if(window.ST_track) window.ST_track('result_check', { type: 'ssc_hsc' });
   var infoHtml = '', gpaVal = null, mainTable = '', extraTables = '', mainRows = null;
   Object.keys(data).forEach(function(k){
     var v = data[k];
@@ -4019,7 +4024,7 @@ function checkEbrResult(exam){
   });
 }
 
-/* ---------- BSc Result (National University via https://transcendent-cocada-d4f0a4.netlify.app/api/nu-result) ---------- */
+/* ---------- BSc Result (National University via /api/nu-result) ---------- */
 var NU_API = 'https://transcendent-cocada-d4f0a4.netlify.app/api/nu-result';
 function nuIsHeaderRow(row){
   if(!Array.isArray(row) || row.length < 2) return false;
@@ -4031,6 +4036,7 @@ function nuIsHeaderRow(row){
   return numeric === 0;
 }
 function renderNuResult(table, roll){
+  if(window.ST_track) window.ST_track('result_check', { type: 'nu', roll: roll != null ? String(roll) : '' });
   var html = '<div class="res-out"><div class="nu-table-wrap"><table class="gen-table">';
   table.forEach(function(row, i){
     if(!Array.isArray(row)) return;
@@ -4635,6 +4641,22 @@ calcDiploma(); calcBsc();
         try { data = JSON.parse(text); } catch(e){ /* plain text response is fine */ }
         if(!res.ok) throw new Error("HTTP " + res.status);
         cvLastPayload = payloadJson; /* সফল হলেই এই CV-টা "পাঠানো হয়েছে" বলে মনে রাখো */
+        /* n8n-এর পাশাপাশি Supabase-এও CV-টা রাখো + activity log — fire-and-forget, ব্যর্থ হলে সাবমিট আটকায় না */
+        if(window.ST_track) window.ST_track('cv_submit', { category: (payload && payload.desiredCategory) || '' });
+        if(window.sb){ try {
+          var cvPer = (payload && payload.personal) || {};
+          var cvJobs = (data && Array.isArray(data.jobs)) ? data.jobs.map(function(j){ return j.title || j.name || ''; }).filter(Boolean).join('; ') : '';
+          window.sb.from('cv_submissions').insert({
+            user_id: window.ST_AUTH_UID || null,
+            email: cvPer.email || (window.ST_AUTH_USER && window.ST_AUTH_USER.email) || null,
+            name: cvPer.name || '',
+            phone: cvPer.phone || '',
+            education: Array.isArray(payload.education) ? payload.education.join(', ') : (payload.education || ''),
+            skills: Array.isArray(payload.skills) ? payload.skills.join(', ') : (payload.skills || ''),
+            category: payload.desiredCategory || '',
+            jobs_text: cvJobs
+          }, { returning: 'minimal' }).then(function(){}, function(){});
+        } catch(e){} }
         if(data && Array.isArray(data.jobs) && data.jobs.length){
           liveJobs = data.jobs;
           renderJobSuggestions(collect());
@@ -4679,6 +4701,7 @@ calcDiploma(); calcBsc();
     document.body.appendChild(a);
     a.click();
     a.remove();
+    if(window.ST_track) window.ST_track('download', { type: 'cv_html', name: d.name || '' });
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   }
   /* ---------------- Download CV as a real PDF ---------------- */
@@ -4727,6 +4750,7 @@ calcDiploma(); calcBsc();
       }
       var d = collect();
       pdf.save((d.name ? d.name.replace(/\s+/g,"-").toLowerCase() : "my") + "-cv.pdf");
+      if(window.ST_track) window.ST_track('download', { type: 'cv_pdf', name: d.name || '' });
     }).catch(function(){
       scaler.style.transform = prevTransform; scaler.style.height = prevHeight;
       restoreJv();
@@ -6797,10 +6821,11 @@ calcDiploma(); calcBsc();
    is rendered from ONE data object. At startup the cards render from
    the embedded #site-data copy below (so the page is never blank and
    every card-behaviour script further down runs exactly as before);
-   then data.json is fetched from the same folder, and when it loads
-   and differs, the cards re-render from it and the card passes re-run.
-   If the fetch fails, the embedded copy stays. Future updates only
-   need a new data.json — no page rebuild. */
+   then the content is read from the Supabase content_items table, and
+   when it loads and differs, the cards re-render from it and the card
+   passes re-run. If Supabase is unreachable or its shape is wrong,
+   data.json is fetched from the same folder as the fallback; if that
+   fails too, the embedded copy stays — the page is never blank. */
 (function(){
   "use strict";
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -6906,7 +6931,8 @@ calcDiploma(); calcBsc();
     if(window.addReportLinks) window.addReportLinks();
     if(window.buildJobPostings) window.buildJobPostings();
   }
-  if(window.fetch){
+  function loadFromDataJson(){
+    if(!window.fetch) return;
     fetch('data.json', { cache: 'no-cache' }).then(function(r){
       if(!r.ok) throw new Error('data.json not found');
       return r.json();
@@ -6918,6 +6944,40 @@ calcDiploma(); calcBsc();
       }
     }).catch(function(){ /* embedded copy already rendered — page keeps working */ });
   }
+  /* Content source of truth is now Supabase content_items. This loader
+     runs in an earlier script than the one that creates window.sb, so
+     it builds its own read-only client here (same public publishable
+     key the page already ships). Rows come back ordered by category +
+     sort_order and are grouped into the same data object renderAll
+     expects. Any failure or unexpected shape falls back to data.json. */
+  var contentLoaded = false;
+  try {
+    if(window.supabase && window.supabase.createClient){
+      var sbContent = window.supabase.createClient('https://lpmulscoglychlyyhyal.supabase.co', 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS');
+      sbContent.from('content_items').select('category, sort_order, data').order('category').order('sort_order')
+        .then(function(res){
+          if(res && !res.error && Array.isArray(res.data) && res.data.length){
+            var d = {};
+            res.data.forEach(function(row){
+              if(!row || !row.category) return;
+              if(!d[row.category]) d[row.category] = [];
+              d[row.category].push(row.data);
+            });
+            if(d.jobs && d.admission && d.books){
+              contentLoaded = true;
+              if(!embedded || JSON.stringify(d) !== JSON.stringify(embedded)){
+                renderAll(d);
+                refreshCards();
+              }
+              return;
+            }
+          }
+          loadFromDataJson();
+        }, function(){ loadFromDataJson(); });
+    } else {
+      loadFromDataJson();
+    }
+  } catch(e){ loadFromDataJson(); }
 })();
 </script>
 
@@ -7644,6 +7704,7 @@ calcDiploma(); calcBsc();
         }
         pdf.addImage(img, 'JPEG', (210 - w) / 2, 10, w, h);
         pdf.save('class-routine.pdf');
+        if(window.ST_track) window.ST_track('download', { type: 'routine_pdf' });
       }).catch(function(){ downloadRoutineHtml(); }).finally(function(){
         btn.disabled = false; btn.textContent = '📕 PDF ডাউনলোড করো';
       });
@@ -7659,6 +7720,7 @@ calcDiploma(); calcBsc();
     a.href = URL.createObjectURL(blob);
     a.download = 'class-routine.html';
     document.body.appendChild(a); a.click(); a.remove();
+    if(window.ST_track) window.ST_track('download', { type: 'routine_html' });
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   }
 
@@ -7947,8 +8009,8 @@ document.addEventListener('click', function(e){
    login count) and public.logins keeps one row per sign-in (email,
    time, IP, user-agent, provider). Passwords are handled by Supabase
    Auth only (bcrypt, server-side): the page never hashes or stores a
-   password itself. The old Google Sheet + https://transcendent-cocada-d4f0a4.netlify.app/api/auth auth backend is
-   retired; the https://transcendent-cocada-d4f0a4.netlify.app/api/* result-checker endpoints are separate and stay.
+   password itself. The old Google Sheet + /api/auth auth backend is
+   retired; the /api/* result-checker endpoints are separate and stay.
    Google sign-in: Google Identity Services (script loaded in <head>)
    renders Google's official button inside the login bottom sheet.
    Tapping it opens Google's account chooser, which lists the phone's
@@ -7986,6 +8048,24 @@ window.ST_reportActivity = function(type, detail){
       provider: window.ST_AUTH_USER.provider || '',
       action: type
     }).then(function(){}, function(){});
+  } catch(e){}
+};
+
+/* Full activity tracking into the Supabase user_activity table:
+   logins, logouts, bookmarks, CV submits, downloads, result checks —
+   everything a visitor does. Fire-and-forget like ST_reportActivity:
+   a failed write never blocks or breaks the action being tracked. */
+window.ST_track = function(action, detail, who){
+  var sb = window.sb;
+  if(!sb) return;
+  try {
+    sb.from('user_activity').insert({
+      user_id: (who && who.uid) || window.ST_AUTH_UID || null,
+      email: (who && who.email) || (window.ST_AUTH_USER && window.ST_AUTH_USER.email) || null,
+      action: action,
+      detail: detail || {},
+      user_agent: navigator.userAgent || ''
+    }, { returning: 'minimal' }).then(function(){}, function(){});
   } catch(e){}
 };
 
@@ -8166,6 +8246,7 @@ window.ST_reportActivity = function(type, detail){
   }
   if(logoutBtn) logoutBtn.addEventListener('click', function(){
     window.ST_reportActivity('logout', {});
+    window.ST_track('logout', {});
     if(window.sb){ try { window.sb.auth.signOut(); } catch(e){} }
     setUser(null);
   });
@@ -8232,7 +8313,8 @@ window.ST_reportActivity = function(type, detail){
             ip: ip || null, user_agent: navigator.userAgent || '',
             provider: provider, action: action
           });
-        });
+        })
+        .then(function(){ window.ST_track('login', { provider: provider }, { uid: user.id, email: user.email || '' }); });
     }).then(function(){}, function(){});
   }
 
@@ -8488,6 +8570,7 @@ window.ST_reportActivity = function(type, detail){
     window.ST_reportActivity(b.classList.contains('saved') ? 'unsave' : 'save', {
       id: id, title: b.getAttribute('data-bm-title') || ''
     });
+    window.ST_track(b.classList.contains('saved') ? 'bookmark_remove' : 'bookmark_add', { id: id, title: b.getAttribute('data-bm-title') || '' });
   }, true);
 })();
 
@@ -8499,7 +8582,10 @@ window.ST_reportActivity = function(type, detail){
 
   /* Reveal: IntersectionObserver first, with a scroll/resize rect check as
      a fallback so nothing can stay invisible if IO delivery is missed. */
-  var targets = document.querySelectorAll('#view-home .tool-card, #view-home .home-how .step, #view-home .welcome, #view-home .feat-strip, #view-home .stats-bar, .feat-card, .adm-card, .svc, .member');
+  /* .welcome is deliberately NOT a reveal target: it carries the
+     "AutoJukti সম্পর্কে জানো" button, and a control must never sit
+     inside an opacity-0 reveal wrapper on touch devices. */
+  var targets = document.querySelectorAll('#view-home .tool-card, #view-home .home-how .step, #view-home .feat-strip, #view-home .stats-bar, .feat-card, .adm-card, .svc, .member');
   targets.forEach(function(el, i){
     el.classList.add('rv');
     el.classList.add('d' + (i % 3));
