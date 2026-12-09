@@ -1608,6 +1608,9 @@ body>.sitefoot{margin-top:56px}
             <button class="menu-item navbtn" type="button" data-view="cv">📄 CV Maker</button>
             <button class="menu-item navbtn" type="button" data-view="saved">🔖 সেভ করা</button>
     <button class="menu-item navbtn" type="button" data-view="account">👤 আমার অ্যাকাউন্ট</button>
+    <button class="menu-item navbtn" type="button" data-view="cv-analyzer">🤖 AI CV Analyzer</button>
+    <button class="menu-item navbtn" type="button" data-view="mock-test">📝 Premium Mock Test</button>
+    <button class="menu-item navbtn" type="button" data-view="scholarship-alerts">🔔 Scholarship Alert</button>
             <button class="menu-item" type="button" onclick="goAboutSec('sec-contact')">✉️ যোগাযোগ — Contact</button>
             <button class="menu-item" type="button" onclick="goAboutSec('sec-terms')">📜 শর্তাবলি — Terms</button>
           </div>
@@ -1735,7 +1738,7 @@ body>.sitefoot{margin-top:56px}
       <h2>Scholarship</h2>
       <p>দেশি ও বিদেশি স্কলারশিপের যাচাই করা বিজ্ঞপ্তি — প্রতিটা কার্ডে “কীভাবে আবেদন করবে” ধাপে ধাপে লেখা, আর ডেডলাইন শেষ হলে কার্ড অটো সরে যায়।</p>
       <ul>
-        <li>PMEAT উপবৃত্তি — ডেডলাইন ৮ ডিসেম্বর</li>
+        <li>নতুন বিজ্ঞপ্তি এলে এখানেই যোগ হবে — প্রতি মাসে হালনাগাদ হয়</li>
         <li>বিদেশি স্কলারশিপ — Chevening, MEXT, DAAD, Erasmus</li>
         <li>যোগ্যতা যাচাই — Eligibility Checker</li>
       </ul>
@@ -1779,7 +1782,7 @@ body>.sitefoot{margin-top:56px}
       <h2>Exam Countdown</h2>
       <p>চলমান ডেডলাইনগুলোর লাইভ কাউন্টডাউন, আর নিজের SSC / HSC / ভর্তি পরীক্ষার তারিখ বসালে সেই পরীক্ষা পর্যন্ত দিন-ঘণ্টা গুনবে।</p>
       <ul>
-        <li>PMEAT, SICIP, বাংলাদেশ ব্যাংক AD — লাইভ কাউন্টডাউন</li>
+        <li>SICIP, বাংলাদেশ ব্যাংক AD — লাইভ কাউন্টডাউন</li>
         <li>নিজের পরীক্ষার তারিখ দিয়ে কাস্টম কাউন্টডাউন</li>
       </ul>
       <button class="open-btn" onclick="switchView('admission')">কাউন্টডাউন দেখো →</button>
@@ -1816,7 +1819,7 @@ body>.sitefoot{margin-top:56px}
       <h2>Scholarship Eligibility Checker</h2>
       <p>তোমার শিক্ষার ধাপ আর GPA বসাও — এই সাইটের চলমান স্কলারশিপ ও চাকরিগুলোর মধ্যে কোনটায় তুমি আবেদন করতে পারবে, সাথে সাথে দেখাবে।</p>
       <ul>
-        <li>PMEAT, বাংলাদেশ ব্যাংক AD, SICIP, বিদেশি স্কলারশিপ</li>
+        <li>বাংলাদেশ ব্যাংক AD, SICIP, বিদেশি স্কলারশিপ</li>
         <li>কেন যোগ্য / কেন নও — কারণসহ ফলাফল</li>
       </ul>
       <button class="open-btn" onclick="switchView('jobs')">যোগ্যতা যাচাই করো →</button>
@@ -2787,7 +2790,7 @@ body>.sitefoot{margin-top:56px}
   <div class="stats" aria-label="সারসংক্ষেপ">
     <div class="stat"><div class="num" id="statScholarship">১টি</div><div class="lbl">চলমান স্কলারশিপ</div></div>
     <div class="stat"><div class="num">৮টি</div><div class="lbl">বিদেশি স্কলারশিপের অফিসিয়াল লিংক</div></div>
-    <div class="stat urgent"><div class="num" id="eduNearestDays">—</div><div class="lbl">সবচেয়ে কাছের ডেডলাইন: PMEAT উপবৃত্তি, ৮ ডিসেম্বর</div></div>
+    <div class="stat urgent"><div class="num" id="eduNearestDays">—</div><div class="lbl" id="eduNearestLbl">সবচেয়ে কাছের ডেডলাইন</div></div>
   </div>
 
   <!-- ============ SCHOLARSHIPS (left column) ============ -->
@@ -2945,12 +2948,6 @@ body>.sitefoot{margin-top:56px}
     <h3>⏳ লাইভ কাউন্টডাউন — চলমান ডেডলাইন</h3>
     <p class="sub">এই সাইটে এখন চলমান বিজ্ঞপ্তিগুলোর ডেডলাইন পর্যন্ত বাকি সময়, প্রতি সেকেন্ডে আপডেট হয়।</p>
     <div class="cd-grid">
-      <div class="cd-card" data-cd="2026-12-08T23:59:59+06:00">
-        <div class="cd-name">PMEAT ডিগ্রি/ফাজিল উপবৃত্তি</div>
-        <div class="cd-date">ডেডলাইন: ৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯</div>
-        <div class="cd-big">—</div>
-        <div class="cd-hms"></div>
-      </div>
       <div class="cd-card" data-cd="2026-12-13T23:59:59+06:00">
         <div class="cd-name">SICIP Officer, বাংলাদেশ ব্যাংক</div>
         <div class="cd-date">আবেদন পৌঁছানোর শেষ তারিখ: ১৩ ডিসেম্বর ২০২৬</div>
@@ -3198,6 +3195,180 @@ body>.sitefoot{margin-top:56px}
   <div id="accountBody"><p style="text-align:center;color:var(--muted)">লোড হচ্ছে…</p></div>
 </main>
 
+<style>
+  #view-cv-analyzer,#view-mock-test,#view-scholarship-alerts{max-width:1080px}
+  .ai-badge{display:inline-block;background:#7c3aed;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;vertical-align:middle;margin-left:4px;letter-spacing:.04em}
+  .nf-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-top:14px}
+  .nf-card h3{margin:0 0 6px;font-size:18px}
+  .nf-card .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .nf-textarea{width:100%;min-height:180px;font-family:inherit;font-size:14px;line-height:1.6;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2,#f8fafc);color:var(--ink);resize:vertical;box-sizing:border-box}
+  .nf-input,.nf-select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);box-sizing:border-box}
+  .nf-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .nf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.nf-grid{grid-template-columns:1fr}}
+  .nf-list{list-style:none;margin:0;padding:0}
+  .nf-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55}
+  .nf-list li:last-child{border-bottom:none}
+  .nf-list li b{color:var(--ink)}
+  .nf-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-right:6px}
+  .nf-tag.bad{background:#fee2e2;color:#991b1b}
+  .nf-tag.warn{background:#fef3c7;color:#92400e}
+  .nf-tag.good{background:#dcfce7;color:#166534}
+  .nf-tag.info{background:#e0e7ff;color:#3730a3}
+  .premium-lock{border:2px dashed var(--gold,#d4a017);background:#fffbeb}
+  .mt-timer{font-size:20px;font-weight:800;color:var(--ink)}
+  .mt-timer.low{color:#b91c1c}
+  .mt-q{font-size:17px;font-weight:700;line-height:1.5;margin:12px 0}
+  .mt-opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;padding:12px 14px;margin:8px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+  .mt-opt:hover{border-color:var(--green)}
+  .mt-opt.sel{background:#e0e7ff;border-color:#3730a3}
+  .mt-opt.right{background:#dcfce7;border-color:#166534}
+  .mt-opt.wrong{background:#fee2e2;border-color:#991b1b}
+  .mt-opt:disabled{cursor:default;opacity:.85}
+  .mt-bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0}
+  .mt-bar i{display:block;height:100%;background:var(--green)}
+  .sa-match{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .sa-match:last-child{border-bottom:none}
+  .sa-match .t{flex:1;min-width:0}
+  .sa-match .t b{display:block;font-size:15px}
+  .sa-match .t span{font-size:13px;color:var(--muted)}
+  .acc-check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer}
+  .acc-check:last-child{border-bottom:none}
+  .acc-check input{margin-top:3px}
+  .acc-check.done b{text-decoration:line-through;color:var(--muted)}
+  .acc-check small{display:block;color:var(--muted);font-size:12.5px}
+</style>
+
+<!-- ================= AI CV ANALYZER ================= -->
+<main id="view-cv-analyzer" class="view" hidden>
+  <div class="tool-head">
+    <h2>🤖 AI CV Analyzer</h2>
+    <p>তোমার CV-র লেখা এখানে বসাও — ভুল, দুর্বলতা আর কী ভালো করা যায়, সব দেখিয়ে দেব। Basic বিশ্লেষণ সম্পূর্ণ ফ্রি।</p>
+  </div>
+  <div class="nf-card">
+    <h3>📄 তোমার CV</h3>
+    <p class="hint">নিচে CV-র লেখা পেস্ট করো, অথবা .txt ফাইল আপলোড করো। (PDF সরাসরি পড়া যায় না এখনো — লেখা কপি করে বসালেই হবে।)</p>
+    <textarea class="nf-textarea" id="cvaText" placeholder="এখানে তোমার CV-র লেখা পেস্ট করো…&#10;&#10;যেমন:&#10;নাম: রহিম উদ্দিন&#10;ইমেইল: rahim@example.com&#10;শিক্ষা: SSC, HSC, BSc…&#10;স্কিল: MS Word, Excel…"></textarea>
+    <div class="nf-row">
+      <label class="open-btn" style="cursor:pointer">📁 .txt ফাইল আপলোড করো<input type="file" id="cvaFile" accept=".txt" hidden></label>
+      <button class="open-btn" type="button" id="cvaAnalyzeBtn">🔍 বিশ্লেষণ করো (Basic — ফ্রি)</button>
+      <button class="open-btn" type="button" id="cvaClearBtn">মুছে ফেলো</button>
+    </div>
+  </div>
+  <div id="cvaResult"></div>
+  <div class="nf-card premium-lock">
+    <h3>🔒 Detailed Report (Premium)</h3>
+    <p class="hint">পুরো CV-র বিস্তারিত AI রিপোর্ট — প্রতিটা লাইনে মন্তব্য, চাকরির বিজ্ঞপ্তির সাথে মিল, আর সাজানো সাজেশন।</p>
+    <p><span class="nf-tag warn">Premium — শীঘ্রই আসছে</span></p>
+    <button class="open-btn" type="button" id="cvaDetailedBtn">✨ বিস্তারিত AI বিশ্লেষণ চাই</button>
+    <p class="hint" id="cvaDetailedMsg" style="margin-top:10px"></p>
+  </div>
+</main>
+
+<!-- ================= PREMIUM MOCK TEST ================= -->
+<main id="view-mock-test" class="view" hidden>
+  <div class="tool-head">
+    <h2>📝 Premium Mock Test</h2>
+    <p>আসল পরীক্ষার মতো সময় ধরে পূর্ণ মডেল টেস্ট — প্রশ্ন এই সাইটের যাচাই করা ৩৬০টি MCQ ব্যাংক থেকেই আসে। শেষে স্কোর, বিষয়ভিত্তিক ফল আর পুরো উত্তরপত্র ব্যাখ্যাসহ পাবে।</p>
+  </div>
+  <div class="nf-card" id="mtHome">
+    <h3>কোন মডেল টেস্ট দেবে?</h3>
+    <p class="hint">দুটোতেই ৩০টি প্রশ্ন, সময় ৩০ মিনিট। একবার শুরু করলে টাইমার চলতে থাকবে।</p>
+    <div class="nf-grid">
+      <div class="nf-card" style="margin-top:0">
+        <h3>🏛️ BCS মডেল টেস্ট</h3>
+        <p class="hint">BCS প্রিলিমিনারি ধাঁচের ৩০টি প্রশ্ন — বাংলা, ইংরেজি, গণিত, বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি, বিজ্ঞান, ICT, মানসিক দক্ষতা।</p>
+        <button class="open-btn" type="button" data-mt-start="bcs">পরীক্ষা শুরু করো →</button>
+      </div>
+      <div class="nf-card" style="margin-top:0">
+        <h3>🏦 Bank মডেল টেস্ট</h3>
+        <p class="hint">ব্যাংক নিয়োগ ধাঁচের ৩০টি প্রশ্ন — একই বিষয়গুলো, ব্যাংক পরীক্ষার ধরনে সাজানো।</p>
+        <button class="open-btn" type="button" data-mt-start="bank">পরীক্ষা শুরু করো →</button>
+      </div>
+    </div>
+    <div id="mtRanking"></div>
+  </div>
+  <div class="nf-card" id="mtExam" hidden>
+    <div class="nf-row" style="justify-content:space-between;margin-top:0">
+      <b id="mtTitle">মডেল টেস্ট</b>
+      <span class="mt-timer" id="mtTimer">৩০:০০</span>
+    </div>
+    <div class="mt-bar"><i id="mtProgress" style="width:0%"></i></div>
+    <p class="hint" id="mtCounter">প্রশ্ন ১ / ৩০</p>
+    <div class="mt-q" id="mtQ"></div>
+    <div id="mtOpts"></div>
+    <div class="nf-row">
+      <button class="open-btn" type="button" id="mtPrevBtn">← আগেরটা</button>
+      <button class="open-btn" type="button" id="mtNextBtn">পরেরটা →</button>
+      <button class="open-btn" type="button" id="mtSubmitBtn" style="margin-left:auto">জমা দাও</button>
+    </div>
+  </div>
+  <div id="mtResult"></div>
+  <div class="nf-card">
+    <h3>🏆 Ranking / Leaderboard <span class="nf-tag info">Premium</span></h3>
+    <p class="hint">সবার সাথে তুলনা করার লিডারবোর্ড এখনো আসেনি — সেটার জন্য সার্ভারে সবার স্কোর জমা রাখার ব্যবস্থা লাগবে। আপাতত নিচে তোমার নিজের এই ডিভাইসের সেরা স্কোরগুলো দেখতে পাবে।</p>
+    <div id="mtLocalRank"><p class="hint">এখনো কোনো মডেল টেস্ট দাওনি।</p></div>
+    <p class="hint">📋 Leaderboard — শীঘ্রই আসছে</p>
+  </div>
+</main>
+
+<!-- ================= SCHOLARSHIP ALERTS ================= -->
+<main id="view-scholarship-alerts" class="view" hidden>
+  <div class="tool-head">
+    <h2>🔔 Scholarship Alert</h2>
+    <p>তোমার লেভেল, GPA আর পছন্দ বসাও — চলমান স্কলারশিপগুলোর মধ্যে তোমার সাথে মিলে এমনগুলো এখনই দেখিয়ে দেব।</p>
+  </div>
+  <div class="nf-card">
+    <h3>🎯 তোমার যোগ্যতার প্রোফাইল</h3>
+    <p class="hint">এই তথ্য শুধু তোমার এই ব্রাউজারেই থাকবে — মিল খুঁজতে ব্যবহার হবে।</p>
+    <div class="nf-grid">
+      <div>
+        <label for="saLevel" style="font-weight:700;font-size:14px">তোমার লেভেল</label>
+        <select class="nf-select" id="saLevel" style="margin-top:6px">
+          <option value="">বেছে নাও…</option>
+          <option value="ssc">SSC</option>
+          <option value="hsc">HSC</option>
+          <option value="diploma">Diploma</option>
+          <option value="degree">Degree / Fazil / Honours</option>
+        </select>
+      </div>
+      <div>
+        <label for="saGpa" style="font-weight:700;font-size:14px">GPA (ঐচ্ছিক)</label>
+        <input class="nf-input" id="saGpa" type="number" min="0" max="5" step="0.01" placeholder="যেমন: 4.50" style="margin-top:6px">
+      </div>
+      <div>
+        <label for="saGroup" style="font-weight:700;font-size:14px">গ্রুপ</label>
+        <select class="nf-select" id="saGroup" style="margin-top:6px">
+          <option value="">সব গ্রুপ</option>
+          <option value="science">বিজ্ঞান</option>
+          <option value="commerce">ব্যবসায় শিক্ষা</option>
+          <option value="arts">মানবিক</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-weight:700;font-size:14px">আগ্রহ</label>
+        <div class="nf-row" style="margin-top:8px">
+          <label style="font-size:14px"><input type="checkbox" id="saIntLocal" checked> দেশি উপবৃত্তি</label>
+          <label style="font-size:14px"><input type="checkbox" id="saIntForeign" checked> বিদেশি স্কলারশিপ</label>
+        </div>
+      </div>
+    </div>
+    <div class="nf-row">
+      <button class="open-btn" type="button" id="saMatchBtn">🔍 মিল খুঁজে দেখাও</button>
+    </div>
+    <div id="saMatches" style="margin-top:12px"></div>
+  </div>
+  <div class="nf-card">
+    <h3>📧 ইমেইলে নতুন স্কলারশিপের খবর চাই?</h3>
+    <p class="hint">ইমেইল দিলে নতুন স্কলারশিপ এলে জানানো হবে। (ইমেইল অ্যালার্ট চালু হলে তবেই মেইল যাবে — এখন সাইনআপটা জমা থাকবে।)</p>
+    <div class="nf-row">
+      <input class="nf-input" id="saEmail" type="email" placeholder="তোমার ইমেইল — যেমন: you@example.com" style="flex:1;min-width:220px">
+      <button class="open-btn" type="button" id="saSignupBtn">সাইনআপ করো</button>
+    </div>
+    <p class="hint" id="saSignupMsg" style="margin-top:10px"></p>
+  </div>
+</main>
+
 <!-- ================= OTHER PAGE ================= -->
 <main id="view-other" class="view" hidden>
   <div class="tool-head">
@@ -3246,6 +3417,30 @@ body>.sitefoot{margin-top:56px}
       <h2>Course Page-এ যাও</h2>
       <p>Harvard, Stanford, Google-সহ বিশ্বের সেরা প্রতিষ্ঠানের যাচাই করা ফ্রি অনলাইন কোর্স।</p>
       <button class="open-btn" onclick="switchView('courses')">Course Page খোলো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🤖</div>
+      <h2>AI CV Analyzer</h2>
+      <p>CV-র ভুল, দুর্বলতা আর উন্নতির পরামর্শ — Basic বিশ্লেষণ সম্পূর্ণ ফ্রি।</p>
+      <button class="open-btn" onclick="switchView('cv-analyzer')">CV যাচাই করো →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">📝</div>
+      <h2>Premium Mock Test</h2>
+      <p>BCS ও ব্যাংক মডেল টেস্ট — ৩০টি প্রশ্ন, ৩০ মিনিট, স্কোর আর ব্যাখ্যাসহ উত্তরপত্র।</p>
+      <button class="open-btn" onclick="switchView('mock-test')">মডেল টেস্ট দাও →</button>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-pad">
+      <div class="tic">🔔</div>
+      <h2>Scholarship Alert</h2>
+      <p>তোমার লেভেল আর GPA অনুযায়ী চলমান স্কলারশিপের সাথে মিল খুঁজে দেবে।</p>
+      <button class="open-btn" onclick="switchView('scholarship-alerts')">অ্যালার্ট সেট করো →</button>
       </div>
     </article>
   </div>
@@ -3353,7 +3548,7 @@ body>.sitefoot{margin-top:56px}
 <button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false">🤖 <span>AI সহকারী</span></button>
 <section class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="AI সহকারী চ্যাট">
   <div class="chat-head">
-    <div><b>🤖 Student Tools সহকারী</b><small>CV • জব সার্কুলার • স্কলারশিপ • CGPA</small></div>
+    <div><b>🤖 Student Tools সহকারী<span class="ai-badge">AI</span></b><small>CV • জব সার্কুলার • স্কলারশিপ • CGPA</small></div>
     <button class="chat-close" id="chatClose" aria-label="চ্যাট বন্ধ করো">✕</button>
   </div>
   <div class="chat-body" id="chatBody"></div>
@@ -3380,7 +3575,7 @@ var VIEW_SEO = {
   calc:      { t:'CGPA ক্যালকুলেটর — ডিপ্লোমা, SSC, HSC | Student Tools', d:'Diploma (BTEB), BSc, SSC ও HSC-র CGPA/GPA হিসাব করো — Diploma-তে Probidhan 2016 ও Regulation 2022, দুই নিয়মেই; নম্বর বা গ্রেড বসালেই সাথে সাথে রেজাল্ট।' },
   cv:        { t:'CV Maker — ফ্রি সিভি বানাও | Student Tools', d:'ফর্মে তথ্য বসালেই লাইভ প্রিভিউসহ ফ্রি CV — ডাউনলোড করে “এই CV দিয়ে জব খোঁজো” বাটনে তোমার CV অনুযায়ী জব সাজেশনও পাবে।' },
   jobs:      { t:'চাকরির বিজ্ঞপ্তি ও রিমোট জব | Student Tools', d:'সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি আর দেশি-বিদেশি রিমোট জব — প্রতিটা কার্ডে ডেডলাইন, কর্মস্থল, বেতন আর ধাপে ধাপে আবেদনের নিয়ম। ডেডলাইন শেষ হলে কার্ড অটো সরে যায়।' },
-  education: { t:'স্কলারশিপ — দেশি ও বিদেশি | Student Tools', d:'দেশি উপবৃত্তি ও বিদেশি স্কলারশিপের অফিসিয়াল লিংক আর ডেডলাইন — PMEAT উপবৃত্তি, Chevening, MEXT, DAAD, Erasmus Mundus-সহ।' },
+  education: { t:'স্কলারশিপ — দেশি ও বিদেশি | Student Tools', d:'দেশি উপবৃত্তি ও বিদেশি স্কলারশিপের অফিসিয়াল লিংক আর ডেডলাইন — Chevening, MEXT, DAAD, Erasmus Mundus-সহ।' },
   admission: { t:'ভর্তি তথ্য | Student Tools', d:'সব বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার তারিখ এক পেজে — কাছের পরীক্ষা সবার আগে, লাইভ কাউন্টডাউন আর প্রতিটা বিশ্ববিদ্যালয়ের অফিসিয়াল সাইটের লিংকসহ।' },
   routine:   { t:'রুটিন মেকার | Student Tools', d:'নাম আর প্রতিষ্ঠান বসিয়ে ক্লাস যোগ করলেই দিন অনুযায়ী সাজানো ক্লাস রুটিন — শেষে PDF ডাউনলোড করে প্রিন্ট করা যায়।' },
   courses:   { t:'ফ্রি কোর্স | Student Tools', d:'Harvard, Stanford, Google-সহ বিশ্বের সেরা প্রতিষ্ঠানের ফ্রি অনলাইন কোর্স — Class Central-এ যাচাই করা, কোর্সের আসল পেজের লিংকসহ।' },
@@ -3389,7 +3584,10 @@ var VIEW_SEO = {
   about:     { t:'Student Tools সম্পর্কে — AutoJukti | Student Tools', d:'Student Tools বানিয়েছে AutoJukti — এই সাইট আর এর পেছনের দল সম্পর্কে জানো।' },
   saved:     { t:'সেভ করা তালিকা | Student Tools', d:'তোমার সেভ (বুকমার্ক) করা জব, স্কলারশিপ আর অন্যান্য আইটেমের তালিকা।' },
   other:     { t:'টুলস — অন্যান্য সব টুল | Student Tools', d:'CV Maker ও সেভ করা তালিকাসহ Student Tools-এর বাকি সব টুল এক জায়গায়।' },
-  privacy:   { t:'Privacy Policy | Student Tools', d:'Student Tools-এর Privacy Policy — তোমার তথ্য কী কাজে ব্যবহার হয়, কোথায় যায় আর কতদিন থাকে।' }
+  privacy:   { t:'Privacy Policy | Student Tools', d:'Student Tools-এর Privacy Policy — তোমার তথ্য কী কাজে ব্যবহার হয়, কোথায় যায় আর কতদিন থাকে।' },
+  'cv-analyzer': { t:'AI CV Analyzer — CV যাচাই করো | Student Tools', d:'তোমার CV-র ভুল, দুর্বলতা আর উন্নতির পরামর্শ — Basic বিশ্লেষণ সম্পূর্ণ ফ্রি।' },
+  'mock-test': { t:'Premium Mock Test — BCS ও ব্যাংক মডেল টেস্ট | Student Tools', d:'BCS ও ব্যাংক মডেল টেস্ট — ৩০টি প্রশ্ন, ৩০ মিনিট, স্কোর আর বিষয়ভিত্তিক ফল ব্যাখ্যাসহ।' },
+  'scholarship-alerts': { t:'Scholarship Alert — তোমার যোগ্যতা অনুযায়ী স্কলারশিপ | Student Tools', d:'তোমার লেভেল আর GPA অনুযায়ী চলমান স্কলারশিপের সাথে মিল খুঁজে দেবে — নতুন স্কলারশিপ এলে ইমেইলে খবর।' }
 };
 function applySeo(name){
   var seo = VIEW_SEO[name] || VIEW_SEO.home;
@@ -3415,6 +3613,8 @@ function switchView(name){
   window.scrollTo({ top: 0, behavior: 'smooth' });
   applySeo(name);
   if(name === 'account' && window.loadAccount) window.loadAccount();
+  if(name === 'mock-test' && window.initMockTest) window.initMockTest();
+  if(name === 'scholarship-alerts' && window.initScholarshipAlerts) window.initScholarshipAlerts();
   if(name === 'cv' && window.__fitCvPreview){
     setTimeout(window.__fitCvPreview, 80);
     setTimeout(window.__fitCvPreview, 400);
@@ -5265,7 +5465,9 @@ calcDiploma(); calcBsc();
   }
 
   var nd = document.getElementById('eduNearestDays');
-  if(nd && nearest !== null) nd.textContent = toBn(nearest) + ' দিন';
+  if(nd) nd.textContent = nearest !== null ? toBn(nearest) + ' দিন' : '—';
+  var nLbl = document.getElementById('eduNearestLbl');
+  if(nLbl) nLbl.textContent = live === 0 ? 'এই মুহূর্তে চলমান স্কলারশিপ নেই' : 'সবচেয়ে কাছের ডেডলাইন';
   }
   cardPass();
   window.__eduPass = cardPass;
@@ -5394,8 +5596,31 @@ calcDiploma(); calcBsc();
     lastText = text;
     lastTextAt = now;
     addUser(text);
-    addMsg('bot', answerFor(text));
+    tryAiAssistant(text);
     return true;
+  }
+
+  /* ---- AI সহকারী (n8n): আগে AI চেষ্টা করবে, না পারলে লোকাল উত্তর দেবে ---- */
+  function escAi(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function tryAiAssistant(text){
+    var ctrl = null, timer = null;
+    try { ctrl = new AbortController(); timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 10000); } catch(e){}
+    var opts = { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ question: text }) };
+    if(ctrl) opts.signal = ctrl.signal;
+    fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/ai-assistant-v2', opts).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error('bad status');
+      return r.text();
+    }).then(function(txt){
+      var ans = '';
+      try { var j = JSON.parse(txt); ans = (j && (j.answer || j.text || j.reply || j.message)) || ''; } catch(e){ ans = txt; }
+      ans = String(ans || '').trim();
+      if(ans){ addMsg('bot', '<p>' + escAi(ans).replace(/\n/g, '<br>') + '</p>'); }
+      else { addMsg('bot', answerFor(text)); }
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      addMsg('bot', answerFor(text));
+    });
   }
 
   var FOREIGN = [
@@ -5428,7 +5653,7 @@ calcDiploma(); calcBsc();
     cvSteps: '<p>ঠিক আছে, ধাপে ধাপে বলছি — চ্যাট ছেড়ে কোথাও যেতে হবে না, শুধু উপরের মেনুটা ব্যবহার করবে:</p><ul><li><b>ধাপ ১:</b> এই চ্যাটটা বন্ধ করে উপরের মেনু থেকে <b>CV Maker</b> চাপো।</li><li><b>ধাপ ২:</b> টেমপ্লেট (Classic / Modern / Minimal) আর রঙ বেছে নাও, তারপর নাম, ইমেইল, ফোন, ঠিকানা বসাও।</li><li><b>ধাপ ৩:</b> অভিজ্ঞতা, শিক্ষা আর স্কিল যোগ করো — স্কিল একটা করে লিখে Enter চাপো।</li><li><b>ধাপ ৪:</b> নিচের সবুজ <b>“CV ডাউনলোড করো”</b> বাটনে চাপলেই CV ফাইলটা ডাউনলোড হবে।</li><li><b>ধাপ ৫:</b> ডাউনলোডের পরের পেজে <b>“এই CV দিয়ে জব খোঁজো”</b> চাপলে তোমার স্কিল অনুযায়ী জব সাজেশন পাবে।</li></ul>',
     calcHelp: '<p>Calculator-এ মোট ৪টা হিসাব আছে (উপরের মেনু → <b>CGPA Calculator</b>):</p><ul><li><b>Diploma (BTEB, 4.00):</b> সেমিস্টার ওয়েটেজ নিয়মে — Regulation 2022 (ওজন 5/5/10/10/20/20/20/10) আর Probidhan 2016 (5/5/5/10/15/20/25/15), দুইটাই আছে।</li><li><b>BSc (UGC, 4.00):</b> কোর্সের ক্রেডিট আওয়ার দিয়ে — বেশি ক্রেডিটের কোর্সের গ্রেড বেশি গুরুত্ব পায়।</li><li><b>SSC ও HSC (বোর্ড, 5.00):</b> প্রতি সাবজেক্টের নম্বর বসালে গ্রেড পয়েন্ট অটো আসে; ঐচ্ছিক সাবজেক্টে 2.00-এর উপরের পয়েন্ট বোনাস যোগ হয়।</li></ul><p>সবগুলোতেই নম্বর বসানোর সাথে সাথে রেজাল্ট দেখায় — আলাদা করে হিসাবের বাটন চাপতে হয় না।</p>',
     jobList: '<p>এখন আবেদন চলছে এমন যাচাই করা বিজ্ঞপ্তি:</p><ul><li><b>বাংলাদেশ ব্যাংক — Assistant Director, ১৫০ পদ</b> · ডেডলাইন ২৭ ডিসেম্বর ২০২৬ · ফি ৳২০০ · <a href="https://erecruitment.bb.org.bd" target="_blank" rel="noopener">erecruitment.bb.org.bd</a></li><li><b>SICIP Officer (বাংলাদেশ ব্যাংক)</b> — চুক্তিভিত্তিক ১ পদ · আবেদন পৌঁছানোর শেষ তারিখ ১৩ ডিসেম্বর ২০২৬ · নোটিশ যাচাই: <a href="https://www.bb.org.bd" target="_blank" rel="noopener">bb.org.bd</a></li><li><b>PMEAT উপবৃত্তি</b> — ডেডলাইন ৮ ডিসেম্বর ২০২৬ · <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a></li></ul><p>BPSC-র সর্বশেষ নন-ক্যাডার বিজ্ঞপ্তি ৩০ নভেম্বর ২০২৬-এ বন্ধ হয়ে গেছে।</p>',
-    scholarships: '<p>স্কলারশিপের খবর:</p><ul><li><b>দেশি:</b> PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬ — ডেডলাইন <b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯</b> · আবেদন: <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a></li><li><b>বিদেশি:</b> Chevening (UK), MEXT (জাপান), DAAD (জার্মানি), Erasmus Mundus (ইউরোপ), Australia Awards, Türkiye Burslari, CSC (চীন) — ডেডলাইন প্রতিবছর বদলায়।</li></ul><p>কোনো নির্দিষ্ট দেশেরটা চাইলে শুধু দেশের নাম লিখো — যেমন “জাপানের স্কলারশিপ”।</p>',
+    scholarships: '<p>স্কলারশিপের খবর:</p><ul><li><b>দেশি:</b> এই মুহূর্তে চলমান কোনো দেশি উপবৃত্তি নেই — PMEAT-এর ডেডলাইন ৮ ডিসেম্বর ২০২৬ শেষ হয়ে গেছে। পরের সার্কুলার এলে Education পেজে যোগ হবে।</li><li><b>বিদেশি:</b> Chevening (UK), MEXT (জাপান), DAAD (জার্মানি), Erasmus Mundus (ইউরোপ), Australia Awards, Türkiye Burslari, CSC (চীন) — ডেডলাইন প্রতিবছর বদলায়।</li></ul><p>কোনো নির্দিষ্ট দেশেরটা চাইলে শুধু দেশের নাম লিখো — যেমন “জাপানের স্কলারশিপ”।</p>',
     foreign: ''
   };
   DETAILS.foreign = '<p>বিদেশি স্কলারশিপের পুরো তালিকা — অফিসিয়াল লিংকসহ:</p>' + foreignList([0,1,2,3,4,5,6,7]) + '<p>এগুলোর ডেডলাইন বছরে একবার আসে আর প্রতিবছর বদলায় — অফিসিয়াল সাইটে বর্তমান সার্কুলারটা দেখে নাও।</p>';
@@ -5461,11 +5686,11 @@ calcDiploma(); calcBsc();
       return '<p>CGPA/GPA হিসাবের জন্য <b>Calculator</b> আছে (উপরের মেনুতে) — Diploma (BTEB, Regulation 2022 ও Probidhan 2016), BSc (ক্রেডিট আওয়ার নিয়মে), SSC ও HSC (বোর্ড নিয়মে, ঐচ্ছিক বোনাসসহ)। নম্বর বসালেই সাথে সাথে রেজাল্ট।</p>' + moreBtn('calcHelp','কোনটায় কোন নিয়মে হিসাব হয় — বিস্তারিত বলো');
     }
     if(has('pmeat','উপবৃত্তি','stipend')){
-      return '<p><b>PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬</b> — আবেদন চলছে, ডেডলাইন <b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯</b>। সম্পূর্ণ অনলাইনে আবেদন: <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a>। জাতীয় বিশ্ববিদ্যালয় ও ইসলামী আরবি বিশ্ববিদ্যালয়ের ডিগ্রি/ফাজিল শিক্ষার্থীরা আবেদন করতে পারবে।</p>' + moreBtn('jobList','বাকি চলমান বিজ্ঞপ্তিগুলোও বলো');
+      return '<p><b>PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬</b> — ডেডলাইন শেষ হয়ে গেছে (<b>৮ ডিসেম্বর ২০২৬, রাত ১১:৫৯</b>)। পরের সার্কুলার এলে Education পেজে জানানো হবে। অফিসিয়াল সাইট: <a href="https://estipend.pmeat.gov.bd" target="_blank" rel="noopener">estipend.pmeat.gov.bd</a>।</p>' + moreBtn('jobList','বাকি চলমান বিজ্ঞপ্তিগুলোও বলো');
     }
     if(has('স্কলারশিপ','scholarship','বৃত্তি','নিউজ','news')){
       return '<p>এখনকার স্কলারশিপ নিউজ:</p><ul>' +
-        '<li><b>দেশি:</b> PMEAT ডিগ্রি/ফাজিল উপবৃত্তি — ডেডলাইন <b>৮ ডিসেম্বর ২০২৬</b> (আবেদন চলছে)</li>' +
+        '<li><b>দেশি:</b> এই মুহূর্তে চলমান কোনো দেশি উপবৃত্তি নেই — PMEAT-এর ডেডলাইন ৮ ডিসেম্বর ২০২৬ শেষ হয়ে গেছে</li>' +
         '<li><b>বিদেশি:</b> Chevening (UK), MEXT (জাপান), DAAD (জার্মানি), Erasmus (ইউরোপ), Australia Awards, Türkiye Burslari, CSC (চীন) — সবগুলোর অফিসিয়াল লিংক Education পেজে</li></ul>' +
         '<p>কোনো নির্দিষ্ট দেশের স্কলারশিপ চাইলে দেশের নাম লিখো — যেমন “জাপানের স্কলারশিপ”।</p>' + moreBtn('foreign','বিদেশি স্কলারশিপগুলোর অফিসিয়াল লিংক দাও') + '<br />' + googleLink('Bangladesh scholarship news 2026');
     }
@@ -5489,10 +5714,10 @@ calcDiploma(); calcBsc();
       return '<p>NCTB পাঠ্যবইয়ের ফ্রি PDF পাবে <b>বই</b> পেজে (উপরের মেনুতে) — নবম-দশম শ্রেণির ১৮টা বই, “ডাউনলোড” চাপলেই NCTB-র অফিসিয়াল Google Drive থেকে নামবে।</p><p>আর পড়াশোনার পাশাপাশি স্কিল শিখতে চাইলে <b>ফ্রি কোর্স</b> পেজে Class Central-এর যাচাই করা ফ্রি কোর্স আছে — প্রোগ্রামিং, AI, ইংরেজি, ব্যবসা ও ডিজাইন।</p>';
     }
     if(has('countdown','কাউন্টডাউন','কত দিন বাকি','কতদিন বাকি','পরীক্ষার তারিখ','exam date','ডেডলাইন কবে','ssc পরীক্ষা','hsc পরীক্ষা')){
-      return '<p>কাউন্টডাউন আছে <b>Admission</b> পেজে — চলমান ডেডলাইনগুলোর লাইভ হিসাব: <b>PMEAT উপবৃত্তি ৮ ডিসেম্বর ২০২৬</b>, <b>SICIP ১৩ ডিসেম্বর ২০২৬</b>, <b>বাংলাদেশ ব্যাংক AD ২৭ ডিসেম্বর ২০২৬</b>।</p><p>আর তোমার SSC / HSC / ভর্তি পরীক্ষার তারিখ জানা থাকলে একই পেজে তারিখটা বসিয়ে নিজের পরীক্ষার কাউন্টডাউনও বানাতে পারবে — দিন, ঘণ্টা, মিনিট, সেকেন্ডসহ লাইভ দেখাবে।</p>';
+      return '<p>কাউন্টডাউন আছে <b>Admission</b> পেজে — চলমান ডেডলাইনগুলোর লাইভ হিসাব: <b>SICIP ১৩ ডিসেম্বর ২০২৬</b>, <b>বাংলাদেশ ব্যাংক AD ২৭ ডিসেম্বর ২০২৬</b>।</p><p>আর তোমার SSC / HSC / ভর্তি পরীক্ষার তারিখ জানা থাকলে একই পেজে তারিখটা বসিয়ে নিজের পরীক্ষার কাউন্টডাউনও বানাতে পারবে — দিন, ঘণ্টা, মিনিট, সেকেন্ডসহ লাইভ দেখাবে।</p>';
     }
     if(has('যোগ্য','যোগ্যতা','eligib','আবেদন করতে পারব','পারব কিনা','আমি কি')){
-      return '<p>যোগ্যতা যাচাইয়ের টুল আছে <b>Job</b> পেজে — “তুমি কোনটার যোগ্য? Eligibility Checker” অংশে তোমার শিক্ষার ধাপ (SSC পাস / HSC পাস / ডিগ্রি-ফাজিলে পড়ছি / অনার্স শেষ) আর GPA বসালেই দেখাবে কোনটায় আবেদন করতে পারবে:</p><ul><li><b>PMEAT উপবৃত্তি:</b> জাতীয়/ইসলামী আরবি বিশ্ববিদ্যালয়ের ডিগ্রি (পাস) ও ফাজিল শিক্ষার্থীদের জন্য</li><li><b>বাংলাদেশ ব্যাংক AD:</b> মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতক শেষ হতে হবে</li><li><b>বিদেশি স্কলারশিপ:</b> Chevening-এ স্নাতক লাগে, MEXT-তে HSC পাসেও সুযোগ থাকে — অফিসিয়াল সাইটে যাচাই করতে হয়</li></ul>';
+      return '<p>যোগ্যতা যাচাইয়ের টুল আছে <b>Job</b> পেজে — “তুমি কোনটার যোগ্য? Eligibility Checker” অংশে তোমার শিক্ষার ধাপ (SSC পাস / HSC পাস / ডিগ্রি-ফাজিলে পড়ছি / অনার্স শেষ) আর GPA বসালেই দেখাবে কোনটায় আবেদন করতে পারবে:</p><ul><li><b>বাংলাদেশ ব্যাংক AD:</b> মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতক শেষ হতে হবে</li><li><b>বিদেশি স্কলারশিপ:</b> Chevening-এ স্নাতক লাগে, MEXT-তে HSC পাসেও সুযোগ থাকে — অফিসিয়াল সাইটে যাচাই করতে হয়</li></ul>';
     }
     if(has('সেভ','bookmark','বুকমার্ক','save','পছন্দের')){
       return '<p>পছন্দের কার্ড সেভ করতে কার্ডের <b>🔖 সেভ করো</b> বাটনটা চাপো — স্কলারশিপ, চাকরি আর ভর্তি তথ্য কার্ডে আছে। সেভ করা সবকিছু একসাথে পাবে উপরের মেনুর <b>🔖 সেভ করা</b> পেজে। তালিকাটা এই ব্রাউজার সেশনেই থাকে।</p>';
@@ -5604,6 +5829,9 @@ calcDiploma(); calcBsc();
   VIEW_IDS.books = 'view-books';
   VIEW_IDS.saved = 'view-saved';
   VIEW_IDS.account = 'view-account';
+  VIEW_IDS['cv-analyzer'] = 'view-cv-analyzer';
+  VIEW_IDS['mock-test'] = 'view-mock-test';
+  VIEW_IDS['scholarship-alerts'] = 'view-scholarship-alerts';
   VIEW_IDS.privacy = 'view-privacy';
   VIEW_IDS.other = 'view-other';
 
@@ -5678,11 +5906,13 @@ calcDiploma(); calcBsc();
     Promise.all([
       sb.from('profiles').select('*').eq('id', uid).maybeSingle(),
       sb.from('user_activity').select('action,detail,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(120),
-      sb.from('cv_submissions').select('name,email,category,status,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(20)
+      sb.from('cv_submissions').select('name,email,category,status,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(20),
+      sb.from('deadline_subscriptions').select('item_title,deadline,created_at').eq('email', (user.email || '')).order('created_at', { ascending: false }).limit(20)
     ]).then(function(res){
       var prof = (res[0] && res[0].data) || {};
       var rows = (res[1] && res[1].data) || [];
       var cvs = (res[2] && res[2].data) || [];
+      var apps = (res[3] && res[3].data) || [];
       __accRows = rows;
       __accFilter = 'all';
       var name = prof.name || user.name || 'শিক্ষার্থী';
@@ -5717,6 +5947,27 @@ calcDiploma(); calcBsc();
         return '<div class="acc-row"><div class="acc-ic gold">🔖</div><div class="t"><b><a href="' + esc(s.url || '#') + '" target="_blank" rel="noopener">' + esc(s.title || s.id) + '</a></b><span>' + esc(s.meta || '') + '</span></div></div>';
       }).join('');
       h += '</div>';
+      /* আমার কোর্স — অগ্রগতি এই ব্রাউজারে (localStorage) থাকে */
+      var courses = [];
+      try { var sd2 = JSON.parse(document.getElementById('site-data').textContent); courses = Array.isArray(sd2.courses) ? sd2.courses : []; } catch(e){}
+      var prog = {};
+      try { prog = JSON.parse(localStorage.getItem('st_course_progress_v1') || '{}') || {}; } catch(e){}
+      var doneCount = courses.filter(function(c, ci){ return !!prog['c' + ci]; }).length;
+      h += '<div class="acc-sec"><h3 id="accCourseHead">🎓 আমার কোর্স (' + toBn(doneCount) + '/' + toBn(courses.length) + ' শেষ)</h3><p class="hint">ফ্রি কোর্স পেজের কোর্সগুলো — যেটা শেষ করেছো, সেটায় টিক দাও।</p>';
+      if(!courses.length) h += '<div class="acc-empty">কোর্সের তালিকা পাওয়া যায়নি।</div>';
+      else h += courses.map(function(c, ci){
+        var key = 'c' + ci;
+        var done = !!prog[key];
+        return '<label class="acc-check' + (done ? ' done' : '') + '"><input type="checkbox" data-course="' + key + '"' + (done ? ' checked' : '') + '><span><b>' + esc(c.title || 'কোর্স') + '</b><small>' + esc((c.org || '') + (c.meta ? ' · ' + c.meta : '')) + '</small></span></label>';
+      }).join('');
+      h += '</div>';
+      /* আমার আবেদন — ডেডলাইন রিমাইন্ডার সাইনআপ */
+      h += '<div class="acc-sec"><h3>📝 আমার আবেদন</h3><p class="hint">যেসব ডেডলাইনের জন্য “রিমাইন্ডার চাই” করেছো — তোমার ইমেইল দিয়ে জমা থাকা সাইনআপগুলো।</p>';
+      if(!apps.length) h += '<div class="acc-empty">এখনো কোনো রিমাইন্ডার সাইনআপ পাওয়া যায়নি। ডেডলাইন কার্ডে “রিমাইন্ডার চাই” চাপলে এখানে দেখাবে।</div>';
+      else h += apps.map(function(a){
+        return '<div class="acc-row"><div class="acc-ic gold">⏰</div><div class="t"><b>' + esc(a.item_title || 'ডেডলাইন') + '</b><span>রিমাইন্ডার চাওয়া হয়েছে' + (a.deadline ? ' · ডেডলাইন: ' + esc(a.deadline) : '') + '</span></div><div class="r">' + esc(accTimeAgo(a.created_at)) + '</div></div>';
+      }).join('');
+      h += '</div>';
       h += '<div class="acc-sec"><h3>🕘 আমার কাজের ইতিহাস</h3><p class="hint">নতুন থেকে পুরনো — সিরিয়ালে সাজানো।</p>'
         + '<div class="acc-tabs">'
         + '<button type="button" class="acc-tab on" data-f="all">সব</button>'
@@ -5734,6 +5985,23 @@ calcDiploma(); calcBsc();
           b.classList.add('on');
           __accFilter = b.getAttribute('data-f');
           accRenderRows();
+        });
+      });
+      body.querySelectorAll('[data-course]').forEach(function(cb){
+        cb.addEventListener('change', function(){
+          try {
+            var p2 = JSON.parse(localStorage.getItem('st_course_progress_v1') || '{}') || {};
+            if(cb.checked) p2[cb.getAttribute('data-course')] = 1; else delete p2[cb.getAttribute('data-course')];
+            localStorage.setItem('st_course_progress_v1', JSON.stringify(p2));
+            var lbl = cb.closest('.acc-check');
+            if(lbl) lbl.classList.toggle('done', cb.checked);
+            var head = document.getElementById('accCourseHead');
+            if(head){
+              var total2 = body.querySelectorAll('[data-course]').length;
+              var done2 = body.querySelectorAll('[data-course]:checked').length;
+              head.textContent = '🎓 আমার কোর্স (' + toBn(done2) + '/' + toBn(total2) + ' শেষ)';
+            }
+          } catch(e){}
         });
       });
     }).catch(function(){
@@ -6084,12 +6352,6 @@ calcDiploma(); calcBsc();
         return;
       }
       var items = [];
-      /* PMEAT */
-      if(level === 'degree'){
-        items.push({ st:'ok', chip:'✅ আবেদন করতে পারবে', t:'PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬', p:'তুমি ডিগ্রি/ফাজিল ধাপে আছো — এটাই এই উপবৃত্তির মূল শর্ত। ডেডলাইন ৮ ডিসেম্বর ২০২৬; আবেদন: estipend.pmeat.gov.bd। মেয়েদের ক্ষেত্রে ১০০% আবেদনকারীকে সুপারিশ করা হবে বলে নোটিশে আছে।' });
-      } else {
-        items.push({ st:'no', chip:'❌ এই ধাপে হবে না', t:'PMEAT ডিগ্রি (পাস) ও ফাজিল উপবৃত্তি ২০২৬', p:'এটা শুধু জাতীয় বিশ্ববিদ্যালয় ও ইসলামী আরবি বিশ্ববিদ্যালয়ের ডিগ্রি (পাস) ও ফাজিল শিক্ষার্থীদের জন্য — তোমার ধাপ এর সঙ্গে মেলে না।' });
-      }
       /* BB AD */
       if(level === 'graduate'){
         items.push({ st:'ok', chip:'✅ আবেদন করতে পারবে', t:'বাংলাদেশ ব্যাংক — Assistant Director (১৫০ পদ)', p:'মাস্টার্স অথবা ৪ বছর মেয়াদি স্নাতক থাকলেই আবেদন করা যায়, আর ফলাফল ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে হবে। ফি ৳২০০, আবেদন: erecruitment.bb.org.bd।' });
@@ -7598,6 +7860,451 @@ window.buildJobPostings = buildJobPostings;
     setNum('homeStatBooks', document.querySelectorAll('#booksSscSec .book-card').length);
   };
   window.refreshHomeStats();
+})();
+</script>
+
+<script>
+/* ================= NEW FEATURES: AI CV Analyzer, Premium Mock Test, Scholarship Alerts ================= */
+(function(){
+  "use strict";
+  var BN2 = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn2(n){ return String(n).replace(/[0-9]/g, function(d){ return BN2[+d]; }); }
+  function esc2(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function getSiteData(){
+    try { return JSON.parse(document.getElementById('site-data').textContent) || {}; } catch(e){ return {}; }
+  }
+  function track2(action, detail){
+    try { if(window.ST_track) window.ST_track(action, detail || {}); } catch(e){}
+  }
+
+  /* ---------------- AI CV Analyzer (Basic — সম্পূর্ণ ফ্রি, ক্লায়েন্ট-সাইড) ---------------- */
+  var cvaText = document.getElementById('cvaText');
+  var cvaFile = document.getElementById('cvaFile');
+  var cvaResult = document.getElementById('cvaResult');
+  var cvaDetailedMsg = document.getElementById('cvaDetailedMsg');
+  function cvaHas(text){
+    for(var i=0;i<arguments.length;i++){
+      if(i===0) continue;
+      if(text.indexOf(arguments[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function analyzeCV(text){
+    var t = (text || '').trim();
+    var lower = t.toLowerCase();
+    var words = t ? t.split(/\s+/).filter(Boolean).length : 0;
+    var issues = [], weak = [], tips = [];
+    var score = 100;
+    /* যোগাযোগ */
+    var hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(t);
+    var hasPhone = /(01[3-9]\d{8}|\+?8801[3-9]\d{8})/.test(t.replace(/[\s-]/g,''));
+    if(!hasEmail){ issues.push('<b>ইমেইল ঠিকানা পাওয়া যায়নি।</b> CV-র উপরে নামের নিচেই ইমেইল লেখা জরুরি — না হলে নিয়োগকারী তোমাকে ডাকতে পারবে না।'); score -= 15; }
+    if(!hasPhone){ issues.push('<b>ফোন নম্বর পাওয়া যায়নি।</b> সচল মোবাইল নম্বর (01XXXXXXXXX) যোগ করো।'); score -= 10; }
+    /* সেকশন */
+    var hasEdu = cvaHas(lower,'শিক্ষা','education','ssc','hsc','b.sc','bsc','বিএসসি','diploma','ডিপ্লোমা','degree','ডিগ্রি','honours','অনার্স','masters','মাস্টার্স','বিএ ','এমএ ');
+    var hasSkills = cvaHas(lower,'skill','স্কিল','দক্ষতা','ms word','excel','computer','কম্পিউটার','typing','টাইপিং');
+    var hasExp = cvaHas(lower,'experience','অভিজ্ঞতা','work experience','কাজের অভিজ্ঞতা');
+    var hasObj = cvaHas(lower,'objective','উদ্দেশ্য','career objective','লক্ষ্য','profile','প্রোফাইল','summary','সারাংশ');
+    if(!hasEdu){ issues.push('<b>শিক্ষাগত যোগ্যতার অংশ পাওয়া যায়নি।</b> SSC থেকে সর্বশেষ ডিগ্রি পর্যন্ত পরীক্ষার নাম, বছর আর প্রতিষ্ঠান লেখো।'); score -= 15; }
+    if(!hasSkills){ weak.push('<b>স্কিলের অংশ নেই।</b> তুমি কী কী পারো — যেমন MS Word, Excel, টাইপিং — আলাদা করে লেখো।'); score -= 10; }
+    if(!hasExp){ weak.push('<b>কাজের অভিজ্ঞতা নেই।</b> নতুন হলে সমস্যা নেই — প্রজেক্ট, কোর্সের কাজ, ভলান্টিয়ার কাজ বা ইন্টার্নশিপ থাকলে সেটা লেখো।'); score -= 5; }
+    if(!hasObj){ tips.push('শুরুতে ২–৩ লাইনের <b>ক্যারিয়ার লক্ষ্য</b> যোগ করলে CV-টা আরও পরিষ্কার দেখাবে।'); }
+    /* দৈর্ঘ্য */
+    if(words < 50){ issues.push('<b>CV খুব ছোট (' + toBn2(words) + ' শব্দ)।</b> এত কম লেখায় তোমার সম্পর্কে কিছুই বোঝা যায় না — শিক্ষা, স্কিল আর যোগাযোগের তথ্য পূর্ণ করো।'); score -= 10; }
+    else if(words < 120){ weak.push('<b>CV একটু ছোট (' + toBn2(words) + ' শব্দ)।</b> স্কিল আর শিক্ষার বিস্তারিত যোগ করলে আরও ভালো হবে।'); score -= 5; }
+    else if(words > 800){ weak.push('<b>CV অনেক লম্বা (' + toBn2(words) + ' শব্দ)।</b> ১–২ পাতায় রাখার চেষ্টা করো — অপ্রয়োজনীয় লাইন বাদ দাও।'); score -= 5; }
+    /* ফলাফলে সংখ্যা */
+    if(!/\d/.test(t)){ tips.push('ফলাফলে <b>সংখ্যা</b> যোগ করো — যেমন “৩০ জন শিক্ষার্থীকে পড়িয়েছি” বা “টাইপিং গতি ৩০ শব্দ/মিনিট”। সংখ্যা থাকলে CV বিশ্বাসযোগ্য হয়।'); }
+    /* বানান/গঠন */
+    if(/(\b\w+\b)([ \t]+\1\b){2,}/i.test(t)){ tips.push('একই শব্দ পরপর কয়েকবার এসেছে — একবার চোখ বুলিয়ে দেখো, কোথাও ভুল করে একই লাইন দুবার লেখা হয়নি তো।'); }
+    if(words > 0 && t.indexOf('\n') === -1 && words > 150){ tips.push('সব লেখা একটানা প্যারাগ্রাফে আছে — <b>শিক্ষা, স্কিল, অভিজ্ঞতা</b> আলাদা শিরোনামে ভাগ করলে পড়তে সহজ হবে।'); }
+    if(score < 0) score = 0;
+    return { score: score, words: words, issues: issues, weak: weak, tips: tips };
+  }
+  function cvaRender(r){
+    var h = '<div class="nf-card"><h3>📊 Basic বিশ্লেষণের ফলাফল</h3>'
+      + '<p>স্কোর: <b style="font-size:26px">' + toBn2(r.score) + '</b> / ১০০ · মোট শব্দ: ' + toBn2(r.words) + 'টি</p>'
+      + '<div class="mt-bar"><i style="width:' + r.score + '%"></i></div>';
+    if(r.score >= 80) h += '<p><span class="nf-tag good">খুব ভালো</span> CV-টা মোটামুটি গোছানো — নিচের পরামর্শগুলো মেনে চললে আরও ভালো হবে।</p>';
+    else if(r.score >= 60) h += '<p><span class="nf-tag warn">মোটামুটি</span> কিছু গুরুত্বপূর্ণ জিনিস বাকি আছে — নিচের ভুলগুলো ঠিক করো।</p>';
+    else h += '<p><span class="nf-tag bad">অনেক কিছু বাকি</span> নিচের ভুলগুলো ঠিক না করলে এই CV দিয়ে ডাক পাওয়া কঠিন হবে।</p>';
+    h += '<h3 style="margin-top:14px">❌ ভুল</h3>';
+    h += r.issues.length ? '<ul class="nf-list">' + r.issues.map(function(x){ return '<li><span class="nf-tag bad">ভুল</span>' + x + '</li>'; }).join('') + '</ul>' : '<p class="hint">বড় কোনো ভুল পাওয়া যায়নি। 👍</p>';
+    h += '<h3 style="margin-top:14px">⚠️ দুর্বলতা</h3>';
+    h += r.weak.length ? '<ul class="nf-list">' + r.weak.map(function(x){ return '<li><span class="nf-tag warn">দুর্বল</span>' + x + '</li>'; }).join('') + '</ul>' : '<p class="hint">কোনো বড় দুর্বলতা চোখে পড়েনি। 👍</p>';
+    h += '<h3 style="margin-top:14px">💡 উন্নতির পরামর্শ</h3>';
+    h += r.tips.length ? '<ul class="nf-list">' + r.tips.map(function(x){ return '<li><span class="nf-tag info">পরামর্শ</span>' + x + '</li>'; }).join('') + '</ul>' : '<p class="hint">আপাতত আর কোনো পরামর্শ নেই — CV-টা ভালো আছে।</p>';
+    h += '<p class="hint" style="margin-top:10px">এটা Basic (ফ্রি) বিশ্লেষণ — শুধু CV-র লেখার গঠন দেখে বলা হয়েছে। বিস্তারিত AI রিপোর্টের জন্য নিচের Premium অংশটা দেখো।</p></div>';
+    cvaResult.innerHTML = h;
+  }
+  var cvaAnalyzeBtn = document.getElementById('cvaAnalyzeBtn');
+  if(cvaAnalyzeBtn) cvaAnalyzeBtn.addEventListener('click', function(){
+    var text = cvaText.value || '';
+    if(!text.trim()){ cvaResult.innerHTML = '<div class="nf-card"><p class="hint">আগে উপরে CV-র লেখা বসাও, তারপর বিশ্লেষণ করো।</p></div>'; return; }
+    cvaRender(analyzeCV(text));
+    track2('cv_analyzer', { result: 'basic' });
+    if(cvaResult.scrollIntoView) cvaResult.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  var cvaClearBtn = document.getElementById('cvaClearBtn');
+  if(cvaClearBtn) cvaClearBtn.addEventListener('click', function(){
+    cvaText.value = ''; cvaResult.innerHTML = ''; if(cvaFile) cvaFile.value = '';
+  });
+  if(cvaFile) cvaFile.addEventListener('change', function(){
+    var f = cvaFile.files && cvaFile.files[0];
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){ cvaText.value = String(rd.result || ''); };
+    rd.readAsText(f);
+  });
+  var cvaDetailedBtn = document.getElementById('cvaDetailedBtn');
+  if(cvaDetailedBtn) cvaDetailedBtn.addEventListener('click', function(){
+    var text = (cvaText.value || '').trim();
+    if(!text){ cvaDetailedMsg.textContent = 'আগে উপরে CV-র লেখা বসাও, তারপর বিস্তারিত বিশ্লেষণ চাও।'; return; }
+    cvaDetailedMsg.textContent = 'বিস্তারিত বিশ্লেষণ চাওয়া হচ্ছে…';
+    cvaDetailedBtn.disabled = true;
+    var ctrl = null, timer = null;
+    try { ctrl = new AbortController(); timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000); } catch(e){}
+    var opts = { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ text: text }) };
+    if(ctrl) opts.signal = ctrl.signal;
+    fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/cv-analyzer', opts).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error('bad status');
+      return r.json();
+    }).then(function(j){
+      var ans = j && (j.answer || j.report || j.text || j.reply || j.message);
+      cvaDetailedMsg.textContent = (ans && String(ans).trim())
+        ? String(ans)
+        : 'বিস্তারিত AI বিশ্লেষণ এখনো চালু হয়নি — শীঘ্রই আসছে। আপাতত উপরের Basic বিশ্লেষণটা দেখো।';
+      track2('cv_analyzer', { result: 'detailed' });
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      cvaDetailedMsg.textContent = 'বিস্তারিত AI বিশ্লেষণ এখনো চালু হয়নি — শীঘ্রই আসছে। আপাতত উপরের Basic বিশ্লেষণটা দেখো।';
+    }).then(function(){ cvaDetailedBtn.disabled = false; });
+  });
+
+  /* ---------------- Premium Mock Test (৩৬০টি MCQ ব্যাংক থেকে) ---------------- */
+  var MT_TOPICS = {
+    'Bangla':'বাংলা', 'English':'ইংরেজি', 'Math':'গণিত',
+    'Bangladesh Affairs':'বাংলাদেশ বিষয়াবলি', 'International Affairs':'আন্তর্জাতিক বিষয়াবলি',
+    'General Science':'সাধারণ বিজ্ঞান', 'ICT':'ICT', 'Mental Ability':'মানসিক দক্ষতা'
+  };
+  var mtBank = null, mtBankPromise = null;
+  function loadBank(){
+    if(mtBank) return Promise.resolve(mtBank);
+    if(mtBankPromise) return mtBankPromise;
+    mtBankPromise = fetch('job-exam/index.html').then(function(r){
+      if(!r.ok) throw new Error('fetch fail');
+      return r.text();
+    }).then(function(html){
+      var m = html.match(/<script[^>]*id="exam-data"[^>]*>([\s\S]*?)<\/script>/);
+      if(!m) throw new Error('no data');
+      mtBank = JSON.parse(m[1]);
+      return mtBank;
+    }).catch(function(err){
+      mtBankPromise = null;
+      throw err;
+    });
+    return mtBankPromise;
+  }
+  var mt = { kind:null, levelIdx:0, qs:[], idx:0, answers:{}, left:1800, timer:null, done:false };
+  var mtHome = document.getElementById('mtHome');
+  var mtExam = document.getElementById('mtExam');
+  var mtResult = document.getElementById('mtResult');
+  function mtBest(){
+    try { return JSON.parse(localStorage.getItem('st_mock_best_v1') || '{}') || {}; } catch(e){ return {}; }
+  }
+  function mtSaveBest(kind, score, pct){
+    try {
+      var b = mtBest();
+      if(!b[kind] || score > b[kind].score) b[kind] = { score: score, pct: pct, date: new Date().toISOString() };
+      localStorage.setItem('st_mock_best_v1', JSON.stringify(b));
+      var atts = [];
+      try { atts = JSON.parse(localStorage.getItem('st_mock_attempts_v1') || '[]') || []; } catch(e){}
+      atts.unshift({ kind: kind, score: score, pct: pct, date: new Date().toISOString() });
+      localStorage.setItem('st_mock_attempts_v1', JSON.stringify(atts.slice(0, 10)));
+    } catch(e){}
+  }
+  function mtRenderRank(){
+    var b = mtBest();
+    var atts = [];
+    try { atts = JSON.parse(localStorage.getItem('st_mock_attempts_v1') || '[]') || []; } catch(e){}
+    function bestLine(kind, label){
+      if(b[kind]) return '<li><b>' + label + ':</b> সেরা স্কোর ' + toBn2(b[kind].score) + '/৩০ (' + toBn2(b[kind].pct) + '%)</li>';
+      return '<li><b>' + label + ':</b> এখনো দেওয়া হয়নি।</li>';
+    }
+    var h = '<h3 style="margin-top:16px">📊 তোমার সেরা স্কোর (এই ডিভাইসে)</h3><ul class="nf-list">'
+      + bestLine('bcs', 'BCS মডেল টেস্ট') + bestLine('bank', 'Bank মডেল টেস্ট') + '</ul>';
+    if(atts.length){
+      h += '<h3 style="margin-top:14px">🕘 শেষ চেষ্টাগুলো</h3><ul class="nf-list">' + atts.slice(0,5).map(function(a){
+        return '<li>' + (a.kind === 'bcs' ? 'BCS' : 'Bank') + ' — স্কোর ' + toBn2(a.score) + '/৩০ (' + toBn2(a.pct) + '%)</li>';
+      }).join('') + '</ul>';
+    }
+    var rk = document.getElementById('mtRanking');
+    if(rk) rk.innerHTML = h;
+    var lr = document.getElementById('mtLocalRank');
+    if(lr) lr.innerHTML = h;
+  }
+  window.initMockTest = function(){
+    mtRenderRank();
+    if(!mt.kind || mt.done){
+      if(mtHome) mtHome.hidden = false;
+      if(mtExam) mtExam.hidden = true;
+    }
+  };
+  function mtFmtTime(s){
+    var m = Math.floor(s / 60), ss = s % 60;
+    return toBn2(String(m).padStart(2, '0')) + ':' + toBn2(String(ss).padStart(2, '0'));
+  }
+  function mtShowQ(){
+    var q = mt.qs[mt.idx];
+    if(!q) return;
+    document.getElementById('mtCounter').textContent = 'প্রশ্ন ' + toBn2(mt.idx + 1) + ' / ' + toBn2(mt.qs.length);
+    document.getElementById('mtQ').textContent = q.q;
+    document.getElementById('mtProgress').style.width = Math.round(((mt.idx + 1) / mt.qs.length) * 100) + '%';
+    var host = document.getElementById('mtOpts');
+    host.innerHTML = '';
+    q.options.forEach(function(opt, oi){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mt-opt' + (mt.answers[mt.idx] === oi ? ' sel' : '');
+      b.textContent = String.fromCharCode(0x0995 + oi) + '. ' + opt;
+      b.addEventListener('click', function(){
+        mt.answers[mt.idx] = oi;
+        host.querySelectorAll('.mt-opt').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+      });
+      host.appendChild(b);
+    });
+    document.getElementById('mtPrevBtn').disabled = mt.idx === 0;
+    document.getElementById('mtNextBtn').textContent = mt.idx === mt.qs.length - 1 ? 'শেষ প্রশ্ন ✓' : 'পরেরটা →';
+  }
+  function mtStart(kind){
+    loadBank().then(function(bank){
+      var levelIdx = kind === 'bcs' ? 10 : 11;
+      var lvl = bank[levelIdx];
+      if(!lvl || !lvl.questions || !lvl.questions.length){
+        mtResult.innerHTML = '<div class="nf-card"><p class="hint">প্রশ্ন ব্যাংক লোড করা যায়নি — <a href="job-exam/">Job Exam পেজে</a> গিয়ে পরীক্ষা দাও।</p></div>';
+        return;
+      }
+      mt.kind = kind; mt.levelIdx = levelIdx; mt.qs = lvl.questions.slice(0, 30);
+      mt.idx = 0; mt.answers = {}; mt.left = 1800; mt.done = false;
+      document.getElementById('mtTitle').textContent = kind === 'bcs' ? '🏛️ BCS মডেল টেস্ট' : '🏦 Bank মডেল টেস্ট';
+      mtHome.hidden = true; mtResult.innerHTML = ''; mtExam.hidden = false;
+      mtShowQ();
+      if(mt.timer) clearInterval(mt.timer);
+      var tEl = document.getElementById('mtTimer');
+      tEl.textContent = mtFmtTime(mt.left);
+      tEl.classList.remove('low');
+      mt.timer = setInterval(function(){
+        mt.left--;
+        tEl.textContent = mtFmtTime(Math.max(mt.left, 0));
+        if(mt.left <= 300) tEl.classList.add('low');
+        if(mt.left <= 0){ clearInterval(mt.timer); mtSubmit(true); }
+      }, 1000);
+      track2('exam_start', { mode: 'mock', level: kind });
+      if(mtExam.scrollIntoView) mtExam.scrollIntoView({ behavior:'smooth' });
+    }).catch(function(){
+      mtResult.innerHTML = '<div class="nf-card"><p class="hint">প্রশ্ন ব্যাংক লোড করা যায়নি (ইন্টারনেট/ফাইল সমস্যা)। <a href="job-exam/">Job Exam পেজে</a> গিয়ে পরীক্ষা দিতে পারো।</p></div>';
+    });
+  }
+  function mtSubmit(auto){
+    if(mt.done) return;
+    mt.done = true;
+    if(mt.timer) clearInterval(mt.timer);
+    var total = mt.qs.length, score = 0, perTopic = {};
+    mt.qs.forEach(function(q, i){
+      var tp = q.topic || 'অন্যান্য';
+      if(!perTopic[tp]) perTopic[tp] = { got: 0, total: 0 };
+      perTopic[tp].total++;
+      if(mt.answers[i] === q.answer){ score++; perTopic[tp].got++; }
+    });
+    var pct = Math.round((score / total) * 100);
+    mtSaveBest(mt.kind, score, pct);
+    track2('exam_submit', { mode: 'mock', level: mt.kind, score: score, pct: pct });
+    var h = '<div class="nf-card"><h3>🎉 ফলাফল — ' + (mt.kind === 'bcs' ? 'BCS মডেল টেস্ট' : 'Bank মডেল টেস্ট') + '</h3>'
+      + '<p>স্কোর: <b style="font-size:28px">' + toBn2(score) + '</b> / ' + toBn2(total) + ' · ' + toBn2(pct) + '%'
+      + (auto ? ' <span class="nf-tag warn">সময় শেষ — অটো জমা</span>' : '') + '</p>'
+      + '<div class="mt-bar"><i style="width:' + pct + '%"></i></div>'
+      + '<h3 style="margin-top:14px">📚 বিষয়ভিত্তিক ফল</h3><ul class="nf-list">'
+      + Object.keys(perTopic).map(function(tp){
+          var g = perTopic[tp];
+          return '<li><b>' + esc2(MT_TOPICS[tp] || tp) + ':</b> ' + toBn2(g.got) + ' / ' + toBn2(g.total) + ' সঠিক</li>';
+        }).join('') + '</ul>'
+      + '<h3 style="margin-top:14px">📝 পুরো উত্তরপত্র (ব্যাখ্যাসহ)</h3><ul class="nf-list">'
+      + mt.qs.map(function(q, i){
+          var mine = mt.answers[i], ok = mine === q.answer;
+          var line = '<li><b>' + toBn2(i + 1) + '. ' + esc2(q.q) + '</b><br>'
+            + (ok ? '<span class="nf-tag good">✓ সঠিক</span>' : '<span class="nf-tag bad">✗ ভুল</span>')
+            + ' সঠিক উত্তর: <b>' + esc2(q.options[q.answer]) + '</b>'
+            + (mine != null && !ok ? ' · তোমার উত্তর: ' + esc2(q.options[mine]) : '')
+            + (mine == null ? ' · তুমি উত্তর দাওনি' : '')
+            + (q.explanation ? '<br><span style="color:var(--muted)">💡 ' + esc2(q.explanation) + '</span>' : '')
+            + '</li>';
+          return line;
+        }).join('') + '</ul>'
+      + '<div class="nf-row"><button class="open-btn" type="button" onclick="switchView(\'mock-test\');window.initMockTest();">আরেকটা টেস্ট দাও →</button></div></div>';
+    mtExam.hidden = true;
+    mtResult.innerHTML = h;
+    mtRenderRank();
+    if(mtResult.scrollIntoView) mtResult.scrollIntoView({ behavior:'smooth' });
+  }
+  document.querySelectorAll('[data-mt-start]').forEach(function(b){
+    b.addEventListener('click', function(){ mtStart(b.getAttribute('data-mt-start')); });
+  });
+  var mtPrevBtn = document.getElementById('mtPrevBtn');
+  if(mtPrevBtn) mtPrevBtn.addEventListener('click', function(){ if(mt.idx > 0){ mt.idx--; mtShowQ(); } });
+  var mtNextBtn = document.getElementById('mtNextBtn');
+  if(mtNextBtn) mtNextBtn.addEventListener('click', function(){ if(mt.idx < mt.qs.length - 1){ mt.idx++; mtShowQ(); } });
+  var mtSubmitBtn = document.getElementById('mtSubmitBtn');
+  if(mtSubmitBtn) mtSubmitBtn.addEventListener('click', function(){
+    if(confirm('পরীক্ষা জমা দেবে? জমা দিলে আর বদলাতে পারবে না।')) mtSubmit(false);
+  });
+
+  /* ---------------- Scholarship Alerts ---------------- */
+  var SA_KEY = 'st_alert_profile_v1';
+  var SA_SIGN_KEY = 'st_alert_signups_v1';
+  function saGetProfile(){
+    try { return JSON.parse(localStorage.getItem(SA_KEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function saSaveProfile(p){
+    try { localStorage.setItem(SA_KEY, JSON.stringify(p)); } catch(e){}
+  }
+  function saScholarships(cb){
+    var d = getSiteData();
+    var local = Array.isArray(d.scholarships) ? d.scholarships : [];
+    var foreign = Array.isArray(d.foreignScholarships) ? d.foreignScholarships : [];
+    function done(l, f){ cb({ local: l, foreign: f }); }
+    try {
+      if(window.supabase && window.supabase.createClient){
+        var c = window.supabase.createClient('https://lpmulscoglychlyyhyal.supabase.co', 'sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS');
+        c.from('content_items').select('category, data').eq('category', 'scholarships').order('sort_order')
+          .then(function(res){
+            if(res && !res.error && Array.isArray(res.data) && res.data.length){
+              var rows = res.data.map(function(r){ return r.data; }).filter(Boolean);
+              if(rows.length) local = rows;
+            }
+            return c.from('content_items').select('category, data').eq('category', 'foreignScholarships').order('sort_order');
+          }).then(function(res2){
+            if(res2 && !res2.error && Array.isArray(res2.data) && res2.data.length){
+              var rows = res2.data.map(function(r){ return r.data; }).filter(Boolean);
+              if(rows.length) foreign = rows;
+            }
+            done(local, foreign);
+          }).catch(function(){ done(local, foreign); });
+        return;
+      }
+    } catch(e){}
+    done(local, foreign);
+  }
+  function saBnDate(iso){
+    try {
+      var dt = new Date(iso);
+      if(isNaN(dt.getTime())) return '';
+      return dt.toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' });
+    } catch(e){ return ''; }
+  }
+  function saLocalMatch(s, level){
+    /* দেশি উপবৃত্তি: তথ্যে কারা আবেদন করতে পারবে, সেটা থেকে মিল */
+    var text = '';
+    try {
+      text += (s.title || '') + ' ' + (s.org || '');
+      (s.facts || []).forEach(function(f){ text += ' ' + (f.k || '') + ' ' + (f.v || ''); });
+    } catch(e){}
+    var t = text.toLowerCase();
+    if(!level) return { match: true, why: 'লেভেল বসালে আরও নিখুঁত মিল পাবে।' };
+    if(level === 'degree' && (t.indexOf('ডিগ্রি') !== -1 || t.indexOf('ফাজিল') !== -1 || t.indexOf('degree') !== -1)) return { match: true, why: 'তোমার লেভেল: Degree / Fazil — এই উপবৃত্তি ডিগ্রি ও ফাজিল শিক্ষার্থীদের জন্য।' };
+    if(level === 'degree') return { match: false, why: '' };
+    return { match: false, why: '' };
+  }
+  function saRender(){
+    var level = document.getElementById('saLevel').value;
+    var gpa = document.getElementById('saGpa').value;
+    var group = document.getElementById('saGroup').value;
+    var intLocal = document.getElementById('saIntLocal').checked;
+    var intForeign = document.getElementById('saIntForeign').checked;
+    saSaveProfile({ level: level, gpa: gpa, group: group, intLocal: intLocal, intForeign: intForeign });
+    var host = document.getElementById('saMatches');
+    host.innerHTML = '<p class="hint">মিল খোঁজা হচ্ছে…</p>';
+    saScholarships(function(data){
+      var now = Date.now();
+      var items = [];
+      var expired = 0;
+      if(intLocal){
+        data.local.forEach(function(s){
+          var dl = s.deadline ? new Date(s.deadline).getTime() : NaN;
+          if(!isNaN(dl) && dl < now){ expired++; return; }
+          var m = saLocalMatch(s, level);
+          if(!m.match) return;
+          items.push({ kind: 'দেশি উপবৃত্তি', title: s.title || 'উপবৃত্তি', sub: (s.org || '') + (s.deadline ? ' · ডেডলাইন: ' + saBnDate(s.deadline) : ''), why: m.why, url: null, btn: 'Education পেজে দেখো', view: 'education' });
+        });
+      }
+      if(intForeign){
+        data.foreign.forEach(function(f){
+          var note = 'উচ্চশিক্ষার স্কলারশিপ — যোগ্যতা আর ডেডলাইন অফিসিয়াল সাইটে দেখে নাও।';
+          if(level === 'ssc') note = 'SSC-র পর সরাসরি নয় — HSC/ডিগ্রির পর আবেদনের সুযোগ থাকে। ' + note;
+          items.push({ kind: 'বিদেশি স্কলারশিপ', title: f.name || 'স্কলারশিপ', sub: (f.place || '') + ' · ' + note, why: intLocal || level ? '' : '', url: f.url || null, btn: 'অফিসিয়াল সাইট →', view: null });
+        });
+      }
+      var h = '';
+      if(!items.length){
+        h = '<p class="hint">তোমার প্রোফাইলের সাথে মিলে এমন চলমান স্কলারশিপ এখন পাওয়া যায়নি।'
+          + (expired ? ' (' + toBn2(expired) + 'টির ডেডলাইন শেষ হয়ে গেছে।)' : '')
+          + ' নতুন স্কলারশিপ এলে নিচে ইমেইল সাইনআপ করে রাখো — খবর পাবে।</p>';
+      } else {
+        h = '<p class="hint">' + toBn2(items.length) + 'টি স্কলারশিপ তোমার প্রোফাইলের সাথে মিলেছে। GPA-র শর্ত প্রতিটা স্কলারশিপে আলাদা — আবেদনের আগে অফিসিয়াল সাইটে মিলিয়ে নিও।</p>'
+          + items.map(function(it){
+              var link = it.url
+                ? '<a class="open-btn" href="' + esc2(it.url) + '" target="_blank" rel="noopener">' + esc2(it.btn) + '</a>'
+                : '<button class="open-btn" type="button" onclick="switchView(\'' + it.view + '\')">' + esc2(it.btn) + '</button>';
+              return '<div class="sa-match"><div class="acc-ic gold">🎓</div><div class="t"><b>' + esc2(it.title) + '</b><span>' + esc2(it.kind) + ' · ' + esc2(it.sub) + '</span>'
+                + (it.why ? '<br><span style="color:#166534">✓ ' + esc2(it.why) + '</span>' : '') + '</div>' + link + '</div>';
+            }).join('');
+      }
+      host.innerHTML = h;
+    });
+  }
+  window.initScholarshipAlerts = function(){
+    var p = saGetProfile();
+    var lv = document.getElementById('saLevel');
+    if(lv && p.level) lv.value = p.level;
+    var gp = document.getElementById('saGpa');
+    if(gp && p.gpa) gp.value = p.gpa;
+    var gr = document.getElementById('saGroup');
+    if(gr && p.group) gr.value = p.group;
+    var il = document.getElementById('saIntLocal');
+    if(il && typeof p.intLocal === 'boolean') il.checked = p.intLocal;
+    var ifo = document.getElementById('saIntForeign');
+    if(ifo && typeof p.intForeign === 'boolean') ifo.checked = p.intForeign;
+    if(p.level || p.gpa) saRender();
+  };
+  var saMatchBtn = document.getElementById('saMatchBtn');
+  if(saMatchBtn) saMatchBtn.addEventListener('click', saRender);
+  var saSignupBtn = document.getElementById('saSignupBtn');
+  if(saSignupBtn) saSignupBtn.addEventListener('click', function(){
+    var email = (document.getElementById('saEmail').value || '').trim();
+    var msg = document.getElementById('saSignupMsg');
+    if(!email || email.indexOf('@') === -1 || email.indexOf('.') === -1){ msg.textContent = 'সঠিক ইমেইল ঠিকানা দাও — যেমন: you@example.com'; return; }
+    var p = saGetProfile();
+    var payload = { email: email, level: p.level || null, gpa: p.gpa ? parseFloat(p.gpa) : null, group: p.group || null, interests: [p.intLocal ? 'local' : null, p.intForeign ? 'foreign' : null].filter(Boolean) };
+    msg.textContent = 'সাইনআপ হচ্ছে…';
+    function localFallback(note){
+      try {
+        var arr = JSON.parse(localStorage.getItem(SA_SIGN_KEY) || '[]') || [];
+        arr.push({ email: email, level: payload.level, gpa: payload.gpa, group: payload.group, interests: payload.interests, date: new Date().toISOString() });
+        localStorage.setItem(SA_SIGN_KEY, JSON.stringify(arr));
+      } catch(e){}
+      msg.textContent = note;
+      track2('scholarship_alert_signup', {});
+    }
+    if(window.sb){
+      window.sb.from('scholarship_alerts').insert(payload, { returning: 'minimal' }).then(function(res){
+        if(res && res.error) localFallback('সাইনআপটা এই ব্রাউজারে জমা রাখলাম — ইমেইল অ্যালার্ট চালু হলে তোমাকে জানানো হবে।');
+        else { msg.textContent = 'সাইনআপ হয়েছে! নতুন স্কলারশিপ এলে ইমেইলে খবর পাবে।'; track2('scholarship_alert_signup', {}); }
+      }, function(){ localFallback('সাইনআপটা এই ব্রাউজারে জমা রাখলাম — ইমেইল অ্যালার্ট চালু হলে তোমাকে জানানো হবে।'); });
+    } else {
+      localFallback('সাইনআপটা এই ব্রাউজারে জমা রাখলাম — ইমেইল অ্যালার্ট চালু হলে তোমাকে জানানো হবে।');
+    }
+  });
 })();
 </script>
 </body></body>
