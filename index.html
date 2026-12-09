@@ -7967,7 +7967,7 @@ window.buildJobPostings = buildJobPostings;
     cvaDetailedMsg.textContent = 'বিস্তারিত বিশ্লেষণ চাওয়া হচ্ছে…';
     cvaDetailedBtn.disabled = true;
     var ctrl = null, timer = null;
-    try { ctrl = new AbortController(); timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000); } catch(e){}
+    try { ctrl = new AbortController(); timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 30000); } catch(e){}
     var opts = { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ text: text }) };
     if(ctrl) opts.signal = ctrl.signal;
     fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/cv-analyzer', opts).then(function(r){
