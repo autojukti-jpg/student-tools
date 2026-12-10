@@ -3890,6 +3890,46 @@ function loadBtebCurriculums(){
     }
   }).catch(function(){ /* baked-in list stays */ });
 }
+function btebFmtDate(d){
+  if(!d) return '';
+  var dt = new Date(d);
+  if(isNaN(dt.getTime())) return String(d);
+  try { return dt.toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return dt.toDateString(); }
+}
+function btebHasGpa(sem){
+  if(!sem || !Array.isArray(sem.results)) return false;
+  for(var i=0;i<sem.results.length;i++){ var r = sem.results[i]; if(r && ((r.gpa!=null && r.gpa!=='') || (r.cgpa!=null && r.cgpa!==''))) return true; }
+  return false;
+}
+function btebRegulation(it){
+  var r = it ? parseInt(it.regulation,10) : NaN;
+  return (!isNaN(r) && r>2000) ? String(r) : '';
+}
+/* One roll can return several upstream records — e.g. a re-scrutiny
+   (খাতা পুনঃনিরীক্ষণ) entry with regulation 0, semester 0, status
+   "unknown" and no GPA, plus the real record with passed semesters.
+   Pick the record that actually has results; latest activity wins ties. */
+function btebPickBestRecord(list){
+  var best = null, bestScore = -1, bestLatest = -1;
+  list.forEach(function(it){
+    if(!it || typeof it!=='object') return;
+    var gpas = 0, latest = 0;
+    var sems = Array.isArray(it.semesterResults) ? it.semesterResults : [];
+    sems.forEach(function(s){
+      if(!s || !Array.isArray(s.results)) return;
+      s.results.forEach(function(r){
+        if(!r) return;
+        if((r.gpa!=null && r.gpa!=='') || (r.cgpa!=null && r.cgpa!=='')) gpas++;
+        if(r.date){ var t = Date.parse(r.date); if(!isNaN(t) && t>latest) latest = t; }
+      });
+    });
+    var score = (gpas>0 ? 1000 : 0) + gpas;
+    if(it.regulation!=null && parseInt(it.regulation,10)>2000) score += 10;
+    if(score>bestScore || (score===bestScore && latest>bestLatest)){ best = it; bestScore = score; bestLatest = latest; }
+  });
+  return best || list[0];
+}
 function btebRenderResult(item, curriculumId){
   if(window.ST_track) window.ST_track('result_check', { type: 'diploma' });
   var html = '<div class="res-out">';
@@ -3901,7 +3941,8 @@ function btebRenderResult(item, curriculumId){
   html += '<div class="res-head">';
   html += '<div><span>Roll</span><b>'+btebEsc(item.roll!=null?item.roll:'')+'</b></div>';
   if(currName) html += '<div><span>Curriculum</span><b>'+btebEsc(currName)+'</b></div>';
-  if(item.regulation!=null && item.regulation!=='') html += '<div><span>Regulation / Probidhan</span><b>'+btebEsc(item.regulation)+'</b></div>';
+  var reg = btebRegulation(item);
+  if(reg) html += '<div><span>Regulation / Probidhan</span><b>'+btebEsc(reg)+'</b></div>';
   if(instLine) html += '<div><span>Institute</span><b>'+btebEsc(instLine)+'</b></div>';
   html += '</div>';
   var sems = Array.isArray(item.semesterResults) ? item.semesterResults.slice() : [];
@@ -3921,6 +3962,8 @@ function btebRenderResult(item, curriculumId){
   }
   sems.forEach(function(sem){
     if(!sem) return;
+    var semNo = parseInt(sem.semester,10);
+    if((isNaN(semNo) || semNo<=0) && !btebHasGpa(sem)) return;
     var results = Array.isArray(sem.results) ? sem.results : [];
     var gpa = null;
     results.forEach(function(r){ if(r && r.gpa!=null && r.gpa!=='') gpa = r.gpa; });
@@ -3933,7 +3976,7 @@ function btebRenderResult(item, curriculumId){
       results.forEach(function(r){
         if(!r) return;
         var parts = [];
-        if(r.date) parts.push('তারিখ: '+btebEsc(r.date));
+        if(r.date) parts.push('তারিখ: '+btebEsc(btebFmtDate(r.date)));
         if(r.gpa!=null && r.gpa!=='') parts.push('GPA: '+btebEsc(r.gpa));
         if(r.cgpa!=null && r.cgpa!=='') parts.push('CGPA: '+btebEsc(r.cgpa));
         if(parts.length) rows += '<tr><td>'+btebEsc(sem.semester!=null?('Semester '+sem.semester):'Result')+'</td><td>'+parts.join(' · ')+'</td></tr>';
@@ -4101,13 +4144,15 @@ function btebResultDownloadData(item, curriculumId){
   var rows = [];
   sems.forEach(function(sem){
     if(!sem) return;
+    var semNo = parseInt(sem.semester,10);
+    if((isNaN(semNo) || semNo<=0) && !btebHasGpa(sem)) return;
     var results = Array.isArray(sem.results) ? sem.results : [];
     var label = 'Semester ' + (sem.semester != null ? sem.semester : '');
     var pushed = false;
     results.forEach(function(r){
       if(!r) return;
       if(r.gpa == null && r.cgpa == null && !r.date) return;
-      rows.push({ label: label, gpa: (r.gpa != null && r.gpa !== '') ? r.gpa : null, cgpa: (r.cgpa != null && r.cgpa !== '') ? r.cgpa : null, date: r.date || '' });
+      rows.push({ label: label, gpa: (r.gpa != null && r.gpa !== '') ? r.gpa : null, cgpa: (r.cgpa != null && r.cgpa !== '') ? r.cgpa : null, date: btebFmtDate(r.date) });
       pushed = true;
     });
     if(!pushed) rows.push({ label: label, gpa: sem.status || null, cgpa: null, date: '' });
@@ -4124,7 +4169,7 @@ function btebResultDownloadData(item, curriculumId){
     roll: item.roll != null ? String(item.roll) : '',
     curriculum: btebCurriculumName(item.curriculumId != null ? item.curriculumId : curriculumId),
     institute: instLine,
-    regulation: (item.regulation != null && item.regulation !== '') ? String(item.regulation) : '',
+    regulation: btebRegulation(item),
     cgpaLabel: 'মোট CGPA (Final CGPA)',
     cgpa: finalCgpa,
     rows: rows,
@@ -4152,7 +4197,7 @@ function checkDiplomaResult(){
     btn.disabled = false; btn.textContent = oldTxt;
     var item = null;
     if(j && j.success !== false){
-      if(Array.isArray(j.data) && j.data.length) item = j.data[0];
+      if(Array.isArray(j.data) && j.data.length) item = btebPickBestRecord(j.data);
       else if(j.data && typeof j.data==='object' && !Array.isArray(j.data)) item = j.data;
     }
     if(!item){
