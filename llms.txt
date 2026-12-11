@@ -1,0 +1,37 @@
+# Student Tools
+
+> বাংলাদেশি শিক্ষার্থীদের জন্য ফ্রি বাংলা ওয়েবসাইট — চাকরির বিজ্ঞপ্তি, স্কলারশিপ, CGPA ক্যালকুলেটর, CV Maker, রেজাল্ট চেকার, ভর্তি তথ্য, ফ্রি কোর্স, NCTB বই আর জব পরীক্ষার প্রস্তুতি — সব এক জায়গায়, সব ফ্রি।
+
+## মূল পেজ
+
+- [হোম](https://autojukti-jpg.github.io/student-tools/): সব টুল আর তথ্য এক জায়গায় — CGPA ক্যালকুলেটর, CV Maker, চাকরি, স্কলারশিপ, ভর্তি তথ্য, রেজাল্ট চেকার, ফ্রি কোর্স, NCTB বই, রুটিন মেকার।
+- [চাকরির বিজ্ঞপ্তি ও রিমোট জব](https://autojukti-jpg.github.io/student-tools/jobs/): চলমান চাকরির বিজ্ঞপ্তি আর ১১টি রিমোট জব (দেশি + বিদেশি), ডেডলাইন আর অফিসিয়াল আবেদন লিংকসহ।
+- [স্কলারশিপ](https://autojukti-jpg.github.io/student-tools/scholarships/): PMEAT ডিগ্রি/ফাজিল উপবৃত্তি আর ৮টি বিদেশি স্কলারশিপ (Chevening, Commonwealth, MEXT, DAAD, Erasmus Mundus, Australia Awards, Türkiye Burslari, CSC)।
+- [ভর্তি তথ্য](https://autojukti-jpg.github.io/student-tools/admission/): ১৯টি বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার তথ্য, সাথে ৮টি বিশ্ববিদ্যালয়ের GPA যোগ্যতা যাচাই (আসল ২০২৫-২৬ নিয়ম)।
+- [CGPA ক্যালকুলেটর](https://autojukti-jpg.github.io/student-tools/cgpa-calculator/): SSC, HSC, ডিপ্লোমা আর BSc CGPA/GPA হিসাব — ডিপ্লোমার জন্য BTEB Probidhan 2016 ও Regulation 2022 দুই নিয়মেই।
+- [CV Maker](https://autojukti-jpg.github.io/student-tools/cv-maker/): ফ্রি-তে সিভি বানাও, PDF ডাউনলোড করো, আর সেই CV দিয়ে মিলে যাওয়া জব খুঁজো।
+- [জব পরীক্ষার প্রস্তুতি](https://autojukti-jpg.github.io/student-tools/job-exam/): ৩৬০টি MCQ, ১২টি লেভেল, ৩০ মিনিটের টাইমার, BCS ও ব্যাংক মডেল টেস্ট।
+- [ফ্রি কোর্স](https://autojukti-jpg.github.io/student-tools/courses/): ১৪টি যাচাই করা ফ্রি কোর্স (Class Central)।
+- [NCTB বই](https://autojukti-jpg.github.io/student-tools/books/): ২৩টি NCTB বই (SSC ও HSC) — ফ্রি পড়ো আর PDF ডাউনলোড করো।
+- [রুটিন মেকার](https://autojukti-jpg.github.io/student-tools/routine/): নিজের পড়ার রুটিন বানাও, PDF ডাউনলোড করো — ফ্রি।
+
+## রেজাল্ট চেকার
+
+- হোম পেজেই রেজাল্ট চেকার আছে: Diploma (BTEB, রোল নম্বর), SSC, HSC আর BSc (জাতীয় বিশ্ববিদ্যালয়, রোল + রেজিস্ট্রেশন + ক্যাপচা) — সাথে PDF ডাউনলোড।
+
+## AI সুবিধা
+
+- AI Student Assistant: সাইটের যাচাই করা তথ্য থেকেই উত্তর দেয়; জানা না থাকলে সাপোর্ট টিমের সাথে কথা বলতে বলে।
+- AI CV Analyzer: CV বিশ্লেষণ করে স্কোর, ভুল/দুর্বলতা আর পরামর্শ দেয়।
+- Premium Mock Test, Scholarship Alert ইমেইল আর Student Dashboard / আমার অ্যাকাউন্ট পেজ।
+
+## তথ্যের মান
+
+- প্রতিটা তথ্য অফিসিয়াল সোর্স থেকে নেওয়া হয় (BTEB, BPSC, বাংলাদেশ ব্যাংক, অফিসিয়াল স্কলারশিপ ওয়েবসাইট)।
+- ডেডলাইন আর তথ্য প্রতি সপ্তাহে যাচাই করা হয়; ডেডলাইন পেরিয়ে গেলে কার্ড অটো সরে যায়।
+- যাচাই করা তথ্য "✓ যাচাইকৃত" চিহ্ন দিয়ে দেখানো হয়।
+- সাইট কখনো সংখ্যা, তারিখ বা ফলাফল বানায় না; জানা না থাকলে সেটা বলে দেয়।
+
+## সাইটম্যাপ
+
+- [sitemap.xml](https://autojukti-jpg.github.io/student-tools/sitemap.xml)
